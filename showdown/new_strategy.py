@@ -1,4 +1,4 @@
-"""New-set strategy cards, v1: six lanes plus neutral, with C/U/R rarity.
+"""New-set strategy cards, v2: six lanes plus neutral, with C/U/R rarity.
 
 Lanes (see docs/new-set-strategy.md):
   N  Neutral                - glue any deck can play
@@ -80,6 +80,31 @@ def is_cheap_player(ps) -> bool:
     return ps.card.points <= CHEAP
 
 
+def is_alpha(ps, lineup) -> bool:
+    """`ps` is the franchise player and costs at least twice any teammate on the court."""
+    others = [x.card.points for x in lineup if x is not ps]
+    return ps.card.points >= 2 * max(others, default=0)
+
+
+def alpha(v: View) -> bool:
+    """Superstar: this player costs at least twice as much as any teammate on the court."""
+    return is_alpha(v.me, list(v.owner.lineup.values()))
+
+
+def team_alpha(v: View) -> bool:
+    """Your court has a superstar, and it isn't this player."""
+    lineup = list(v.owner.lineup.values())
+    return any(is_alpha(ps, lineup) for ps in lineup if ps is not v.me)
+
+
+def cheap_count(n: int):
+    return lambda v: cheap_on_court(v) >= n
+
+
+def is_stopper(ps) -> bool:
+    return "Stopper" in ps.card.keywords
+
+
 def C(num, name, kind, lane, rarity, effects, **kw_):
     return Card(num, name, kind, effects, lane=lane, rarity=rarity, **kw_)
 
@@ -134,11 +159,11 @@ def build() -> list[Card]:
           keyword="3 Point", text="3-pt shot check at +1: 3 points and +1 Assist."),
         C("P08", "Run Them Off the Line", D, "P", "U", [StatMod("def", speed=2), Adjust(pts=-2)],
           requires=more("speed"), text="If more Speed: +2 Speed on defense and -2 points."),
-        C("P09", "Logo Three", O, "P", "R", [ShotCheck("this", 0, 4, three=True, hot_naturals=(18, 19, 20))],
-          keyword="3 Point", text="3-pt shot check: FOUR points. Natural 18-20: hot marker."),
+        C("P09", "Logo Three", O, "P", "R", [ShotCheck("this", -1, 4, three=True, hot_naturals=(18, 19, 20))], requires=kw("Sniper"),
+          keyword="3 Point", text="Sniper only. 3-pt shot check at -1: FOUR points. Natural 18-20: hot marker."),
         C("P10", "Splash Brothers", O, "P", "R",
-          [ShotCheck("this", 1, 3, three=True), ShotCheck("this", 1, 3, three=True)], keyword="3 Point",
-          requires=team_has("Sniper", 2), text="2+ Snipers on the court: two 3-pt shot checks at +1: 3 points each."),
+          [ShotCheck("this", 0, 3, three=True), ShotCheck("this", 0, 3, three=True)], keyword="3 Point",
+          requires=team_has("Sniper", 2), text="2+ Snipers on the court: two 3-pt shot checks: 3 points each."),
         C("P11", "Gravity", O, "P", "R", [QuarterBuff("others", off=2)], requires=kw("Sniper"),
           text="Sniper only. Rest of the quarter: your other players +2 Speed/Power on offense."),
         C("P12", "Moreyball", O, "P", "R", [ShotCheck("this", 6, 3, three=True), Adjust(ast=1)], keyword="3 Point",
@@ -169,28 +194,28 @@ def build() -> list[Card]:
           text="Power 14+: discard up to 2 other cards; score 3 points per card."),
 
         # ================================================================ Heliocentric Star
-        C("H01", "Isolation", O, "H", "C", [RollBonus(3)], requires=franchise,
-          text="Franchise player only: +3 to the roll."),
+        C("H01", "Isolation", O, "H", "C", [RollBonus(2), If(alpha, [RollBonus(2)])], requires=franchise,
+          text="Franchise player only: +2 to the roll; +4 if he is a superstar."),
         C("H02", "Hockey Assist", O, "H", "C", [GainAssists(2)], text="Add 2 to your Assist Track."),
         C("H03", "Screen for the Star", O, "H", "C", [Adjust(ast=1, reb=1)], text="+1 Assist and +1 Rebound."),
         C("H04", "Load Up", D, "H", "C", [StatMod("def", 3, 3)], requires=opp_franchise,
           text="If the opposing player is their franchise player: +3 Speed/Power on defense."),
-        C("H05", "Takeover", O, "H", "U", [RollBonus(4)], requires=all_of(franchise, quarter_at_least(3)),
-          text="Franchise player, 3rd quarter or later: +4 to the roll."),
+        C("H05", "Takeover", O, "H", "U", [RollBonus(3), If(alpha, [RollBonus(2)])], requires=all_of(franchise, quarter_at_least(3)),
+          text="Franchise player, 3rd quarter or later: +3 to the roll; +5 if he is a superstar."),
         C("H06", "Run It Through Him", O, "H", "U", [Adjust(ast=2), RollBonus(1)], requires=franchise,
           text="Franchise player only: +1 to the roll and +2 Assists."),
-        C("H07", "Superstar Whistle", O, "H", "U", [FoulShots("this", 3)], keyword="Foul Shot", requires=franchise,
-          text="Franchise player only: take 3 foul shots."),
+        C("H07", "Superstar Whistle", O, "H", "U", [FoulShots("this", 2), If(alpha, [FoulShots("this", 1)])], keyword="Foul Shot", requires=franchise,
+          text="Franchise player only: take 2 foul shots; 3 if he is a superstar."),
         C("H08", "Clear Out", O, "H", "U", [Score("this", 2)], requires=all_of(franchise, more("speed")),
           text="Franchise player with more Speed: score 2 points."),
-        C("H09", "MVP Mode", O, "H", "R", [RollBonus(3), Branch([(1, 14, []), (15, 20, [GiveMarker("this", True)])])], requires=franchise,
-          text="Franchise player only: +3 to the roll. Roll: 15-20 hot marker."),
+        C("H09", "MVP Mode", O, "H", "R", [RollBonus(3), Branch([(1, 14, []), (15, 20, [GiveMarker("this", True)])])], requires=alpha,
+          text="Superstar only: +3 to the roll. Roll: 15-20 hot marker."),
         C("H10", "Heliocentric", O, "H", "R", [GainAssists(3), Adjust(ast=1)],
           text="Add 3 to your Assist Track. +1 Assist."),
         C("H11", "Point God", O, "H", "R", [Score("this", 2), Adjust(ast=3)], requires=at_least("speed", 15),
           text="Speed 15+: score 2 points and +3 Assists."),
-        C("H12", "Legacy Game", O, "H", "R", [Score("this", 4)], requires=all_of(franchise, quarter_at_least(3)),
-          text="Franchise player, 3rd quarter or later: score 4 points."),
+        C("H12", "Legacy Game", O, "H", "R", [Score("this", 2), If(alpha, [Score("this", 2)])], requires=all_of(franchise, quarter_at_least(3)),
+          text="Franchise player, 3rd quarter or later: score 2 points; 4 if he is a superstar."),
 
         # ================================================================ Switch-Everything D
         C("D01", "Switch", D, "D", "C", [StatMod("def", 3, 3)], text="+3 Speed and +3 Power on defense."),
@@ -207,14 +232,14 @@ def build() -> list[Card]:
           text="Power 13+: -2 points and you get a Rebound."),
         C("D08", "Shot Clock Violation", D, "D", "U", [ZeroPoints()], requires=all_of(more("speed"), more("power")), discard_cost=1,
           text="Discard a card to play. If more Speed AND more Power: the opposing player scores no points on his roll."),
-        C("D09", "Defensive Player of the Year", D, "D", "R", [Adjust(pts=-3), Branch([(1, 14, []), (15, 20, [GiveMarker("opposing", False)])])],
-          requires=kw("Stopper"), text="Stopper only: -3 points. Roll: 15-20 the opposing player gets a cold marker."),
+        C("D09", "Defensive Player of the Year", D, "D", "R", [Adjust(pts=-3), Branch([(1, 16, []), (17, 20, [GiveMarker("opposing", False)])])],
+          requires=kw("Stopper"), text="Stopper only: -3 points. Roll: 17-20 the opposing player gets a cold marker."),
         C("D10", "Switch Everything", D, "D", "R", [QuarterBuff("all", deff=2)],
           text="Rest of the quarter: your players +2 Speed/Power on defense."),
-        C("D11", "Chase-Down Block", D, "D", "R", [Adjust(pts=-3), Branch([(1, 17, []), (18, 20, [GiveMarker("this", True)])])],
-          text="-3 points. Roll: 18-20 this player gets a hot marker."),
-        C("D12", "Pick Six", D, "D", "R", [Adjust(pts=-2), Score("this", 2)], requires=more("speed"),
-          text="If more Speed: -2 points, and this player scores 2 points."),
+        C("D11", "Chase-Down Block", D, "D", "R", [Adjust(pts=-2), If(kw("Stopper"), [Adjust(pts=-1), Branch([(1, 17, []), (18, 20, [GiveMarker("this", True)])])])],
+          text="-2 points. If this player is a Stopper: -3 instead, and roll: 18-20 he gets a hot marker."),
+        C("D12", "Pick Six", D, "D", "R", [Adjust(pts=-1), If(kw("Stopper"), [Score("this", 2)])], requires=more("speed"),
+          text="If more Speed: -1 point. If this player is a Stopper, he also scores 2 points."),
 
         # ================================================================ Heat Check
         C("M01", "Catch Fire", O, "M", "C", [Branch([(1, 15, []), (16, 20, [GiveMarker("this", True)])])],
@@ -229,19 +254,21 @@ def build() -> list[Card]:
           keyword="3 Point", text="3-pt shot check at +2: 3 points. Natural 18-20 hot; 1-3 cold."),
         C("M06", "Can't Miss", O, "M", "U", [Score("this", 1), ScoreFor(hot_markers, 1, 3)], requires=is_hot,
           text="If hot: score 1 point, plus 1 per hot marker (max 3)."),
-        C("M07", "Microwave", O, "M", "U", [RollBonus(1), Branch([(1, 13, []), (14, 20, [GiveMarker("this", True)])])], requires=kw("Microwave"),
-          text="Microwave only: +1 to the roll. Roll: 14-20 this player gets a hot marker."),
+        C("M07", "Microwave", O, "M", "U", [RollBonus(1), Branch([(1, 15, []), (16, 20, [GiveMarker("this", True)])])], requires=kw("Microwave"),
+          text="Microwave only: +1 to the roll. Roll: 16-20 this player gets a hot marker."),
         C("M08", "Shake It Off", O, "M", "U", [RollBonus(2), If(is_cold, [Cleanse(), GiveMarker("this", True)])],
           text="+2 to the roll. If this player is cold: remove his cold markers and give him a hot marker."),
         C("M09", "On Fire", O, "M", "R", [RollBonus(2), Branch([(1, 14, []), (15, 20, [GiveMarker("this", True)])])],
-          text="+2 to the roll. Roll: 15-20 this player gets a hot marker."),
+          requires=any_of(kw("Microwave"), is_hot),
+          text="Microwave or hot players only: +2 to the roll. Roll: 15-20 this player gets a hot marker."),
         C("M10", "Heat Wave", O, "M", "R", [Branch([(1, 14, []), (15, 19, [GiveMarker("this", True)]), (20, 20, [TeamHotMarkers()])])],
-          text="Roll: 15-19 this player gets a hot marker; 20 each of your players does."),
+          requires=team_has("Microwave"),
+          text="Only if you have a Microwave on the court. Roll: 15-19 this player gets a hot marker; 20 each of your players does."),
         C("M11", "Flamethrower", O, "M", "R",
           [ShotCheck("this", 2, 3, three=True), ShotCheck("this", 2, 3, three=True)], keyword="3 Point",
           requires=is_hot, text="If hot: two 3-pt shot checks at +2: 3 points each."),
-        C("M12", "Kill the Momentum", D, "M", "R", [CoolTeam()], discard_cost=1,
-          text="Discard a card to play. Each hot opposing player gets a cold marker."),
+        C("M12", "Kill the Momentum", D, "M", "R", [CoolTeam()], discard_cost=2,
+          text="Discard 2 cards to play. Each hot opposing player gets a cold marker."),
 
         # ================================================================ Deep Bench
         C("E01", "Hustle Play", O, "E", "C", [Score("this", 1), Adjust(reb=1)], requires=cheap(),
@@ -260,14 +287,85 @@ def build() -> list[Card]:
           text="Cost 250 or less: -1 point and you get a Rebound."),
         C("E08", "Depth Chart", O, "E", "U", [Score("this", 1), DrawDiscard(1, 0)], requires=cheap(300),
           text="Cost 300 or less: score 1 point and draw a card."),
-        C("E09", "Sixth Man of the Year", O, "E", "R", [Score("this", 2), Branch([(1, 15, []), (16, 20, [GiveMarker("this", True)])])],
-          requires=cheap(400), text="Cost 400 or less: score 2 points. Roll: 16-20 hot marker."),
+        C("E09", "Sixth Man of the Year", O, "E", "R", [Score("this", 1), If(cheap_count(3), [Score("this", 1), Branch([(1, 15, []), (16, 20, [GiveMarker("this", True)])])])],
+          requires=all_of(cheap(), cheap_count(2)), text="Cost 250 or less, with 2+ such players on your court: score 1 point. With 3+ such players on your court: score 2 instead, "
+                                 "and roll: 16-20 hot marker."),
         C("E10", "Role Players Win Rings", O, "E", "R", [QuarterBuff("filter", off=2, only=is_cheap_player)],
           text="Rest of the quarter: your players costing 250 or less get +2 Speed/Power on offense."),
         C("E11", "Two-Way Contract", O, "E", "R", [ScoreFor(cheap_on_court, 1, 3)],
           text="Score 1 point per player costing 250 or less on your court (max 3)."),
         C("E12", "Junkyard Dog", D, "E", "R", [Adjust(pts=-4), Rebound(1)], requires=all_of(cheap(), more("power")),
           text="Cost 250 or less with more Power: -4 points and you get a Rebound."),
+        # ================================================================ v2 additions
+        # Pace & Space
+        C("P13", "Spot-Up", O, "P", "C", [RollBonus(1), If(kw("Sniper"), [RollBonus(2)])],
+          text="+1 to the roll; +3 if this player is a Sniper."),
+        C("P14", "Stunt", D, "P", "C", [StatMod("def", speed=2), Adjust(pts=-1)], requires=more("speed"),
+          text="If more Speed: +2 Speed on defense and -1 point."),
+        C("P15", "Spacing", O, "P", "U", [QuarterBuff("others", off=2)], requires=team_has("Sniper", 2),
+          text="2+ Snipers on the court: rest of the quarter, your other players +2 Speed/Power on offense."),
+        C("P16", "Swing Swing", O, "P", "U", [GainAssists(1), ShotCheck("this", 0, 3, three=True)], keyword="3 Point",
+          requires=team_has("Sniper", 2), text="2+ Snipers on the court: add 1 to your Assist Track; "
+                                               "3-pt shot check: 3 points."),
+        C("P17", "Bang!", O, "P", "R", [ShotCheck("this", 2, 3, three=True, on_make=[GainAssists(2)])],
+          keyword="3 Point", requires=kw("Sniper"),
+          text="Sniper only. 3-pt shot check at +2: 3 points, and add 2 to your Assist Track."),
+        # Bully Ball
+        C("B13", "Drop Step", O, "B", "C", [RollBonus(2)], requires=more("power"), text="If more Power: +2 to the roll."),
+        C("B14", "Body Up", D, "B", "C", [StatMod("def", power=2), If(kw("Bruiser"), [Adjust(pts=-1)])],
+          text="+2 Power on defense; also -1 point if this player is a Bruiser."),
+        C("B15", "And-One", O, "B", "U", [Score("this", 1), FoulShots("this", 1)], requires=kw("Bruiser"),
+          text="Bruiser only: score 1 point and take 1 foul shot."),
+        C("B16", "Rebound Battle", D, "B", "U", [Rebound(1), If(kw("Bruiser"), [Rebound(1)])],
+          text="You get a Rebound; 2 if this player is a Bruiser."),
+        C("B17", "Bash Brothers", O, "B", "R", [Rebound(2), Score("this", 1)], requires=team_has("Bruiser", 2),
+          text="2+ Bruisers on the court: you get 2 Rebounds and this player scores 1 point."),
+        # Heliocentric Star
+        C("H13", "Open Look", O, "H", "C", [RollBonus(3)], requires=team_alpha,
+          text="If a teammate on the court is a superstar: +3 to the roll."),
+        C("H14", "Double the Star", D, "H", "C", [Adjust(pts=-2)], requires=opp_franchise,
+          text="If the opposing player is their franchise player: -2 points."),
+        C("H15", "Star Treatment", O, "H", "U", [FoulShots("this", 2), Adjust(ast=1)], keyword="Foul Shot",
+          requires=alpha, text="Superstar only: take 2 foul shots and +1 Assist."),
+        C("H16", "Draw and Dish", O, "H", "U", [GainAssists(2), Adjust(ast=1)], requires=franchise,
+          text="Franchise player only: add 2 to your Assist Track and +1 Assist."),
+        C("H17", "The Closer", O, "H", "R", [RollBonus(3), Score("this", 2)], requires=all_of(alpha, quarter_at_least(3)),
+          text="Superstar, 3rd quarter or later: +3 to the roll and score 2 points."),
+        # Switch-Everything D
+        C("D13", "Stay Home", D, "D", "C", [StatMod("def", 2, 2), If(kw("Stopper"), [Adjust(pts=-1)])],
+          text="+2 Speed/Power on defense; also -1 point if this player is a Stopper."),
+        C("D14", "Passing Lanes", D, "D", "C", [LoseAssists("opposing", 1), StatMod("def", speed=2)],
+          text="+2 Speed on defense. The opposing team loses 1 Assist."),
+        C("D15", "Shut Down", D, "D", "U", [Adjust(pts=-2), LoseAssists("opposing", 1)], requires=kw("Stopper"),
+          text="Stopper only: -2 points and the opposing team loses 1 Assist."),
+        C("D16", "Weak-Side Help", D, "D", "U", [QuarterBuff("all", deff=1)], requires=team_has("Stopper", 2),
+          text="2+ Stoppers on the court: rest of the quarter, your players +1 Speed/Power on defense."),
+        C("D17", "No Easy Buckets", D, "D", "R", [QuarterBuff("filter", deff=2, only=is_stopper), Adjust(pts=-1)],
+          requires=team_has("Stopper", 2),
+          text="2+ Stoppers on the court: -1 point. Rest of the quarter, your Stoppers +2 Speed/Power on defense."),
+        # Heat Check
+        C("M13", "Hot Streak", O, "M", "C", [Score("this", 1), RollBonus(1)], requires=is_hot,
+          text="If hot: score 1 point and +1 to the roll."),
+        C("M14", "Rhythm", O, "M", "C", [RollBonus(1), Branch([(1, 17, []), (18, 20, [GiveMarker("this", True)])])],
+          text="+1 to the roll. Roll: 18-20 this player gets a hot marker."),
+        C("M15", "Instant Heat", O, "M", "U", [ShotCheck("this", 3, 2, hot_naturals=(17, 18, 19, 20))],
+          requires=kw("Microwave"), text="Microwave only: shot check at +3: 2 points. Natural 17-20: hot marker."),
+        C("M16", "Cool Down", D, "M", "U", [StatMod("def", 3, 3), Adjust(pts=-2)], requires=opp_is_hot,
+          text="If the opposing player is hot: +3 Speed/Power on defense and -2 points."),
+        C("M17", "Unconscious", O, "M", "R", [ShotCheck("this", 4, 2), ShotCheck("this", 4, 2)],
+          requires=is_hot, text="If hot: two shot checks at +4: 2 points each."),
+        # Deep Bench
+        C("E13", "Loose Ball", O, "E", "C", [Rebound(1), RollBonus(1)], requires=cheap(),
+          text="Cost 250 or less: you get a Rebound and +1 to the roll."),
+        C("E14", "Rotation", D, "E", "C", [Adjust(pts=-1), DrawDiscard(1, 0)], requires=cheap(),
+          text="Cost 250 or less: -1 point and draw a card."),
+        C("E15", "Waiver Wire", O, "E", "U", [DrawDiscard(2, 1), If(cheap(), [RollBonus(2)])],
+          text="Draw 2 cards, then discard 1. +2 to the roll if this player costs 250 or less."),
+        C("E16", "Second Unit", O, "E", "U", [RollBonus(3)], requires=all_of(cheap(), cheap_count(3)),
+          text="Cost 250 or less, with 3+ such players on your court: +3 to the roll."),
+        C("E17", "Deep Rotation", D, "E", "R", [QuarterBuff("filter", deff=2, only=is_cheap_player)],
+          requires=cheap_count(3),
+          text="3+ players costing 250 or less on your court: rest of the quarter, they get +2 Speed/Power on defense."),
     ]
 
 

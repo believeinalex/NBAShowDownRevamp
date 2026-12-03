@@ -1,4 +1,4 @@
-# New Strategy Cards — v1
+# New Strategy Cards — v2
 
 Code: `showdown/new_strategy.py` · Power script: `scripts/card_power.py` · Output: `analysis/output/card_power.txt`
 
@@ -9,13 +9,13 @@ Code: `showdown/new_strategy.py` · Power script: `scripts/card_power.py` · Out
 | Neutral | N | Glue any deck can play | — |
 | Pace & Space | P | 3-point shot checks | **Sniper** |
 | Bully Ball | B | Power, rebounds, 15+ Power dunks | **Bruiser** |
-| Heliocentric Star | H | Franchise player (the most expensive player on your court), assists | cost |
+| Heliocentric Star | H | Franchise player (the most expensive player on your court); **superstar** = a franchise player costing at least twice any teammate on the court | cost |
 | Switch-Everything D | D | Strong defense (the 2002 set's defense was weak) | **Stopper** |
 | Heat Check | M | Hot markers | **Microwave** |
 | Deep Bench | E | Cheap players (cost 250 or less), bench depth | cost |
 
-- **88 designs**: 16 Neutral (6 common, 6 uncommon, 4 rare) and 12 per lane (4/4/4).
-- **Cube copies**: common ×3, uncommon ×2, rare ×1, for **178 strategy cards**. The target is about 240, so v2 adds cards.
+- **118 designs**: 16 Neutral (6 common, 6 uncommon, 4 rare) and 17 per lane (6/6/5).
+- **Cube copies**: common ×3, uncommon ×2, rare ×1, for **244 strategy cards**, which meets the 8-drafter target of about 240.
 - **Keywords** (`scripts/assign_keywords.py`), on about 108 of the 228 players:
 
   | Keyword | Rule |
@@ -47,20 +47,33 @@ Other changes from that pass:
 - Lane-wide quarter buffs were cut from +2/+3 to +1/+2.
 - Weak cards got a fallback: Wall Up adds a Rebound, Shake It Off gives +2 to the roll, and Legacy Game now works from Q3.
 
-## v1 result (final prices, 12 rosters × 8 games per lane)
+## v2 changes
+
+- **Lane hooks on rares.** Generic rares now need their lane to reach full strength:
+  - Chase-Down Block and Pick Six reward Stoppers.
+  - On Fire needs a Microwave or a hot player; Heat Wave needs a Microwave on the court.
+  - Logo Three is Sniper only.
+  - Sixth Man of the Year needs 2+ cheap players on the court.
+  - Kill the Momentum costs 2 discards.
+- **Superstar hook for Heliocentric.** Isolation, Takeover, Superstar Whistle and Legacy Game scale up for a superstar. MVP Mode, Star Treatment and The Closer require one. Open Look rewards the teammates of a superstar. This gives the lane a real deckbuilding cost: one star plus a cheap supporting cast.
+- **30 new designs** (2 commons, 2 uncommons and 1 rare per lane). They are mostly keyword-scaled commons ("+X; more if a Sniper or Bruiser or Stopper") and court-count payoffs ("2+ Snipers", "2+ Stoppers", "3+ cheap players").
+
+## v2 result (final prices, 16 rosters × 8 games per lane)
 
 | Lane | Mean in-lane power |
 |---|---|
 | Neutral | 1.83 |
-| Pace & Space | 2.39 |
-| Bully Ball | 2.29 |
-| Heliocentric Star | 1.91 |
-| Switch-Everything D | 2.57 |
-| Heat Check | 2.58 |
-| Deep Bench | 2.16 |
+| Pace & Space | 2.28 |
+| Bully Ball | 2.09 |
+| Heliocentric Star | 1.88 |
+| Switch-Everything D | 2.41 |
+| Heat Check | 2.22 |
+| Deep Bench | 2.12 |
 
-Open items for v2:
-- **Rares still slightly high:** about 3.6–4.3 for Splash Brothers, DPOY, On Fire, Heat Wave, Chase-Down Block, Pick Six and Kill the Momentum. That is acceptable for lane payoffs and is the next trim.
-- **Rares that aren't lane-specific:** many generic rares (Pick Six, Chase-Down Block, Heat Wave, MVP Mode) play as well off-lane. They need lane hooks so drafters are pulled into lanes.
-- **Heliocentric** is the weakest lane, because every team has a franchise player, so its cards aren't really gated.
+Most lane rares are now worth about 1 point or less off-lane (for example MVP Mode 0.45, No Easy Buckets 0.44, Splash Brothers 0.88, DPOY 1.02), so they pull drafters into lanes.
+
+Open items:
+- **Rares above target:** the top rares sit at 3.5–4.1 (Splash Brothers 4.09, Heat Wave 3.89, No Easy Buckets 3.88). That's acceptable for build-around payoffs; the plan is to confirm with full simulated drafts before trimming further.
+- **Cards that work in any lane:** about 50 cards play as well off-lane, mostly commons and Neutral glue. That's intended for commons, but Catch Fire and Sixth Man of the Year are still a bit generic.
 - **Transition Bucket** reads as weak. The bot values a discard at a full card, and in the 2002 sim the same template (Tomahawk Dunk) was a top card, so the bot probably undervalues it.
+- **Next step:** draft bots and full simulated drafts to measure lane win rates, not just card power.
