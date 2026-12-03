@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 POSITIONS = ("PG", "SG", "SF", "PF", "C")
@@ -38,6 +38,7 @@ class PlayerCard:
     rows: tuple[Row, ...]
     shot_line: int  # shot check succeeds on total >= shot_line
     keywords: tuple[str, ...] = ()  # e.g. ("Sniper",): archetype tags strategy cards can reference
+    sim_value: float = field(default=0.0, compare=False)  # simulated margin value (pricing), for draft bots
 
     def result(self, total: int) -> Row:
         total = max(1, total)
@@ -104,6 +105,7 @@ def load_cards(path: str | Path) -> list[PlayerCard]:
                     rows=rows,
                     shot_line=int(shot) if shot else default_shot_line(rows),
                     keywords=tuple(k for k in (rec.get("keywords") or "").split("/") if k),
+                    sim_value=float(rec.get("sim_value") or 0.0),
                 )
             )
     return cards

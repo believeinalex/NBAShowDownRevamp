@@ -1,4 +1,4 @@
-# New Strategy Cards — v2
+# New Strategy Cards — v3
 
 Code: `showdown/new_strategy.py` · Power script: `scripts/card_power.py` · Output: `analysis/output/card_power.txt`
 
@@ -12,7 +12,7 @@ Code: `showdown/new_strategy.py` · Power script: `scripts/card_power.py` · Out
 | Heliocentric Star | H | Franchise player (the most expensive player on your court); **superstar** = a franchise player costing at least twice any teammate on the court | cost |
 | Switch-Everything D | D | Strong defense (the 2002 set's defense was weak) | **Stopper** |
 | Heat Check | M | Hot markers | **Microwave** |
-| Deep Bench | E | Cheap players (cost 250 or less), bench depth | cost |
+| Deep Bench | E | **Role players** (cost at most half your franchise player), bench depth. v3 changed this from "cost 250 or less"; see `docs/draft-sim.md` | cost |
 
 - **118 designs**: 16 Neutral (6 common, 6 uncommon, 4 rare) and 17 per lane (6/6/5).
 - **Cube copies**: common ×3, uncommon ×2, rare ×1, for **244 strategy cards**, which meets the 8-drafter target of about 240.

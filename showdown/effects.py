@@ -353,8 +353,11 @@ class QuarterBuff(Effect):
     off: int = 0
     deff: int = 0
     only: Optional[Callable[["PlayerState"], bool]] = None
+    only_view: Optional[Callable[[View], Callable[["PlayerState"], bool]]] = None  # filter fixed at play time
 
     def _applies(self, view: View) -> Callable[["PlayerState"], bool]:
+        if self.scope == "filter" and self.only_view is not None:
+            return self.only_view(view)
         if self.scope == "others":
             me = view.me
             return lambda ps: ps is not me

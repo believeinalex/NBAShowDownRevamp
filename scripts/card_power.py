@@ -33,8 +33,6 @@ def lane_weight(lane):
     if lane in KW:
         word = KW[lane]
         return lambda c: 6.0 if word in c.keywords else 1.0
-    if lane == "E":
-        return lambda c: 6.0 if c.points <= 250 else 0.5
     return lambda c: 1.0
 
 

@@ -1,4 +1,4 @@
-"""New-set strategy cards, v2: six lanes plus neutral, with C/U/R rarity.
+"""New-set strategy cards, v3: six lanes plus neutral, with C/U/R rarity.
 
 Lanes (see docs/new-set-strategy.md):
   N  Neutral                - glue any deck can play
@@ -7,7 +7,7 @@ Lanes (see docs/new-set-strategy.md):
   H  Heliocentric Star      - your franchise player (highest cost on the court), assists
   D  Switch-Everything D    - Stopper keyword, strong defense (the 2002 set's defense was weak)
   M  Heat Check             - hot markers, Microwave keyword
-  E  Deep Bench             - cheap players (cost <= 250), bench depth
+  E  Deep Bench             - role players (cost at most half your franchise player), bench depth
 
 Cube copies by rarity: C x3, U x2, R x1.
 Design rules learned from the 2002 analysis:
@@ -22,7 +22,7 @@ from .effects import (Adjust, Branch, BruteForce, Card, Cleanse, CoolTeam, DrawD
                       ShotCheck, StatMod, TeamHotMarkers, View, ZeroPoints)
 from .original_strategy import all_of, any_of, at_least, is_hot, more
 
-CHEAP = 250  # Deep Bench threshold
+CHEAP = 250  # legacy absolute threshold (unused by cards since v3)
 COPIES = {"C": 3, "U": 2, "R": 1}
 
 
@@ -70,6 +70,33 @@ def bench_size(v: View) -> int:
 
 def cheap_on_court(v: View) -> int:
     return sum(ps.card.points <= CHEAP for ps in v.owner.lineup.values())
+
+
+def franchise_cost(side) -> int:
+    return max((ps.card.points for ps in side.lineup.values()), default=0)
+
+
+def role(who: str = "this"):
+    """Role player: costs at most half as much as his team's franchise player (on the court)."""
+    def cond(v: View) -> bool:
+        side = v.side_of(who)
+        return 2 * v.player(who).card.points <= franchise_cost(side)
+    return cond
+
+
+def role_on_court(v: View) -> int:
+    top = franchise_cost(v.owner)
+    return sum(2 * ps.card.points <= top for ps in v.owner.lineup.values())
+
+
+def role_count(n: int):
+    return lambda v: role_on_court(v) >= n
+
+
+def role_filter(v: View):
+    """QuarterBuff filter, fixed when the card is played."""
+    top = franchise_cost(v.owner)
+    return lambda ps: 2 * ps.card.points <= top
 
 
 def hot_markers(v: View) -> int:
@@ -271,31 +298,31 @@ def build() -> list[Card]:
           text="Discard 2 cards to play. Each hot opposing player gets a cold marker."),
 
         # ================================================================ Deep Bench
-        C("E01", "Hustle Play", O, "E", "C", [Score("this", 1), Adjust(reb=1)], requires=cheap(),
-          text="Cost 250 or less: score 1 point and +1 Rebound."),
-        C("E02", "Fresh Legs", O, "E", "C", [RollBonus(2), If(lambda v: v.me.benched_last_quarter, [RollBonus(3)])],
-          text="+2 to the roll; +5 if this player was on the bench last quarter."),
-        C("E03", "Glue Guy", O, "E", "C", [Adjust(ast=1, reb=1), RollBonus(1)], requires=cheap(),
-          text="Cost 250 or less: +1 to the roll, +1 Assist, +1 Rebound."),
-        C("E04", "Bench Mob", D, "E", "C", [StatMod("def", 3, 3)], requires=cheap(),
-          text="Cost 250 or less: +3 Speed/Power on defense."),
-        C("E05", "Spark Plug", O, "E", "U", [RollBonus(4)], requires=cheap(300),
-          text="Cost 300 or less: +4 to the roll."),
+        C("E01", "Hustle Play", O, "E", "C", [Score("this", 1), Adjust(reb=1)], requires=role(),
+          text="Role player: score 1 point and +1 Rebound."),
+        C("E02", "Fresh Legs", O, "E", "C", [RollBonus(3), If(lambda v: v.me.benched_last_quarter, [RollBonus(2)])],
+          text="+3 to the roll; +5 if this player was on the bench last quarter."),
+        C("E03", "Glue Guy", O, "E", "C", [Adjust(ast=1, reb=1), RollBonus(1)], requires=role(),
+          text="Role player: +1 to the roll, +1 Assist, +1 Rebound."),
+        C("E04", "Bench Mob", D, "E", "C", [StatMod("def", 3, 3), Adjust(pts=-1)], requires=role(),
+          text="Role player: +3 Speed/Power on defense and -1 point."),
+        C("E05", "Spark Plug", O, "E", "U", [RollBonus(4)], requires=role(),
+          text="Role player: +4 to the roll."),
         C("E06", "Next Man Up", O, "E", "U", [RollBonusFor(bench_size, 1, 4)],
           text="+1 to the roll for each player on your bench (max +4)."),
-        C("E07", "Energy Guy", D, "E", "U", [Adjust(pts=-1), Rebound(1)], requires=cheap(),
-          text="Cost 250 or less: -1 point and you get a Rebound."),
-        C("E08", "Depth Chart", O, "E", "U", [Score("this", 1), DrawDiscard(1, 0)], requires=cheap(300),
-          text="Cost 300 or less: score 1 point and draw a card."),
-        C("E09", "Sixth Man of the Year", O, "E", "R", [Score("this", 1), If(cheap_count(3), [Score("this", 1), Branch([(1, 15, []), (16, 20, [GiveMarker("this", True)])])])],
-          requires=all_of(cheap(), cheap_count(2)), text="Cost 250 or less, with 2+ such players on your court: score 1 point. With 3+ such players on your court: score 2 instead, "
+        C("E07", "Energy Guy", D, "E", "U", [Adjust(pts=-1), Rebound(1)], requires=role(),
+          text="Role player: -1 point and you get a Rebound."),
+        C("E08", "Depth Chart", O, "E", "U", [Score("this", 1), DrawDiscard(1, 0)], requires=role(),
+          text="Role player: score 1 point and draw a card."),
+        C("E09", "Sixth Man of the Year", O, "E", "R", [Score("this", 1), If(role_count(3), [Score("this", 1), Branch([(1, 15, []), (16, 20, [GiveMarker("this", True)])])])],
+          requires=all_of(role(), role_count(2)), text="Role player, with 2+ role players on your court: score 1 point. With 3+ such players on your court: score 2 instead, "
                                  "and roll: 16-20 hot marker."),
-        C("E10", "Role Players Win Rings", O, "E", "R", [QuarterBuff("filter", off=2, only=is_cheap_player)],
-          text="Rest of the quarter: your players costing 250 or less get +2 Speed/Power on offense."),
-        C("E11", "Two-Way Contract", O, "E", "R", [ScoreFor(cheap_on_court, 1, 3)],
-          text="Score 1 point per player costing 250 or less on your court (max 3)."),
-        C("E12", "Junkyard Dog", D, "E", "R", [Adjust(pts=-4), Rebound(1)], requires=all_of(cheap(), more("power")),
-          text="Cost 250 or less with more Power: -4 points and you get a Rebound."),
+        C("E10", "Role Players Win Rings", O, "E", "R", [QuarterBuff("filter", off=3, only_view=role_filter)],
+          text="Rest of the quarter: your role players get +3 Speed/Power on offense."),
+        C("E11", "Two-Way Contract", O, "E", "R", [ScoreFor(role_on_court, 1, 3)],
+          text="Score 1 point per role player on your court (max 3)."),
+        C("E12", "Junkyard Dog", D, "E", "R", [Adjust(pts=-4), Rebound(1)], requires=all_of(role(), more("power")),
+          text="Role player with more Power: -4 points and you get a Rebound."),
         # ================================================================ v2 additions
         # Pace & Space
         C("P13", "Spot-Up", O, "P", "C", [RollBonus(1), If(kw("Sniper"), [RollBonus(2)])],
@@ -355,17 +382,17 @@ def build() -> list[Card]:
         C("M17", "Unconscious", O, "M", "R", [ShotCheck("this", 4, 2), ShotCheck("this", 4, 2)],
           requires=is_hot, text="If hot: two shot checks at +4: 2 points each."),
         # Deep Bench
-        C("E13", "Loose Ball", O, "E", "C", [Rebound(1), RollBonus(1)], requires=cheap(),
-          text="Cost 250 or less: you get a Rebound and +1 to the roll."),
-        C("E14", "Rotation", D, "E", "C", [Adjust(pts=-1), DrawDiscard(1, 0)], requires=cheap(),
-          text="Cost 250 or less: -1 point and draw a card."),
-        C("E15", "Waiver Wire", O, "E", "U", [DrawDiscard(2, 1), If(cheap(), [RollBonus(2)])],
-          text="Draw 2 cards, then discard 1. +2 to the roll if this player costs 250 or less."),
-        C("E16", "Second Unit", O, "E", "U", [RollBonus(3)], requires=all_of(cheap(), cheap_count(3)),
-          text="Cost 250 or less, with 3+ such players on your court: +3 to the roll."),
-        C("E17", "Deep Rotation", D, "E", "R", [QuarterBuff("filter", deff=2, only=is_cheap_player)],
-          requires=cheap_count(3),
-          text="3+ players costing 250 or less on your court: rest of the quarter, they get +2 Speed/Power on defense."),
+        C("E13", "Loose Ball", O, "E", "C", [Rebound(1), RollBonus(2)], requires=role(),
+          text="Role player: you get a Rebound and +2 to the roll."),
+        C("E14", "Rotation", D, "E", "C", [Adjust(pts=-1), DrawDiscard(1, 0)], requires=role(),
+          text="Role player: -1 point and draw a card."),
+        C("E15", "Waiver Wire", O, "E", "U", [DrawDiscard(2, 1), If(role(), [RollBonus(2)])],
+          text="Draw 2 cards, then discard 1. +2 to the roll if this player is a role player."),
+        C("E16", "Second Unit", O, "E", "U", [RollBonus(4)], requires=all_of(role(), role_count(2)),
+          text="Role player, with 2+ role players on your court: +4 to the roll."),
+        C("E17", "Deep Rotation", D, "E", "R", [QuarterBuff("filter", deff=3, only_view=role_filter)],
+          requires=role_count(2),
+          text="2+ role players on your court: rest of the quarter, they get +3 Speed/Power on defense."),
     ]
 
 
