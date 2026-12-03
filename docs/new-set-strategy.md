@@ -47,21 +47,20 @@ Other changes from that pass:
 - Lane-wide quarter buffs were cut from +2/+3 to +1/+2.
 - Weak cards got a fallback: Wall Up adds a Rebound, Shake It Off gives +2 to the roll, and Legacy Game now works from Q3.
 
-## v1 result (12 rosters × 8 games per lane)
+## v1 result (final prices, 12 rosters × 8 games per lane)
 
 | Lane | Mean in-lane power |
 |---|---|
-| Neutral | 1.81 |
-| Pace & Space | 2.36 |
-| Bully Ball | 2.20 |
-| Heliocentric Star | 1.84 |
-| Switch-Everything D | 2.50 |
-| Heat Check | 2.47 |
-| Deep Bench | 2.19 |
+| Neutral | 1.83 |
+| Pace & Space | 2.39 |
+| Bully Ball | 2.29 |
+| Heliocentric Star | 1.91 |
+| Switch-Everything D | 2.57 |
+| Heat Check | 2.58 |
+| Deep Bench | 2.16 |
 
 Open items for v2:
 - **Rares still slightly high:** about 3.6–4.3 for Splash Brothers, DPOY, On Fire, Heat Wave, Chase-Down Block, Pick Six and Kill the Momentum. That is acceptable for lane payoffs and is the next trim.
 - **Rares that aren't lane-specific:** many generic rares (Pick Six, Chase-Down Block, Heat Wave, MVP Mode) play as well off-lane. They need lane hooks so drafters are pulled into lanes.
 - **Heliocentric** is the weakest lane, because every team has a franchise player, so its cards aren't really gated.
 - **Transition Bucket** reads as weak. The bot values a discard at a full card, and in the 2002 sim the same template (Tomahawk Dunk) was a top card, so the bot probably undervalues it.
-- **Re-check everything** against the final player prices (the re-price is pending).
