@@ -1,0 +1,25 @@
+num,name,type,keyword,text,flavor
+S01,3 Pointer,Offense,3 Point,"This player makes a shot check at +2. If he succeeds, he scores 3 points.",He's got crazy range.
+S02,Aggressive Play,Offense,,Roll a die. 1-4: The opposing player takes 2 foul shots. 5-20: This player gets +3 to his scoring roll.,"When you go to the hole strong, good things usually happen."
+S03,Alley-Oop,Offense,Dunk,"Discard a card to play Alley-Oop. If this player has either Speed or Power 15 or more, he scores 2 points and gets +1 Assist on his scoring roll.",Desmond Mason is the '00-'01 dunk champion. Here comes the thunder!
+S04,And One!,Offense,,This player scores 1 point.,Finish Strong.
+S05,Blink and You'll Miss Him,Offense,,This player gets +2 Speed on offense.,"Whoops, he blinked."
+S06,Brute Force,Offense,Dunk,"If this player has Power 15 or more, discard up to 3 other cards from your hand to have him score twice that many points.","Be careful, those backboards are expensive!"
+S07,Clean the Glass,Offense,,This player gets +1 Rebound on his scoring roll.,Tim Duncan is one of the league's leading window washers.
+S08,Clutch Shot,Offense,,"This player makes a shot check at +4. If he succeeds, he scores 2 points. If the original roll was 1-2, he gets a cold marker. If it was 19-20, he gets a hot marker.",Swoosh! Nothing but net.
+S09,Double-Foul,Offense,Foul Shot,"Your opponent chooses one of his or her players and that player takes 1 foul shot. If he misses, he gets a cold marker.",Payton and Malone play to win.
+S10,Drive the Lane,Offense,Foul Shot,"If this player has more Speed than the opposing player, he takes 2 foul shots and you roll a die. 1-16: No effect. 17-20: The opposing player gets a cold marker.",The easiest points in the NBA are from the free throw line.
+S11,Find the Open Man,Offense,,"If the opposing player is double-teaming someone else, this player gets +4 to his scoring roll.",That's the price you pay.
+S12,From Way Downtown!,Offense,3 Point,"This player makes a shot check at +1. If he succeeds, he scores 3 points. If the original roll was 1-3, he gets a cold marker. If it was 18-20, he gets a hot marker.","The very definition of clutch, Reggie Miller once scored 8 points in 10 seconds during a playoff game."
+S13,Half-Court Set,Offense,,This player gets +1 Assist on his scoring roll.,"In the '00-'01 season, Gary Payton averaged 8.1 assists with only 1.61 turnovers per game."
+S14,He's Heating Up!,Offense,,Roll a die. 1-15: No effect. 16-20: This player gets a hot marker.,He's in a special place.
+S15,Hot Hand,Offense,Foul Shot,"If this player has any hot markers, he takes 3 foul shots.","Rasheed Wallace has a career field-goal percentage of 51.8%. When he gets hot, you can't stop him, you can only hope to contain him."
+S16,It's My Job-It's What I Do,Offense,,"This player scores no points on his scoring roll (he still gets Rebounds and assists). For the rest of this quarter, your other players get +1 Speed and +1 Power on offense.",Draw the D and pass the pill.
+S17,Jumper,Offense,,"This player makes a shot check at +5. If he succeeds, he scores 2 points.",Some say the jumper is a lost skill. Others lead the league in scoring.
+S18,Killer Crossover,Offense,,Roll a die. 1-18: No effect. 19-20: This player gets a hot marker and the opposing player gets a cold marker.,"Francis breaks left, he breaks right, and then he breaks your ankles!"
+S19,Layup,Offense,,"If this player has 2 more Speed and 2 more Power than the opposing player, he scores 2 points.",That'll help the field-goal percentage!
+S20,Outside Pick,Offense,3 Point,"Discard a card to play Outside Pick. This player makes a shot check at +7. If he succeeds, he scores 3 points.","Malone knows how to set a pick, and Stockton sure knows how to use it."
+S21,Power Move,Offense,,This player gets +2 Power on offense.,It's all about location
+S22,Rimshaker,Offense,,"If this player has Power 15 or more and has any hot markers, he scores 2 points and gets another hot marker.",Vince Carter needs his daily dose of iron.
+S23,Run 'N Gun,Offense,,"This player scores 2 points and your team loses 1 assist, if any.",Sometimes you have to ride a hot player.
+S24,Scrapping in the Paint,Offense,,Roll a die. 1-10: This player gets -1 rebound on his scoring roll (but not less than 0). 11-20: This player gets +2 rebounds on his scoring roll.,
