@@ -29,7 +29,7 @@ Script: `scripts/sim_original.py`. Full output: `analysis/output/sim_original_wi
   | All Over the Place | needs a double-team |
   | It's My Job, Double-Foul | the bots never judge them worth playing |
 
-- **Starting the Fast Break is played 38% of the time but measures negative.** The bots probably undervalue rebounds when trading one for 2 assists. Bot calibration item: the measured value of a rebound looks higher than `w_reb = 0.8`.
+- **Starting the Fast Break is played 38% of the time but measures at about blank level.** Calibration (below) shows the bots value rebounds correctly, so this is a genuinely weak card, not a misplay.
 
 ## Players with cards in play
 The correlation with printed cost holds at **r = 0.955** (0.958 without cards). The same players stand out as mispriced:
@@ -43,4 +43,30 @@ Baron Davis's 16 Speed doesn't earn its price with **random** decks. His payoff 
 2. **Flat points with no conditions are the most efficient effect** (Tomahawk Dunk, foul shots, Run 'N Gun). Keep these at uncommon or rare, or attach real costs, so they don't become auto-picks.
 3. **Cards that cancel a roll** (This Is My House!) and **−points cards** (Tough Shot) are the best defense. Defense cards that only add stats are weak (Good D!, Quick Feet).
 4. **Situational cards that are never played** (bench-only, double-team-only) feel bad in Limited. Either make them reliable or give them a fallback mode.
-5. **The bots need tuning before they can price the new set:** the value of a rebound, deliberate benching (Defensive Stopper), quarter-long plays (It's My Job, De-fense!), and deck-aware drafting.
+5. **Offense beats defense in the 2002 set.** Roster-aware decks (below) are about 85% offense cards. If we want defense to be a real lane (Switch-Everything D), the new set's defense cards must be stronger than the originals.
+
+## Bot calibration (`scripts/calibrate.py`, `scripts/head_to_head.py`)
+Paired handicap experiments, 4,000 game pairs each, with common random numbers:
+
+| Resource | Measured value | Bot setting |
+|---|---|---|
+| 1 rebound | **0.79 ± 0.004** points (the track maxes out, so less than 1) | `w_reb = 0.8` ✓ |
+| 1 banked assist (at tip-off) | **1.05 ± 0.02** points | `assist_bank_value = 0.6` |
+| +1 on one scoring roll | **0.41 ± 0.005** points | `stat_point_value = 0.3` |
+
+Assists are worth about 2.5 times a flat +1 because they're spent exactly when they push a roll into the next chart row. Even so, a head-to-head sweep found the **current bot settings are the best tested**:
+- Raising the assist-holding value makes bots hoard assists and lose about 0.45 points a game.
+- Changes to the card-play threshold and stat-point value moved results by less than 0.1 points a game.
+
+The spending threshold should sit below an assist's average value, so `0.6` stays.
+
+## Roster-aware deckbuilding (`showdown/deckbuild.py`, `scripts/test_deckbuild.py`)
+The deckbuilder plays 10 practice games, records each card's gain at every roll, then fills the deck greedily by the expected best gain over the window a card is held, with diminishing value for extra copies.
+
+- **Built decks beat random decks by +12.7 ± 0.9 points a game (67% win rate)** in 960 mirror matches with the same roster on both sides.
+- **The built decks converge on about 12 cards:** 4× each of Tomahawk Dunk, From Way Downtown!, 3 Pointer, Take Two and Tough Shot, plus Outside Pick, Run 'N Gun, Clutch Shot, Drive the Lane, He's Heating Up! and Jumper.
+- **30 of the 50 cards were never chosen** for any of 24 random rosters. That includes all the 15+ build-arounds, because no sampled player has 15+ Power.
+
+For the cube, these are the cards that would be first picks if reprinted as-is. Their power has to be spread across lanes, and the dead half of the set needs to become playable.
+
+Not yet done: deliberate benching (the bots never set up Defensive Stopper). It's low value, since that card is weak anyway.

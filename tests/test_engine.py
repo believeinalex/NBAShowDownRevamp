@@ -178,3 +178,27 @@ def test_stronger_team_wins_more():
     wins = sum(Game(team("S", strong), HeuristicBot(), team("W", weak), HeuristicBot(), rng=rng).play().winner == 0
                for _ in range(200))
     assert wins > 190
+
+
+# ---------------------------------------------------------------- deckbuilding / hooks
+def test_deckbuild_respects_limits():
+    from showdown.deckbuild import build_deck, sample_gains
+    rng = random.Random(2)
+    roster = [CARDS[n] for n in MAVS]
+    gains = sample_gains(roster, ORIGINAL_CARDS, lambda r: team("O", CELTICS, random_deck(r)), rng, games=1)
+    deck_ = build_deck(gains, ORIGINAL_CARDS, 40, rng)
+    assert len(deck_) == 40
+    from collections import Counter
+    assert max(Counter(c.name for c in deck_).values()) <= 4
+    limited = build_deck(gains, ORIGINAL_CARDS, 40, rng, available={"Jumper": 1, "Tough Shot": 2})
+    assert len(limited) == 40
+    counts = Counter(c.name for c in limited)
+    assert counts["Jumper"] <= 1 and counts["Tough Shot"] <= 2
+
+
+def test_handicaps_apply():
+    from showdown.game import Handicap
+    g = Game(team("A", CELTICS), HeuristicBot(), team("B", MAVS), HeuristicBot(), rng=random.Random(1))
+    g.handicaps[0] = Handicap(start_assists=4)
+    g.setup()
+    assert g.sides[0].assists == 4 and g.sides[1].assists == 0

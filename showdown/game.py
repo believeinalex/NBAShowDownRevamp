@@ -136,6 +136,14 @@ class Bot(Protocol):
 
 
 @dataclass
+class Handicap:
+    """Experiment knobs (all zero in real games)."""
+    start_assists: int = 0
+    roll_bonus: int = 0  # added to every scoring roll
+    reb_per_quarter: int = 0  # free rebounds at the start of each quarter
+
+
+@dataclass
 class GameResult:
     scores: tuple[int, int]
     quarter_scores: tuple[list[int], list[int]]
@@ -159,6 +167,9 @@ class Game:
         self.quarter = 0
         self.log_enabled = log
         self.events: list[str] = []
+        self.handicaps = [Handicap(), Handicap()]
+        # optional callback(game, ctx) before cards are played on each roll (analysis hook)
+        self.observer = None
 
     # -- helpers used by effects -----------------------------------------
     def log(self, msg: str) -> None:
@@ -204,6 +215,8 @@ class Game:
             side.draw(self.rules.starting_hand)
             side.bench = [PlayerState(c) for c in side.team.roster]
             side.box = {c.name: [0, 0, 0, 0] for c in side.team.roster}
+        for side, h in zip(self.sides, self.handicaps):
+            side.assists = min(self.rules.assist_track_max, h.start_assists)
 
     def set_lineups(self, first: int) -> None:
         for i in (first, 1 - first):
@@ -266,6 +279,9 @@ class Game:
                     self.sides[i].double_team = dt
         start_scores = [s.score for s in self.sides]
         self.rebound_track = 0
+        for side, h in zip(self.sides, self.handicaps):
+            if h.reb_per_quarter:
+                self.move_rebounds(side, h.reb_per_quarter)
         turn = first
         for _ in range(10):
             side = self.sides[turn]
@@ -306,6 +322,10 @@ class Game:
         ctx = RollContext(self, side, opp, pos, stat)
         self.log(f"Q{self.quarter} {side.team.name} {player.card.name} ({pos}, {stat}) "
                  f"vs {ctx.defense_player.card.name}")
+
+        if self.observer is not None:
+            self.observer(self, ctx)
+        ctx.mods.roll_bonus += self.handicaps[self.sides.index(side)].roll_bonus
 
         allowed = [1, 1]  # cards the offense / defense may play on this roll
         for who, s in ((0, side), (1, opp)):
