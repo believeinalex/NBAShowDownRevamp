@@ -1,231 +1,231 @@
-games=800  originals: corr(curve, printed)=0.834  curve coef=[  1.837  47.59  347.716]
-new cards: 228; cost range 250-1970; 800+: 27, 10-150: 0
+games=120000  originals: corr(curve, printed)=0.959  curve coef=[1.79000e-01 2.48100e+01 3.64614e+02]
+new cards: 228; cost range 10-1620; 800+: 28, 10-150: 59
 
-Luka Doncic              LAL  PG/SG     S17 P12 val +19.43  cost  1970
-Scottie Barnes           TOR  SF/PF/C   S13 P13 val +18.71  cost  1880
-Franz Wagner             ORL  SF/PF     S13 P10 val +18.70  cost  1880
-Giannis Antetokounmpo    MIA  PF/C      S 9 P16 val +18.35  cost  1840
-Cade Cunningham          DET  PG/SG     S17 P10 val +16.60  cost  1640
-Pascal Siakam            IND  PF/C      S 9 P12 val +15.52  cost  1530
-Jayson Tatum             BOS  SF/PF     S14 P12 val +13.93  cost  1370
-Jaylen Brown             PHI  SG/SF/PF  S11 P10 val +13.92  cost  1370
-James Harden             CLE  PG/SG     S14 P 8 val +13.54  cost  1330
-Deni Avdija              POR  SG/SF/PF  S12 P10 val +12.83  cost  1260
-Shai Gilgeous-Alexander  OKC  PG        S16 P11 val +12.56  cost  1240
-Tyrese Maxey             PHI  PG        S17 P10 val +12.37  cost  1220
-Nikola Jokic             DEN  C         S13 P15 val +11.68  cost  1150
-Karl-Anthony Towns       NY   PF/C      S 9 P15 val +11.60  cost  1150
-Jalen Johnson            ATL  SF/PF     S13 P12 val +10.42  cost  1040
-Anthony Edwards          MIN  PG/SG     S14 P10 val +10.18  cost  1020
-Devin Booker             PHO  PG/SG     S13 P 9 val +10.11  cost  1020
-Austin Reaves            LAL  PG/SG/SF  S13 P 9 val  +9.74  cost   990
-Darius Acuff Jr.         SAC  PG        S14 P 6 val  +9.47  cost   960
-Victor Wembanyama        SA   C         S13 P17 val  +9.46  cost   960
-Paul George              BOS  SF/PF     S13 P 8 val  +9.32  cost   950
-Bam Adebayo              MIA  PF/C      S10 P12 val  +8.86  cost   910
-Jeremiah Fears           NO   PG/SG     S11 P 7 val  +8.77  cost   910
-Cooper Flagg             DAL  SG/SF/PF  S13 P11 val  +8.23  cost   860
-RJ Barrett               TOR  SG/SF/PF  S 9 P 8 val  +7.96  cost   840
-Tyler Herro              MIL  PG/SG     S13 P 9 val  +7.39  cost   800
-Alperen Sengün           HOU  PF/C      S 8 P12 val  +7.34  cost   800
-Anthony Davis            WAS  PF/C      S 8 P13 val  +7.26  cost   790
-Amen Thompson            HOU  PG/SG/SF  S 9 P10 val  +7.25  cost   790
-Donovan Mitchell         CLE  PG/SG     S14 P 9 val  +7.25  cost   790
-Stephen Curry            GS   PG        S14 P 9 val  +7.08  cost   780
-Michael Porter Jr.       BKN  SF/PF     S 8 P10 val  +6.86  cost   760
-Kyrie Irving             DAL  PG/SG     S13 P 8 val  +6.83  cost   760
-Josh Giddey              CHI  PG/SG     S13 P 8 val  +6.81  cost   760
-Dyson Daniels            ATL  SG/SF     S15 P 9 val  +6.69  cost   750
-Jamal Murray             DEN  PG        S16 P10 val  +6.67  cost   750
-Brandon Miller           CHA  SF/PF     S 9 P 9 val  +6.11  cost   710
-Trey Murphy III          NO   SG/SF     S13 P 8 val  +6.00  cost   700
-Zach LaVine              SAC  PG/SG/SF  S11 P 7 val  +5.91  cost   690
-Ayo Dosunmu              MIN  PG/SG     S13 P 9 val  +5.86  cost   690
-Nickeil Alexander-Walker ATL  PG/SG     S13 P 8 val  +5.77  cost   680
-Kon Knueppel             CHA  SG/SF     S10 P 8 val  +5.51  cost   670
-Zion Williamson          NO   PF/C      S 7 P11 val  +5.34  cost   650
-LeBron James             PHI  SF/PF     S11 P 9 val  +5.17  cost   640
-Dylan Harper             SA   PG/SG/SF  S10 P 8 val  +5.06  cost   640
-Keyonte George           UTA  PG/SG     S13 P 6 val  +4.72  cost   610
-Joel Embiid              PHI  C         S 5 P12 val  +4.67  cost   610
-Yaxel Lendeborg          GS   SF/PF     S10 P10 val  +4.62  cost   610
-Jalen Brunson            NY   PG        S14 P 8 val  +4.46  cost   600
-Evan Mobley              CLE  PF/C      S 7 P13 val  +4.39  cost   590
-Walker Kessler           LAL  C         S 5 P16 val  +4.30  cost   590
-Tyrese Haliburton        IND  PG/SG     S15 P 7 val  +4.25  cost   580
-Desmond Bane             ORL  SG/SF     S13 P 8 val  +4.24  cost   580
-Paolo Banchero           ORL  PF        S 9 P10 val  +4.23  cost   580
-Kevin Durant             HOU  SG/SF/PF  S11 P10 val  +4.22  cost   580
-Lauri Markkanen          UTA  SF/PF     S 7 P 9 val  +4.12  cost   570
-Ajay Mitchell            OKC  PG/SG/SF  S11 P 7 val  +4.04  cost   570
-Kyshawn George           WAS  SG/SF/PF  S10 P 9 val  +4.02  cost   570
-Julius Randle            BKN  PF        S 9 P10 val  +4.00  cost   570
-Bones Hyland             MIN  PG/SG     S11 P 5 val  +3.12  cost   510
-Onyeka Okongwu           ATL  C         S 8 P11 val  +3.10  cost   510
-Jrue Holiday             POR  PG/SG     S10 P 5 val  +3.03  cost   510
-Domantas Sabonis         SAC  PF/C      S 6 P13 val  +2.90  cost   500
-Jaden McDaniels          MIN  SF        S11 P10 val  +2.74  cost   490
-Naz Reid                 CHA  PF/C      S 8 P11 val  +2.74  cost   490
-Jalen Duren              DET  C         S 5 P14 val  +2.72  cost   490
-VJ Edgecombe             PHI  PG/SG     S11 P 8 val  +2.72  cost   490
-Ausar Thompson           DET  SG/SF/PF  S11 P10 val  +2.67  cost   490
-Paul Reed                DET  PF/C      S 8 P12 val  +2.61  cost   480
-Davion Mitchell          MIA  PG        S13 P 6 val  +2.49  cost   480
-Darius Garland           LAC  PG        S13 P 6 val  +2.16  cost   460
-Ty Jerome                MEM  PG/SG     S13 P 6 val  +2.15  cost   460
-Toumani Camara           POR  SF/PF     S 9 P 9 val  +2.13  cost   460
-Ace Bailey               UTA  SF/PF     S 7 P 9 val  +2.01  cost   450
-Immanuel Quickley        TOR  PG/SG     S13 P 6 val  +1.92  cost   450
-Isaiah Stewart           MEM  PF/C      S 3 P12 val  +1.84  cost   440
-Jarace Walker            IND  SF/PF     S 7 P 7 val  +1.83  cost   440
-Brayden Burries          MIL  SG        S 8 P 7 val  +1.66  cost   430
-De'Aaron Fox             SA   PG        S10 P 6 val  +1.59  cost   430
-Coby White               CHA  PG/SG     S 8 P 4 val  +1.37  cost   420
-Anthony Black            ORL  PG/SG/SF  S11 P 8 val  +1.32  cost   410
-Tim Hardaway Jr.         MIA  SG/SF     S 4 P 2 val  +1.17  cost   410
-Neemias Queta            BOS  C         S 4 P12 val  +1.07  cost   400
-Kel'el Ware              MIL  C         S 5 P12 val  +1.03  cost   400
-Matas Buzelis            CHI  SF/PF     S 8 P10 val  +0.97  cost   400
-Dennis Schröder          CHA  PG/SG     S11 P 3 val  +0.94  cost   390
-Trae Young               WAS  PG        S16 P 5 val  +0.87  cost   390
-Cameron Boozer           MEM  PF/C      S 7 P10 val  +0.82  cost   390
-Caleb Martin             DAL  SF/PF     S 8 P 7 val  +0.80  cost   390
-LaMelo Ball              MIN  PG        S14 P 7 val  +0.73  cost   380
-Darryn Peterson          UTA  PG/SG     S11 P 6 val  +0.69  cost   380
-Andrew Nembhard          IND  PG/SG     S11 P 5 val  +0.66  cost   380
-Cam Spencer              MEM  PG/SG     S10 P 5 val  +0.58  cost   380
-De'Andre Hunter          SAC  SF/PF     S 8 P 8 val  +0.44  cost   370
-AJ Dybantsa              WAS  SF        S 7 P 9 val  +0.29  cost   360
-Kelly Oubre Jr.          IND  SF/PF     S 6 P 9 val  +0.25  cost   360
-Alexandre Sarr           WAS  C         S 5 P11 val  +0.19  cost   360
-Nicolas Claxton          CHI  C         S 3 P12 val  +0.12  cost   350
-Cedric Coward            MEM  SG/SF     S11 P10 val  +0.04  cost   350
-Ron Holland II           DET  SF/PF     S 5 P 7 val  -0.09  cost   340
-Cameron Johnson          DEN  SF/PF     S 8 P 7 val  -0.12  cost   340
-Donovan Clingan          POR  C         S 5 P13 val  -0.21  cost   340
-Norman Powell            CHI  SG/SF     S10 P 6 val  -0.27  cost   340
-Daniss Jenkins           DET  PG/SG     S12 P 5 val  -0.31  cost   330
-Ziaire Williams          LAL  SG/SF     S 8 P 5 val  -0.32  cost   330
-Day'Ron Sharpe           BKN  C         S 6 P12 val  -0.53  cost   320
-Jaime Jaquez Jr.         MIL  SG/SF/PF  S 8 P 7 val  -0.55  cost   320
-Keaton Wagler            LAC  SG        S 5 P 3 val  -0.77  cost   310
-Zach Edey                MEM  C         S 4 P13 val  -0.81  cost   310
-Draymond Green           GS   PF/C      S 6 P 9 val  -0.96  cost   300
-Mikel Brown Jr.          BKN  PG        S 8 P 2 val  -0.97  cost   300
-Jaylon Tyson             CLE  SG/SF/PF  S 7 P 6 val  -0.99  cost   300
-Josh Hart                NY   SG/SF     S 9 P 7 val  -1.01  cost   300
-Derrick White            BOS  PG/SG     S13 P 7 val  -1.05  cost   300
-Andrew Wiggins           MIA  SG/SF/PF  S 7 P 6 val  -1.05  cost   300
-Sandro Mamukelashvili    LAL  PF/C      S 5 P 9 val  -1.13  cost   300
-Pelle Larsson            MIA  SG/SF     S 8 P 4 val  -1.20  cost   290
-Gui Santos               GS   SF/PF     S 6 P 6 val  -1.30  cost   290
-Damian Lillard           POR  PG        S13 P 5 val  -1.41  cost   280
-Rudy Gobert              MIN  C         S 3 P12 val  -1.43  cost   280
-Jarrett Allen            CLE  C         S 5 P12 val  -1.44  cost   280
-Ryan Dunn                PHO  SF/PF     S 4 P 7 val  -1.47  cost   280
-Kevin Huerter            DET  SG/SF     S 9 P 5 val  -1.61  cost   280
-Precious Achiuwa         SAC  PF/C      S 4 P10 val  -1.74  cost   270
-Quentin Grimes           LAL  SG/SF     S 6 P 4 val  -1.79  cost   270
-Grayson Allen            CHA  SG/SF     S10 P 5 val  -1.83  cost   270
-Buddy Hield              CHI  SG/SF     S 9 P 5 val  -1.87  cost   270
-Kingston Flemings        ATL  PG        S 8 P 2 val  -1.88  cost   260
-Rui Hachimura            LAC  SF/PF     S 5 P 8 val  -1.91  cost   260
-Jabari Smith Jr.         HOU  PF/C      S 7 P10 val  -1.96  cost   260
-Payton Pritchard         BOS  PG        S 9 P 3 val  -1.96  cost   260
-Tre Jones                CHI  PG/SG     S11 P 5 val  -2.00  cost   260
-Daniel Gafford           DAL  C         S 3 P12 val  -2.07  cost   260
-Tari Eason               HOU  SG/SF/PF  S 8 P 8 val  -2.20  cost   250
-Brandin Podziemski       GS   PG/SG     S11 P 7 val  -2.21  cost   250
-Bradley Beal             LAC  SG/SF     S 8 P 4 val  -2.54  cost   250
-P.J. Washington          DAL  PF/C      S 6 P10 val  -2.71  cost   250
-Sidy Cissoko             POR  SF/PF     S 5 P 5 val  -2.80  cost   250
-Ja'Kobe Walter           TOR  PG/SG     S 8 P 5 val  -2.87  cost   250
-Aaron Wiggins            ATL  SG/SF     S 8 P 6 val  -2.91  cost   250
-Moussa Diabaté           CHA  C         S 3 P12 val  -2.92  cost   250
-Egor Demin               BKN  PG/SG     S 8 P 3 val  -2.93  cost   250
-Zaccharie Risacher       DAL  SF/PF     S 6 P 7 val  -2.94  cost   250
-Christian Braun          DEN  SG/SF/PF  S 7 P 8 val  -3.04  cost   250
-Luke Kornet              SA   C         S 3 P12 val  -3.05  cost   250
-Jakob Poeltl             TOR  C         S 3 P11 val  -3.06  cost   250
-Isaiah Joe               DET  SG/SF     S 9 P 5 val  -3.08  cost   250
-Collin Gillespie         PHO  PG/SG     S12 P 4 val  -3.18  cost   250
-Fred VanVleet            HOU  PG        S13 P 4 val  -3.20  cost   250
-Jonathan Kuminga         MIN  SF/PF     S 5 P 8 val  -3.29  cost   250
-Jaylen Wells             MEM  SG/SF     S 6 P 3 val  -3.40  cost   250
-Jared McCain             OKC  PG/SG     S 7 P 3 val  -3.42  cost   250
-Malik Monk               SAC  PG/SG     S 8 P 4 val  -3.44  cost   250
-Tobias Harris            SA   PF        S 5 P 8 val  -3.56  cost   250
-Naji Marshall            DAL  SG/SF/PF  S 9 P 5 val  -3.58  cost   250
-Devin Vassell            SA   SG/SF     S 8 P 5 val  -3.63  cost   250
-Will Richard             GS   SG/SF     S 8 P 3 val  -3.70  cost   250
-Aday Mara                OKC  C         S 3 P12 val  -3.75  cost   250
-Herbert Jones            NO   SG/SF     S 8 P 2 val  -3.81  cost   250
-Jalen Smith              CHI  PF/C      S 5 P12 val  -3.81  cost   250
-Luguentz Dort            ATL  SG/SF     S 6 P 3 val  -3.82  cost   250
-Tre Johnson              WAS  PG/SG/SF  S 6 P 3 val  -3.94  cost   250
-Ivica Zubac              IND  C         S 3 P12 val  -4.08  cost   250
-Myles Turner             MIL  C         S 4 P10 val  -4.18  cost   250
-Collin Murray-Boyles     TOR  PF/C      S 5 P10 val  -4.27  cost   250
-Miles Bridges            PHO  PF        S 5 P 7 val  -4.27  cost   250
-Brook Lopez              LAC  C         S 6 P10 val  -4.27  cost   250
-Sion James               CHA  SG/SF     S 4 P 2 val  -4.29  cost   250
-Tristan da Silva         ORL  SF/PF     S 8 P 7 val  -4.33  cost   250
-Matisse Thybulle         LAL  SG/SF     S12 P 6 val  -4.39  cost   250
-De'Anthony Melton        GS   PG/SG     S10 P 5 val  -4.46  cost   250
-Taylor Hendricks         MEM  PF/C      S 6 P 9 val  -4.54  cost   250
-Alex Caruso              OKC  SG/SF     S10 P 5 val  -4.58  cost   250
-John Collins             DET  PF/C      S 4 P10 val  -4.63  cost   250
-Isaiah Jackson           LAC  C         S 4 P12 val  -4.72  cost   250
-Mikal Bridges            NY   SF/PF     S 6 P 5 val  -4.74  cost   250
-Jaxson Hayes             UTA  C         S 3 P12 val  -4.81  cost   250
-Isaiah Hartenstein       OKC  C         S 4 P11 val  -4.81  cost   250
-Terrence Shannon Jr.     MIN  SG/SF     S 6 P 4 val  -4.92  cost   250
-Royce O'Neale            CHA  SF/PF     S 7 P 6 val  -4.96  cost   250
-Noah Clowney             BKN  PF/C      S 4 P 6 val  -4.97  cost   250
-Julian Champagnie        SA   SF/PF     S 5 P 7 val  -4.99  cost   250
-Allen Graves             TOR  PF        S 7 P 8 val  -5.12  cost   250
-Peyton Watson            CLE  SF/PF     S 5 P10 val  -5.15  cost   250
-Collin Sexton            LAL  PG/SG     S 7 P 3 val  -5.23  cost   250
-OG Anunoby               NY   SF/PF     S 9 P 9 val  -5.29  cost   250
-Danny Wolf               BKN  PF/C      S 4 P 8 val  -5.38  cost   250
-Oso Ighodaro             PHO  C         S 3 P10 val  -5.45  cost   250
-Ryan Rollins             MIL  PG/SG     S 9 P 5 val  -5.45  cost   250
-Jake LaRavia             LAL  SF/PF     S 5 P 5 val  -5.48  cost   250
-Stephon Castle           SA   PG/SG     S11 P 6 val  -5.58  cost   250
-Jalen Suggs              ORL  PG/SG     S10 P 5 val  -5.58  cost   250
-Derik Queen              NO   PF/C      S 6 P10 val  -5.72  cost   250
-Brice Sensabaugh         UTA  SG/SF/PF  S 7 P 4 val  -5.78  cost   250
-Kyle Kuzma               MIL  SF/PF     S 4 P 6 val  -5.85  cost   250
-Wendell Carter Jr.       ORL  C         S 6 P11 val  -5.86  cost   250
-Klay Thompson            MIA  SG/SF     S 8 P 4 val  -5.97  cost   250
-Jamal Shead              TOR  PG        S 9 P 2 val  -6.05  cost   250
-Kris Dunn                LAC  PG/SG     S11 P 5 val  -6.18  cost   250
-Dillon Brooks            PHO  SF/PF     S 5 P 5 val  -6.38  cost   250
-Anfernee Simons          PHI  PG/SG     S 7 P 2 val  -6.51  cost   250
-Kenrich Williams         OKC  PF/C      S 5 P 8 val  -6.65  cost   250
-Saddiq Bey               NO   SF/PF     S 7 P 7 val  -6.74  cost   250
-Miles McBride            NY   PG/SG     S 8 P 2 val  -7.12  cost   250
-Scoot Henderson          POR  PG        S 8 P 2 val  -7.15  cost   250
-Keldon Johnson           SA   SF/PF     S 4 P 7 val  -7.16  cost   250
-Luke Kennard             PHO  SG/SF     S 8 P 3 val  -7.18  cost   250
-Max Christie             DAL  SG/SF     S 4 P 2 val  -7.18  cost   250
-Baylor Scheierman        BOS  SG/SF     S 5 P 3 val  -7.30  cost   250
-Landry Shamet            NY   SG/SF     S 7 P 2 val  -7.32  cost   250
-Kobe Sanders             LAC  SG/SF     S 6 P 2 val  -7.33  cost   250
-Patrick Williams         CHI  SF/PF     S 4 P 4 val  -7.40  cost   250
-Hugo González            BOS  SG/SF     S 4 P 6 val  -7.43  cost   250
-Duncan Robinson          DET  SG/SF     S 8 P 5 val  -7.66  cost   250
-DeMar DeRozan            DEN  SF/PF     S 4 P 4 val  -7.67  cost   250
-Reed Sheppard            HOU  PG/SG     S10 P 4 val  -7.93  cost   250
-Isaac Okoro              CHI  SG/SF     S 4 P 3 val  -8.53  cost   250
-Marcus Smart             HOU  PG/SG     S 8 P 2 val  -8.57  cost   250
-Kentavious Caldwell-Pope PHI  SG/SF     S 6 P 2 val  -8.66  cost   250
-Jalen Green              PHO  SG/SF     S 7 P 3 val  -8.66  cost   250
-Aaron Nesmith            IND  SG/SF     S 4 P 4 val  -8.77  cost   250
-Bilal Coulibaly          WAS  SG/SF     S 7 P 5 val  -9.02  cost   250
-Derrick Jones Jr.        LAC  SF/PF     S 4 P 7 val  -9.10  cost   250
-Keegan Murray            SAC  SF/PF     S 4 P 8 val  -9.19  cost   250
-Aaron Gordon             DEN  PF/C      S 3 P 7 val  -9.81  cost   250
-Bub Carrington           WAS  PG/SG     S 7 P 2 val -10.10  cost   250
-Sam Merrill              CLE  SG/SF     S 7 P 2 val -12.70  cost   250
-Sam Hauser               BOS  SF/PF     S 4 P 5 val -14.09  cost   250
+Victor Wembanyama        SA   C         S13 P17 val +39.71  cost  1620
+Nikola Jokic             DEN  C         S13 P15 val +37.51  cost  1550
+Luka Doncic              LAL  PG/SG     S17 P12 val +37.30  cost  1540
+Giannis Antetokounmpo    MIA  PF/C      S 9 P16 val +33.49  cost  1400
+Cade Cunningham          DET  PG/SG     S17 P10 val +33.19  cost  1390
+Jayson Tatum             BOS  SF/PF     S14 P12 val +28.65  cost  1220
+Shai Gilgeous-Alexander  OKC  PG        S16 P11 val +27.47  cost  1180
+Karl-Anthony Towns       NY   PF/C      S 9 P15 val +26.47  cost  1150
+Jamal Murray             DEN  PG        S16 P10 val +24.87  cost  1090
+Tyrese Maxey             PHI  PG        S17 P10 val +23.44  cost  1040
+Pascal Siakam            IND  PF/C      S 9 P12 val +22.85  cost  1030
+Scottie Barnes           TOR  SF/PF/C   S13 P13 val +22.16  cost  1000
+Jalen Johnson            ATL  SF/PF     S13 P12 val +21.82  cost   990
+Franz Wagner             ORL  SF/PF     S13 P10 val +21.42  cost   980
+Cooper Flagg             DAL  SG/SF/PF  S13 P11 val +20.56  cost   950
+Anthony Edwards          MIN  PG/SG     S14 P10 val +20.28  cost   940
+Jaylen Brown             PHI  SG/SF/PF  S11 P10 val +19.51  cost   920
+Donovan Mitchell         CLE  PG/SG     S14 P 9 val +18.67  cost   890
+Bam Adebayo              MIA  PF/C      S10 P12 val +18.05  cost   870
+Austin Reaves            LAL  PG/SG/SF  S13 P 9 val +17.83  cost   860
+Devin Booker             PHO  PG/SG     S13 P 9 val +17.00  cost   840
+Stephen Curry            GS   PG        S14 P 9 val +16.94  cost   840
+Tyler Herro              MIL  PG/SG     S13 P 9 val +16.94  cost   840
+Paolo Banchero           ORL  PF        S 9 P10 val +16.88  cost   830
+Alperen Sengün           HOU  PF/C      S 8 P12 val +16.27  cost   820
+Zion Williamson          NO   PF/C      S 7 P11 val +16.05  cost   810
+James Harden             CLE  PG/SG     S14 P 8 val +15.96  cost   810
+Paul George              BOS  SF/PF     S13 P 8 val +15.83  cost   800
+Deni Avdija              POR  SG/SF/PF  S12 P10 val +15.47  cost   790
+Trey Murphy III          NO   SG/SF     S13 P 8 val +15.21  cost   780
+Jalen Brunson            NY   PG        S14 P 8 val +14.84  cost   770
+Julius Randle            BKN  PF        S 9 P10 val +14.45  cost   760
+Kyrie Irving             DAL  PG/SG     S13 P 8 val +14.40  cost   760
+Tyrese Haliburton        IND  PG/SG     S15 P 7 val +14.09  cost   750
+Trae Young               WAS  PG        S16 P 5 val +13.84  cost   740
+Kevin Durant             HOU  SG/SF/PF  S11 P10 val +13.58  cost   730
+LeBron James             PHI  SF/PF     S11 P 9 val +13.42  cost   730
+Anthony Davis            WAS  PF/C      S 8 P13 val +13.19  cost   720
+Darius Acuff Jr.         SAC  PG        S14 P 6 val +12.49  cost   700
+Ayo Dosunmu              MIN  PG/SG     S13 P 9 val +12.39  cost   700
+LaMelo Ball              MIN  PG        S14 P 7 val +11.67  cost   680
+Domantas Sabonis         SAC  PF/C      S 6 P13 val +11.32  cost   670
+Cedric Coward            MEM  SG/SF     S11 P10 val +10.81  cost   650
+Kyshawn George           WAS  SG/SF/PF  S10 P 9 val +10.67  cost   650
+Michael Porter Jr.       BKN  SF/PF     S 8 P10 val +10.65  cost   650
+Darius Garland           LAC  PG        S13 P 6 val +10.55  cost   650
+Kon Knueppel             CHA  SG/SF     S10 P 8 val +10.46  cost   640
+Jalen Duren              DET  C         S 5 P14 val +10.14  cost   630
+Jaden McDaniels          MIN  SF        S11 P10 val  +9.89  cost   630
+Yaxel Lendeborg          GS   SF/PF     S10 P10 val  +9.62  cost   620
+VJ Edgecombe             PHI  PG/SG     S11 P 8 val  +9.51  cost   620
+Walker Kessler           LAL  C         S 5 P16 val  +9.30  cost   610
+Dyson Daniels            ATL  SG/SF     S15 P 9 val  +9.11  cost   610
+Desmond Bane             ORL  SG/SF     S13 P 8 val  +9.03  cost   600
+Keyonte George           UTA  PG/SG     S13 P 6 val  +8.52  cost   590
+RJ Barrett               TOR  SG/SF/PF  S 9 P 8 val  +8.35  cost   580
+Josh Giddey              CHI  PG/SG     S13 P 8 val  +8.32  cost   580
+Nickeil Alexander-Walker ATL  PG/SG     S13 P 8 val  +8.32  cost   580
+Cameron Boozer           MEM  PF/C      S 7 P10 val  +8.20  cost   580
+Ty Jerome                MEM  PG/SG     S13 P 6 val  +7.99  cost   570
+Immanuel Quickley        TOR  PG/SG     S13 P 6 val  +7.85  cost   570
+Zach LaVine              SAC  PG/SG/SF  S11 P 7 val  +7.82  cost   570
+Joel Embiid              PHI  C         S 5 P12 val  +7.72  cost   570
+Dylan Harper             SA   PG/SG/SF  S10 P 8 val  +7.56  cost   560
+Brandin Podziemski       GS   PG/SG     S11 P 7 val  +7.42  cost   560
+Evan Mobley              CLE  PF/C      S 7 P13 val  +7.33  cost   560
+Ajay Mitchell            OKC  PG/SG/SF  S11 P 7 val  +6.93  cost   550
+Brandon Miller           CHA  SF/PF     S 9 P 9 val  +6.87  cost   540
+Amen Thompson            HOU  PG/SG/SF  S 9 P10 val  +6.57  cost   540
+Jeremiah Fears           NO   PG/SG     S11 P 7 val  +6.09  cost   520
+Anthony Black            ORL  PG/SG/SF  S11 P 8 val  +5.95  cost   520
+Damian Lillard           POR  PG        S13 P 5 val  +5.86  cost   520
+Derrick White            BOS  PG/SG     S13 P 7 val  +5.83  cost   520
+Ausar Thompson           DET  SG/SF/PF  S11 P10 val  +5.41  cost   500
+Stephon Castle           SA   PG/SG     S11 P 6 val  +5.31  cost   500
+Naz Reid                 CHA  PF/C      S 8 P11 val  +5.10  cost   500
+Davion Mitchell          MIA  PG        S13 P 6 val  +5.06  cost   490
+Lauri Markkanen          UTA  SF/PF     S 7 P 9 val  +4.71  cost   490
+Norman Powell            CHI  SG/SF     S10 P 6 val  +4.65  cost   480
+OG Anunoby               NY   SF/PF     S 9 P 9 val  +3.86  cost   460
+AJ Dybantsa              WAS  SF        S 7 P 9 val  +3.67  cost   460
+Onyeka Okongwu           ATL  C         S 8 P11 val  +3.03  cost   440
+Paul Reed                DET  PF/C      S 8 P12 val  +2.73  cost   430
+Matas Buzelis            CHI  SF/PF     S 8 P10 val  +2.63  cost   430
+Daniss Jenkins           DET  PG/SG     S12 P 5 val  +2.44  cost   430
+De'Andre Hunter          SAC  SF/PF     S 8 P 8 val  +2.41  cost   430
+Day'Ron Sharpe           BKN  C         S 6 P12 val  +1.96  cost   410
+Jabari Smith Jr.         HOU  PF/C      S 7 P10 val  +1.74  cost   410
+Darryn Peterson          UTA  PG/SG     S11 P 6 val  +1.58  cost   400
+Andrew Nembhard          IND  PG/SG     S11 P 5 val  +1.27  cost   400
+Kel'el Ware              MIL  C         S 5 P12 val  +1.16  cost   390
+Fred VanVleet            HOU  PG        S13 P 4 val  +0.83  cost   390
+Brayden Burries          MIL  SG        S 8 P 7 val  +0.83  cost   390
+Jarrett Allen            CLE  C         S 5 P12 val  +0.63  cost   380
+Tre Jones                CHI  PG/SG     S11 P 5 val  +0.57  cost   380
+Zach Edey                MEM  C         S 4 P13 val  +0.52  cost   380
+Jaime Jaquez Jr.         MIL  SG/SF/PF  S 8 P 7 val  +0.48  cost   380
+Donovan Clingan          POR  C         S 5 P13 val  +0.42  cost   380
+Isaiah Jackson           LAC  C         S 4 P12 val  +0.21  cost   370
+De'Aaron Fox             SA   PG        S10 P 6 val  +0.18  cost   370
+Toumani Camara           POR  SF/PF     S 9 P 9 val  +0.14  cost   370
+Jalen Smith              CHI  PF/C      S 5 P12 val  -0.51  cost   350
+Jrue Holiday             POR  PG/SG     S10 P 5 val  -0.56  cost   350
+Wendell Carter Jr.       ORL  C         S 6 P11 val  -0.78  cost   350
+P.J. Washington          DAL  PF/C      S 6 P10 val  -1.22  cost   330
+Saddiq Bey               NO   SF/PF     S 7 P 7 val  -1.42  cost   330
+Derik Queen              NO   PF/C      S 6 P10 val  -1.63  cost   320
+Dennis Schröder          CHA  PG/SG     S11 P 3 val  -1.75  cost   320
+Ace Bailey               UTA  SF/PF     S 7 P 9 val  -2.65  cost   300
+Brook Lopez              LAC  C         S 6 P10 val  -2.68  cost   300
+Jonathan Kuminga         MIN  SF/PF     S 5 P 8 val  -2.74  cost   300
+Alexandre Sarr           WAS  C         S 5 P11 val  -2.89  cost   290
+Bones Hyland             MIN  PG/SG     S11 P 5 val  -2.92  cost   290
+Aday Mara                OKC  C         S 3 P12 val  -3.11  cost   290
+Neemias Queta            BOS  C         S 4 P12 val  -3.38  cost   280
+Ivica Zubac              IND  C         S 3 P12 val  -3.72  cost   270
+Draymond Green           GS   PF/C      S 6 P 9 val  -3.94  cost   270
+Tristan da Silva         ORL  SF/PF     S 8 P 7 val  -4.01  cost   270
+Jarace Walker            IND  SF/PF     S 7 P 7 val  -4.14  cost   270
+Christian Braun          DEN  SG/SF/PF  S 7 P 8 val  -4.34  cost   260
+Grayson Allen            CHA  SG/SF     S10 P 5 val  -4.38  cost   260
+Cam Spencer              MEM  PG/SG     S10 P 5 val  -4.43  cost   260
+Isaiah Hartenstein       OKC  C         S 4 P11 val  -4.59  cost   250
+Collin Gillespie         PHO  PG/SG     S12 P 4 val  -4.68  cost   250
+Rudy Gobert              MIN  C         S 3 P12 val  -4.73  cost   250
+Jalen Suggs              ORL  PG/SG     S10 P 5 val  -4.75  cost   250
+De'Anthony Melton        GS   PG/SG     S10 P 5 val  -4.76  cost   250
+Kris Dunn                LAC  PG/SG     S11 P 5 val  -4.82  cost   250
+Cameron Johnson          DEN  SF/PF     S 8 P 7 val  -4.83  cost   250
+Luke Kornet              SA   C         S 3 P12 val  -4.89  cost   250
+Daniel Gafford           DAL  C         S 3 P12 val  -4.96  cost   250
+Moussa Diabaté           CHA  C         S 3 P12 val  -4.97  cost   250
+Tari Eason               HOU  SG/SF/PF  S 8 P 8 val  -4.99  cost   250
+Precious Achiuwa         SAC  PF/C      S 4 P10 val  -5.02  cost   240
+Aaron Wiggins            ATL  SG/SF     S 8 P 6 val  -5.28  cost   240
+Nicolas Claxton          CHI  C         S 3 P12 val  -5.28  cost   240
+Isaiah Stewart           MEM  PF/C      S 3 P12 val  -5.34  cost   240
+Alex Caruso              OKC  SG/SF     S10 P 5 val  -5.35  cost   240
+Ryan Rollins             MIL  PG/SG     S 9 P 5 val  -5.54  cost   230
+Naji Marshall            DAL  SG/SF/PF  S 9 P 5 val  -5.54  cost   230
+Kelly Oubre Jr.          IND  SF/PF     S 6 P 9 val  -5.81  cost   230
+Collin Murray-Boyles     TOR  PF/C      S 5 P10 val  -5.87  cost   230
+Buddy Hield              CHI  SG/SF     S 9 P 5 val  -5.89  cost   220
+Rui Hachimura            LAC  SF/PF     S 5 P 8 val  -5.92  cost   220
+Devin Vassell            SA   SG/SF     S 8 P 5 val  -6.09  cost   220
+John Collins             DET  PF/C      S 4 P10 val  -6.14  cost   220
+Kevin Huerter            DET  SG/SF     S 9 P 5 val  -6.17  cost   220
+Isaiah Joe               DET  SG/SF     S 9 P 5 val  -6.39  cost   210
+Josh Hart                NY   SG/SF     S 9 P 7 val  -6.43  cost   210
+Caleb Martin             DAL  SF/PF     S 8 P 7 val  -6.56  cost   210
+Jaxson Hayes             UTA  C         S 3 P12 val  -6.71  cost   210
+Coby White               CHA  PG/SG     S 8 P 4 val  -6.73  cost   210
+Peyton Watson            CLE  SF/PF     S 5 P10 val  -6.79  cost   200
+Andrew Wiggins           MIA  SG/SF/PF  S 7 P 6 val  -6.95  cost   200
+Tobias Harris            SA   PF        S 5 P 8 val  -7.18  cost   200
+Duncan Robinson          DET  SG/SF     S 8 P 5 val  -7.41  cost   190
+Allen Graves             TOR  PF        S 7 P 8 val  -7.49  cost   190
+Jaylon Tyson             CLE  SG/SF/PF  S 7 P 6 val  -7.60  cost   190
+Sandro Mamukelashvili    LAL  PF/C      S 5 P 9 val  -7.66  cost   190
+Jakob Poeltl             TOR  C         S 3 P11 val  -8.09  cost   180
+Myles Turner             MIL  C         S 4 P10 val  -8.12  cost   170
+Reed Sheppard            HOU  PG/SG     S10 P 4 val  -8.13  cost   170
+Kenrich Williams         OKC  PF/C      S 5 P 8 val  -8.37  cost   170
+Miles Bridges            PHO  PF        S 5 P 7 val  -8.46  cost   170
+Malik Monk               SAC  PG/SG     S 8 P 4 val  -8.51  cost   170
+Keldon Johnson           SA   SF/PF     S 4 P 7 val  -8.65  cost   160
+Payton Pritchard         BOS  PG        S 9 P 3 val  -8.86  cost   160
+Mikel Brown Jr.          BKN  PG        S 8 P 2 val  -8.97  cost   160
+Bradley Beal             LAC  SG/SF     S 8 P 4 val  -9.04  cost   160
+Pelle Larsson            MIA  SG/SF     S 8 P 4 val  -9.06  cost   150
+Taylor Hendricks         MEM  PF/C      S 6 P 9 val  -9.08  cost   150
+Jared McCain             OKC  PG/SG     S 7 P 3 val  -9.17  cost   150
+Ziaire Williams          LAL  SG/SF     S 8 P 5 val  -9.24  cost   150
+Egor Demin               BKN  PG/SG     S 8 P 3 val  -9.37  cost   150
+Ja'Kobe Walter           TOR  PG/SG     S 8 P 5 val  -9.46  cost   150
+Danny Wolf               BKN  PF/C      S 4 P 8 val  -9.49  cost   150
+Matisse Thybulle         LAL  SG/SF     S12 P 6 val  -9.74  cost   140
+Royce O'Neale            CHA  SF/PF     S 7 P 6 val  -9.94  cost   140
+Klay Thompson            MIA  SG/SF     S 8 P 4 val -10.12  cost   130
+Zaccharie Risacher       DAL  SF/PF     S 6 P 7 val -10.25  cost   130
+Gui Santos               GS   SF/PF     S 6 P 6 val -10.35  cost   130
+Bilal Coulibaly          WAS  SG/SF     S 7 P 5 val -10.39  cost   130
+Kyle Kuzma               MIL  SF/PF     S 4 P 6 val -10.39  cost   130
+Brice Sensabaugh         UTA  SG/SF/PF  S 7 P 4 val -10.46  cost   120
+Collin Sexton            LAL  PG/SG     S 7 P 3 val -10.57  cost   120
+Scoot Henderson          POR  PG        S 8 P 2 val -10.75  cost   120
+Anfernee Simons          PHI  PG/SG     S 7 P 2 val -10.75  cost   120
+Keegan Murray            SAC  SF/PF     S 4 P 8 val -10.84  cost   120
+Oso Ighodaro             PHO  C         S 3 P10 val -10.87  cost   120
+Aaron Gordon             DEN  PF/C      S 3 P 7 val -11.04  cost   110
+Ron Holland II           DET  SF/PF     S 5 P 7 val -11.24  cost   110
+Julian Champagnie        SA   SF/PF     S 5 P 7 val -11.30  cost   110
+Dillon Brooks            PHO  SF/PF     S 5 P 5 val -11.44  cost   100
+Terrence Shannon Jr.     MIN  SG/SF     S 6 P 4 val -12.02  cost    90
+Jalen Green              PHO  SG/SF     S 7 P 3 val -12.04  cost    90
+Mikal Bridges            NY   SF/PF     S 6 P 5 val -12.10  cost    90
+Luke Kennard             PHO  SG/SF     S 8 P 3 val -12.33  cost    90
+Quentin Grimes           LAL  SG/SF     S 6 P 4 val -12.46  cost    80
+Miles McBride            NY   PG/SG     S 8 P 2 val -12.64  cost    80
+Jaylen Wells             MEM  SG/SF     S 6 P 3 val -12.81  cost    80
+Bub Carrington           WAS  PG/SG     S 7 P 2 val -13.14  cost    70
+Tre Johnson              WAS  PG/SG/SF  S 6 P 3 val -13.20  cost    70
+Jake LaRavia             LAL  SF/PF     S 5 P 5 val -13.59  cost    60
+Kingston Flemings        ATL  PG        S 8 P 2 val -13.98  cost    50
+Jamal Shead              TOR  PG        S 9 P 2 val -14.08  cost    50
+Derrick Jones Jr.        LAC  SF/PF     S 4 P 7 val -14.37  cost    50
+Keaton Wagler            LAC  SG        S 5 P 3 val -14.37  cost    50
+Noah Clowney             BKN  PF/C      S 4 P 6 val -14.37  cost    50
+Landry Shamet            NY   SG/SF     S 7 P 2 val -15.51  cost    20
+Sidy Cissoko             POR  SF/PF     S 5 P 5 val -15.59  cost    20
+Marcus Smart             HOU  PG/SG     S 8 P 2 val -15.78  cost    20
+Ryan Dunn                PHO  SF/PF     S 4 P 7 val -15.81  cost    20
+Patrick Williams         CHI  SF/PF     S 4 P 4 val -15.86  cost    20
+Aaron Nesmith            IND  SG/SF     S 4 P 4 val -16.27  cost    10
+Sam Hauser               BOS  SF/PF     S 4 P 5 val -16.52  cost    10
+Sam Merrill              CLE  SG/SF     S 7 P 2 val -16.84  cost    10
+DeMar DeRozan            DEN  SF/PF     S 4 P 4 val -16.92  cost    10
+Herbert Jones            NO   SG/SF     S 8 P 2 val -17.05  cost    10
+Baylor Scheierman        BOS  SG/SF     S 5 P 3 val -17.36  cost    10
+Will Richard             GS   SG/SF     S 8 P 3 val -17.44  cost    10
+Luguentz Dort            ATL  SG/SF     S 6 P 3 val -17.52  cost    10
+Hugo González            BOS  SG/SF     S 4 P 6 val -17.98  cost    10
+Kobe Sanders             LAC  SG/SF     S 6 P 2 val -18.67  cost    10
+Tim Hardaway Jr.         MIA  SG/SF     S 4 P 2 val -18.86  cost    10
+Sion James               CHA  SG/SF     S 4 P 2 val -19.66  cost    10
+Isaac Okoro              CHI  SG/SF     S 4 P 3 val -20.05  cost    10
+Max Christie             DAL  SG/SF     S 4 P 2 val -21.18  cost    10
+Kentavious Caldwell-Pope PHI  SG/SF     S 6 P 2 val -21.20  cost    10
