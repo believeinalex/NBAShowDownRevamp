@@ -24,7 +24,8 @@ from showdown.game import Team  # noqa: E402
 from showdown.new_strategy import LANES, NEW_CARDS, cube_list  # noqa: E402
 from showdown.teambuild import random_roster  # noqa: E402
 
-PLAYERS = load_cards(ROOT / "data/new_players.csv")
+import os
+PLAYERS = load_cards(os.environ.get("PLAYERS_CSV", ROOT / "data/new_players.csv"))
 KW = {"P": "Sniper", "B": "Bruiser", "D": "Stopper", "M": "Microwave"}
 
 
@@ -38,6 +39,15 @@ def lane_weight(lane):
 
 
 def lane_roster(lane, rng):
+    for _ in range(10):
+        try:
+            return _lane_roster(lane, rng)
+        except ValueError:
+            pass
+    return random_roster(PLAYERS, rng)
+
+
+def _lane_roster(lane, rng):
     if lane == "H":
         star = rng.choice([c for c in PLAYERS if c.points >= 1100])
         return random_roster(PLAYERS, rng, weight=lambda c: 2.0 if c.points <= 300 else 1.0, must=[star])

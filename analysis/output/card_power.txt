@@ -1,0 +1,98 @@
+card power = expected best gain over a 8-opportunity hold window (points)
+card                               lane rar in-lane off-lane flag
+B01 Post Up                        B    C      1.32     1.24  not-lane-specific
+B02 Crash the Glass                B    C      1.60     1.60  not-lane-specific
+B03 Wall Up                        B    C      1.76     1.99  not-lane-specific
+B04 Putback                        B    C      1.79     1.78  not-lane-specific
+B05 Bully Drive                    B    U      1.89     1.82  not-lane-specific
+B06 Offensive Board                B    U      2.78     1.72 STRONG
+B07 Hard Foul                      B    U      1.84     1.89  not-lane-specific
+B08 Size Advantage                 B    U      2.19     1.36 
+B09 Poster Dunk                    B    R      2.83     0.93 
+B10 Twin Towers                    B    R      2.81     0.60 
+B11 Glass Eater                    B    R      2.40     2.40  not-lane-specific
+B12 Rim Wrecker                    B    R      3.23     0.94 
+D01 Switch                         D    C      1.67     1.71  not-lane-specific
+D02 Strip                          D    C      1.55     1.52  not-lane-specific
+D03 Contest                        D    C      1.97     1.98  not-lane-specific
+D04 Help Defense                   D    C      1.98     1.27 
+D05 Lockdown Defender              D    U      2.66     0.63 STRONG
+D06 Deflection                     D    U      2.20     2.20  not-lane-specific
+D07 Rim Protection                 D    U      2.02     1.07 
+D08 Shot Clock Violation           D    U      1.67     1.45  not-lane-specific
+D09 Defensive Player of the Year   D    R      4.01     1.24 STRONG
+D10 Switch Everything              D    R      2.90     2.89  not-lane-specific
+D11 Chase-Down Block               D    R      3.67     3.67 STRONG not-lane-specific
+D12 Pick Six                       D    R      3.72     3.64 STRONG not-lane-specific
+E01 Hustle Play                    E    C      1.80     1.74  not-lane-specific
+E02 Fresh Legs                     E    C      1.42     1.45  not-lane-specific
+E03 Glue Guy                       E    C      1.87     1.79  not-lane-specific
+E04 Bench Mob                      E    C      1.85     1.35 
+E05 Spark Plug                     E    U      1.84     1.64  not-lane-specific
+E06 Next Man Up                    E    U      1.40     1.79  not-lane-specific
+E07 Energy Guy                     E    U      1.80     1.77  not-lane-specific
+E08 Depth Chart                    E    U      2.00     2.00  not-lane-specific
+E09 Sixth Man of the Year          E    R      3.59     3.50 STRONG not-lane-specific
+E10 Role Players Win Rings         E    R      2.88     1.80 
+E11 Two-Way Contract               E    R      3.00     2.97  not-lane-specific
+E12 Junkyard Dog                   E    R      2.78     1.55 
+H01 Isolation                      H    C      1.49     1.32  not-lane-specific
+H02 Hockey Assist                  H    C      1.20     1.20  not-lane-specific
+H03 Screen for the Star            H    C      1.40     1.40  not-lane-specific
+H04 Load Up                        H    C      1.13     1.23  not-lane-specific
+H05 Takeover                       H    U      1.32     1.15  not-lane-specific
+H06 Run It Through Him             H    U      1.59     1.45  not-lane-specific
+H07 Superstar Whistle              H    U      1.98     1.94  not-lane-specific
+H08 Clear Out                      H    U      1.70     1.35 
+H09 MVP Mode                       H    R      3.73     3.02 STRONG not-lane-specific
+H10 Heliocentric                   H    R      2.40     2.40  not-lane-specific
+H11 Point God                      H    R      1.77     1.62  not-lane-specific
+H12 Legacy Game                    H    R      2.34     2.32  not-lane-specific
+M01 Catch Fire                     M    C      2.07     2.02 STRONG not-lane-specific
+M02 Feeling It                     M    C      1.00     0.66 
+M03 Instant Offense                M    C      1.69     1.71  not-lane-specific
+M04 Ice Water                      M    C      1.74     1.80  not-lane-specific
+M05 Bombs Away                     M    U      2.17     2.35  not-lane-specific
+M06 Can't Miss                     M    U      1.63     1.44  not-lane-specific
+M07 Microwave                      M    U      3.42     0.80 STRONG
+M08 Shake It Off                   M    U      2.13     2.69  not-lane-specific
+M09 On Fire                        M    R      3.60     3.45 STRONG not-lane-specific
+M10 Heat Wave                      M    R      3.66     3.67 STRONG not-lane-specific
+M11 Flamethrower                   M    R      2.91     2.87  not-lane-specific
+M12 Kill the Momentum              M    R      3.61     3.83 STRONG not-lane-specific
+N01 Catch and Shoot                N    C      1.23     1.23 
+N02 Extra Pass                     N    C      1.20     1.20 
+N03 Hand in the Face               N    C      1.99     1.99 
+N04 Ball Pressure                  N    C      1.51     1.54 
+N05 Box Out                        N    C      1.64     1.62 
+N06 To the Line                    N    C      1.80     1.81 
+N07 Scouting Report                N    U      2.19     2.19 
+N08 Transition Bucket              N    U      1.00     1.00 WEAK
+N09 Momentum                       N    U      1.78     1.75 
+N10 Charge Drawn                   N    U      2.28     2.26 
+N11 Timeout                        N    U      1.90     1.90 
+N12 Second Wind                    N    U      1.56     1.59 
+N13 Lockdown                       N    R      2.31     2.20 
+N14 Buzzer Beater                  N    R      1.63     1.74 
+N15 Veteran Savvy                  N    R      3.00     3.00 
+N16 Full-Court Press               N    R      1.99     2.02 
+P01 Corner Three                   P    C      1.94     1.64  not-lane-specific
+P02 Drive and Kick                 P    C      1.20     1.20  not-lane-specific
+P03 Pull-Up Three                  P    C      2.20     1.65 STRONG
+P04 Closeout                       P    C      1.31     2.42  not-lane-specific
+P05 Splash                         P    U      2.71     0.58 STRONG
+P06 Five-Out                       P    U      2.26     0.71 
+P07 Relocation                     P    U      2.43     2.12  not-lane-specific
+P08 Run Them Off the Line          P    U      1.78     1.67  not-lane-specific
+P09 Logo Three                     P    R      3.52     2.88 STRONG not-lane-specific
+P10 Splash Brothers                P    R      4.28     0.40 STRONG
+P11 Gravity                        P    R      2.30     0.35 
+P12 Moreyball                      P    R      2.38     2.05  not-lane-specific
+
+lane Bully Ball             mean in-lane power 2.20
+lane Switch-Everything D    mean in-lane power 2.50
+lane Deep Bench             mean in-lane power 2.19
+lane Heliocentric Star      mean in-lane power 1.84
+lane Heat Check             mean in-lane power 2.47
+lane Neutral                mean in-lane power 1.81
+lane Pace & Space           mean in-lane power 2.36

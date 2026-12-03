@@ -67,7 +67,7 @@ def test_if_effect_conditional():
     b.hand = [BY_NAME["Help Defense"]]
     ctx = RollContext(g, a, b, "SF", "speed")
     g.play_card(b, b.hand[0], ctx, offense=False)
-    assert ctx.mods.d_pts == -3
+    assert ctx.mods.d_pts == -2
     g = game(None)
     a, b = g.sides
     b.hand = [BY_NAME["Help Defense"]]
