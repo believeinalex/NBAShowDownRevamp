@@ -76,18 +76,19 @@ So a game is 4 quarters × 5 scoring rolls per coach, **20 scoring rolls per sid
 - If the deck runs out, there's no penalty; the coach simply stops drawing.
 - Keywords (Dunk, 3 Point, Foul Shot, …) matter only to other cards that reference them.
 
-## Original strategy card names (partial)
-Confirmed names (numbers from TCDB and collector listings):
-S01 3 Pointer, S02 Aggressive Play, S03 Alley-Oop, S04 And One!, S05 Blink and You'll Miss Him, S06 Brute Force, S07 Clean the Glass!, S08 Clutch Shot, S09 Double-Foul, S10 Drive the Lane, S14 He's Heating Up!, S19 Layup, S23 Run 'N Gun, S27 Take Two, S29 Tomahawk Dunk, S38 Good D!, S50 Turnover.
+## Original strategy cards
+All 50 texts are in `data/original_2002_strategy.csv` (30 offense, 20 defense). They're encoded in `showdown/original_strategy.py` using the effects language in `showdown/effects.py`.
 
-Likely other originals (from a fan recreation, unnumbered):
-- **Offense:** Find the Open Man, From Way Downtown, Half-Court Set, Hot Hand, It's My Job…, Jumper, Killer Crossover, Outside Pick, Power Move, Rim Shaker, Scrapping in the Paint, Slam Dunk, Starting the Fast Break, Time Out, Wham-Bam Slam.
-- **Defense:** All Over the Place, Anticipate the Pass, Boxing Out, Change in Strategy, Defense! Defense!, Defensive Stopper, Get the Crowd Into It, Good Position, Guard the Paint, Pick His Pocket, Play 'Em Tight, Quick Feet, Raising the Bar, Rejected!, Switching Strategies, Take the Charge, This Is My House, Tough Shot.
-
-**UNKNOWN:** the rules text of every strategy card.
+How the encoding reads the cards:
+- **"If …" conditions are play requirements.** A card could legally be played without meeting its condition, but it would do nothing.
+- **Stat conditions** ("has Power 15 or more", "more Speed than the opposing player") use the stat as it stands when the card is played. That includes double-team modifiers, quarter-long buffs and cards played earlier on the same roll.
+- **The 3PT Bonus** applies to shot checks on cards with the **3 Point** keyword (3 Pointer, From Way Downtown!, Outside Pick).
+- **Markers given before the scoring roll** (for example He's Heating Up!) affect that same roll.
+- **S25 Slam Dunk:** the source text is cut off after "he scores", so **2 points is assumed**, matching Layup, Rimshaker and Wham Bam Slam!.
 
 ## Open data needs
 1. **Rebound Track** point values per space, and how far the track runs.
 2. **Assist Track** maximum.
-3. **Player card samples** (about 15–20 spanning the Point Value range): Speed, Power, positions, chart rows and values, Shot Line, 3PT bonus and Point Value. Needed to anchor the power curve.
-4. **Strategy card texts** (at least 10–15) to anchor the strength of the effects.
+3. **Shot Lines.** They aren't in the card data (see `default_shot_line` in `showdown/cards.py`).
+4. **The end of S25 Slam Dunk's text.**
+5. More player cards (50 of 228 so far).

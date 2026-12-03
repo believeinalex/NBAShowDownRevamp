@@ -23,3 +23,29 @@ S21,Power Move,Offense,,This player gets +2 Power on offense.,It's all about loc
 S22,Rimshaker,Offense,,"If this player has Power 15 or more and has any hot markers, he scores 2 points and gets another hot marker.",Vince Carter needs his daily dose of iron.
 S23,Run 'N Gun,Offense,,"This player scores 2 points and your team loses 1 assist, if any.",Sometimes you have to ride a hot player.
 S24,Scrapping in the Paint,Offense,,Roll a die. 1-10: This player gets -1 rebound on his scoring roll (but not less than 0). 11-20: This player gets +2 rebounds on his scoring roll.,
+S25,Slam Dunk,Offense,Dunk,"If this player has at least 4 more Power than the opposing player, he scores [TRUNCATED IN SOURCE - assumed: 2 points].",
+S26,Starting the Fast Break,Offense,,"If this player gets any rebounds on his scoring roll, he may trade 1 of them for 2 assists.",The fast break starts on defense and usually ends in a high-percentage shot.
+S27,Take Two,Offense,Foul Shot,Take 2 foul shots.,You can't stop great players from getting their points.
+S28,Time-Out,Offense,,This player gets +1 Speed and +1 Power on offense.,Get a T.O. baby!
+S29,Tomahawk Dunk,Offense,Dunk,Discard a card to play Tomahawk Dunk. This player scores 2 points. Roll a die. 1-19: No effect. 20: Give each of your players a hot marker.,Fear this!
+S30,Wham Bam Slam!,Offense,,"If this player has Power 16 or more and also has more Speed than the opposing player, he scores 2 points and you roll a die. 1-18: No effect. 19-20: This player gets a hot marker.",Power has its advantages.
+S31,All Over the Place,Defense,,"If this player is double-teaming and he has more Speed than the opposing player, he only gets -1 Speed and -1 Power for double-teaming.",Scottie Pippen has been named to the All-Defensive First Team 6 consecutive times.
+S32,Anticipate the Pass,Defense,,"If the opposing team has 6 or more assists, it loses 2 of them.",Stevie Franchise plays the passing lanes as well as anyone.
+S33,Boxing Out,Defense,,This player gets a Rebound (move the rebound marker 1 space in your direction).,It's all in the footwork.
+S34,Change in Strategy,Defense,,Draw 2 cards and then discard 2 cards. You may play an additional card on this player.,"They've seen it all, and they know how to beat it all."
+S35,De-fense! De-fense!,Defense,,"For the rest of this quarter all your players get +2 Speed and +2 Power on defense, but -2 Speed and -2 Power on offense.",Now that's a fence!
+S36,Defensive Stopper,Defense,,"If this player was on the bench last quarter, he gets +5 Speed and +5 Power on defense.",Dikembe Mutombo is the first four-time recipient of the NBA Defensive Player of the Year Award.
+S37,Get the Crowd Into It!,Defense,,"Roll a die. 1-6: No effect. 7-20: This player gets +2 Speed and +2 Power on defense. If the original roll was 19-20, this player gets a hot marker.",Feed off the crowd.
+S38,Good D!,Defense,,This player gets +2 Speed and +2 Power on defense.,Defense wins championships!
+S39,Good Position,Defense,,This player gets +4 Power on defense.,Establishing good position is 90 percent of the battle.
+S40,Guard the Paint,Defense,Foul Shot,This player gets +6 Speed and +6 Power on defense. The opposing player takes 4 foul shots.,"When the game is on the line, you can't allow an easy shot."
+S41,Pick His Pocket,Defense,,"If this player has more Speed than the opposing player, the opposing team loses 1 assist, if any.",Don't get caught looking at the apple in case someone takes the ladder away. --Lenny Wilkins
+S42,Play 'Em Tight,Defense,Foul Shot,This player gets +4 Speed and +4 Power on defense. The opposing player takes 2 foul shots.,Gary Payton has been on the All-Defensive First Team 8 times in his career.
+S43,Quick Feet,Defense,,This player gets +4 Speed on defense.,It's gotta be the shoes.
+S44,Raising the Bar,Defense,,"The opposing player makes a shot check at +0. If he succeeds, he scores 2 points. If he misses, this player makes a shot check at +5. If he succeeds, he scores 2 points and gets a rebound (move the rebound marker 1 space in your direction).",
+S45,Rejected!,Defense,,"If this player has Power 14 or more, the opposing player gets -2 points on his scoring roll (but not less than 0).","Tim Duncan has one of the best all-around games in the NBA. If you take it to the hole, you had better know where he is."
+S46,Switching Strategies,Defense,,"If this player has less Speed and less Power than the opposing player, draw 3 cards and then discard 2 of your choice.",A good strategy can give a team the edge.
+S47,Taking the Charge,Defense,,"If this player has more Speed than the opposing player, roll a die. 1-11: No effect. 12-20: The opposing player gets -2 points on his scoring roll (but not less than 0), and the opposing team loses 1 assist, if any.",Take one for the team.
+S48,This Is My House!,Defense,,"Discard a card to play This Is My House! If this player has more Speed and more Power than the opposing player, the opposing player scores no points on his scoring roll (he still gets rebounds and assists).",
+S49,Tough Shot,Defense,,The opposing player gets -3 points on his scoring roll (but not less than 0) and gets +1 rebound on his scoring roll.,"Kenyon Martin is a great scorer, but sometimes even the best scorers find themselves between a rock and a hard place."
+S50,Turnover,Defense,,"If the opposing player has any cold markers, draw 2 cards.",
