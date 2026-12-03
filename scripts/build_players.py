@@ -33,6 +33,9 @@ from showdown.cards import POSITIONS, Row, load_cards  # noqa: E402
 SHEET = ROOT / "data/nba_source_sheet.csv"
 ORIG = load_cards(ROOT / "data/original_2002_cards.csv")
 POOL_SIZE = 228
+MIN_GP = 10
+DEFENSE_BUMPS = ROOT / "data/defense_bumps.csv"
+BUMP_CAP = 14  # a bump can't lift a stat past this (keeps the 15+ tier scarce)
 MIN_FACTOR_REF = 28.0  # minutes a "starter-equivalent" card represents
 MAX_MIN_FACTOR = 1.6
 ELITE_FRACTION = 0.03  # top share of the pool that may exceed the originals' range in Speed/Power
@@ -104,7 +107,7 @@ def zscore(x):
 
 
 # ------------------------------------------------------------------ chart fitting
-def fit_column(template_rows, template_vals, target, bonus=0):
+def fit_column(template_rows, template_vals, target, bonus=0, floor=0):
     """Integer, non-decreasing row values near target EV, shaped like the template."""
     n = len(template_rows)
     widths = []
@@ -119,6 +122,7 @@ def fit_column(template_rows, template_vals, target, bonus=0):
     if base_ev == 0 and target > 0:
         vals = np.zeros(n, int)
         vals[-1] = 1
+    vals[0] = max(vals[0], floor)
     vals = np.maximum.accumulate(vals)
 
     def err(v):
@@ -133,7 +137,7 @@ def fit_column(template_rows, template_vals, target, bonus=0):
             for d in (-1, 1):
                 v = vals.copy()
                 v[i] += d
-                if v[i] < 0 or any(v[j] > v[j + 1] for j in range(n - 1)):
+                if v[i] < 0 or v[0] < floor or any(v[j] > v[j + 1] for j in range(n - 1)):
                     continue
                 e = err(v)
                 if e < best_e - 1e-9:
@@ -158,7 +162,7 @@ def nearest_template(target_ev, star: bool):
 def build_chart(target_ev, star: bool):
     tmpl = nearest_template(target_ev, star)
     rows = tmpl.rows
-    pts = fit_column(rows, [r.pts for r in rows], target_ev[0])
+    pts = fit_column(rows, [r.pts for r in rows], target_ev[0], floor=1 if star else 0)  # stars never blank
     ast = fit_column(rows, [r.ast for r in rows], target_ev[1])
     reb = fit_column(rows, [r.reb for r in rows], target_ev[2])
     new_rows = tuple(Row(r.lo, r.hi, p, a, b) for r, p, a, b in zip(rows, pts, ast, reb))
@@ -175,8 +179,9 @@ def chart_str(rows):
 
 # ------------------------------------------------------------------ main
 def main():
-    players = load_sheet()
-    players.sort(key=lambda p: -p["minutes"])
+    players = [p for p in load_sheet() if p["gp"] >= MIN_GP]
+    # rank by minutes per game (role), not total minutes, so injury-shortened projections don't drop stars
+    players.sort(key=lambda p: -p["mpg"])
     pool = players[:POOL_SIZE]
 
     rate = lambda k: np.array([p["rate"][k] for p in pool])  # noqa: E731
@@ -185,7 +190,9 @@ def main():
     has = lambda pos: np.array([any(x in p["positions"] for x in pos) for p in pool], float)  # noqa: E731
     guard, big = has(("PG", "SG")), has(("C",))
     fg = np.array([p["fg"] for p in pool])
-    quality = zscore(np.array([p["fantasy"] for p in pool]))
+    # per-game value (healthy-player quality), not season totals: injuries shouldn't demote stars
+    quality = zscore(1.0 * zscore(pts) + 0.5 * zscore(reb) + 0.6 * zscore(ast) + 0.3 * zscore(stl)
+                     + 0.3 * zscore(blk) + 0.3 * zscore(tpm))
 
     # chart targets: rank-matched to the original cards' EV at bonus 0
     t_pts = quantile_map(pts, ORIG_EV[:, 0])
@@ -211,6 +218,21 @@ def main():
 
     speed = stat_map(speed_raw, ORIG_SPEED)
     power = stat_map(power_raw, ORIG_POWER)
+
+    # hand-curated defensive reputation (the sheet has no defensive metric beyond STL/BLK)
+    bumps = {r["name"]: (int(r["speed"] or 0), int(r["power"] or 0)) for r in csv.DictReader(open(DEFENSE_BUMPS))}
+    names = [p["name"] for p in pool]
+    missing = sorted(set(bumps) - set(names))
+    if missing:
+        print("defense bumps not in pool:", ", ".join(missing))
+    bumped = []
+    for i, n in enumerate(names):
+        if n in bumps:
+            ds, dp = bumps[n]
+            new_s = min(max(int(speed[i]), BUMP_CAP), int(speed[i]) + ds)
+            new_p = min(max(int(power[i]), BUMP_CAP), int(power[i]) + dp)
+            bumped.append(f"{n}: S{speed[i]}->{new_s} P{power[i]}->{new_p}")
+            speed[i], power[i] = new_s, new_p
 
     # 3PT bonus: 3PM rate tiers (originals: blank or +1..+6)
     def three_bonus(x):
@@ -248,6 +270,7 @@ def main():
     (ROOT / "analysis/output").mkdir(parents=True, exist_ok=True)
     (ROOT / "analysis/output/build_players_report.txt").write_text("\n".join(report) + "\n")
     errs = [abs(ev(load_rows(r["chart"]))[0] - t_pts[i]) for i, r in enumerate(out_rows)]
+    print(f"defense bumps applied: {len(bumped)}")
     print(f"{len(out_rows)} cards; mean |EV pts error| {np.mean(errs):.3f}; "
           f"Speed 15+: {sum(speed >= 15)}, Power 15+: {sum(power >= 15)}")
 
