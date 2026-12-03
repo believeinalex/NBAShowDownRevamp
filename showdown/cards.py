@@ -96,7 +96,7 @@ def load_cards(path: str | Path) -> list[PlayerCard]:
                     name=rec["name"],
                     team=rec["team"],
                     positions=tuple(rec["positions"].split("/")),
-                    points=int(rec["points"]),
+                    points=int(rec["points"] or 0),
                     speed=int(rec["speed"]),
                     power=int(rec["power"]),
                     three_pt=int(rec["three_pt"] or 0),

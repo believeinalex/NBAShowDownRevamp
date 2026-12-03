@@ -1,0 +1,228 @@
+Scottie Barnes           TOR  SF/PF/C   mpg 34.2 S13 P13 3pt 1 line 17 | target 4.45/1.10/1.56 got 4.50/1.00/1.50 | tmpl Jamal Mashburn | 1-5:3/0/0|6-10:3/1/1|11-15:5/1/2|16-21:7/2/3|22+:9/3/3
+Toumani Camara           POR  SF/PF     mpg 33.1 S 9 P 9 3pt 3 line 18 | target 2.24/0.31/1.20 got 2.30/0.30/1.15 | tmpl Michael Doleac | 1-6:0/0/0|7-14:2/0/1|15-17:4/0/2|18+:6/2/3
+Jabari Smith Jr.         HOU  PF/C      mpg 35.2 S 7 P10 3pt 3 line 17 | target 2.90/0.15/1.78 got 2.85/0.15/1.80 | tmpl Alan Henderson | 1-3:0/0/1|4-10:1/0/1|11-17:5/0/2|18+:5/1/4
+Jaden McDaniels          MIN  SF        mpg 34.8 S11 P10 3pt 2 line 15 | target 3.43/0.67/1.38 got 3.50/0.75/1.50 | tmpl Jamal Mashburn | 1-5:2/0/0|6-10:2/1/1|11-15:4/1/2|16-21:6/1/3|22+:7/2/3
+Desmond Bane             ORL  SG/SF     mpg 33.6 S13 P 8 3pt 4 line 15 | target 3.50/0.70/1.10 got 3.50/0.75/1.00 | tmpl Michael Finley | 1-5:2/0/0|6-10:3/0/1|11-15:4/1/1|16-21:5/2/2|22+:8/2/3
+Bam Adebayo              MIA  PF/C      mpg 34.4 S10 P12 3pt 1 line 17 | target 3.95/0.70/2.10 got 3.85/0.75/2.10 | tmpl Shareef Abdur-Rahim | 1-5:2/0/1|6-10:3/1/1|11-14:4/1/2|15-20:6/1/4|21+:8/3/6
+Darius Acuff Jr.         SAC  PG        mpg 35.3 S14 P 6 3pt 4 line 16 | target 4.43/1.40/0.42 got 4.40/1.40/0.40 | tmpl Tim Hardaway | 1-6:1/1/0|7-14:5/1/0|15-18:7/2/1|19+:7/3/2
+Jamal Murray             DEN  PG        mpg 34.8 S16 P10 3pt 4 line 14 | target 4.78/1.08/0.95 got 4.75/1.00/1.00 | tmpl Michael Finley | 1-5:3/0/0|6-10:4/0/1|11-15:5/1/1|16-21:7/3/2|22+:11/3/3
+Nikola Jokic             DEN  C         mpg 35.1 S13 P15 3pt 1 line 16 | target 4.55/1.83/2.30 got 4.50/1.75/2.25 | tmpl Jamal Mashburn | 1-5:3/0/0|6-10:3/1/1|11-15:5/2/3|16-21:7/4/5|22+:10/6/5
+Tyrese Maxey             PHI  PG        mpg 36.1 S17 P10 3pt 4 line 15 | target 4.65/1.06/0.80 got 4.75/1.00/0.75 | tmpl Michael Finley | 1-5:3/0/0|6-10:4/0/0|11-15:5/1/1|16-21:7/3/2|22+:10/3/2
+VJ Edgecombe             PHI  PG/SG     mpg 34.1 S11 P 8 3pt 2 line 16 | target 2.75/0.75/1.21 got 2.75/0.75/1.25 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:4/1/1|18+:8/3/4
+Nickeil Alexander-Walker ATL  PG/SG     mpg 33.0 S13 P 8 3pt 5 line 15 | target 3.79/0.50/0.85 got 3.75/0.50/0.75 | tmpl Michael Finley | 1-5:2/0/0|6-10:3/0/0|11-15:4/1/1|16-21:6/1/2|22+:8/1/3
+Davion Mitchell          MIA  PG        mpg 34.1 S13 P 6 3pt 2 line 17 | target 2.77/1.75/0.61 got 2.75/1.70/0.75 | tmpl Steve Nash | 1-5:1/1/0|6-13:2/1/1|14-18:4/3/1|19+:7/3/1
+Pascal Siakam            IND  PF/C      mpg 34.5 S 9 P12 3pt 2 line 18 | target 4.39/0.71/1.68 got 4.30/0.60/1.60 | tmpl Juwan Howard | 1-6:0/0/0|7-14:4/0/1|15-20:9/2/4|21+:10/5/5
+Jalen Brunson            NY   PG        mpg 34.2 S14 P 8 3pt 3 line 16 | target 4.60/1.10/0.60 got 4.50/1.00/0.50 | tmpl Michael Finley | 1-5:2/0/0|6-10:4/0/0|11-15:5/1/1|16-21:7/3/1|22+:10/3/2
+Amen Thompson            HOU  PG/SG/SF  mpg 32.2 S 9 P10 3pt 0 line 16 | target 2.75/0.70/1.59 got 2.65/0.65/1.50 | tmpl Baron Davis | 1-7:1/0/0|8-12:2/1/2|13-16:3/1/2|17-22:6/1/3|23+:8/3/4
+Julius Randle            BKN  PF        mpg 32.6 S 9 P10 3pt 1 line 16 | target 3.76/0.84/1.58 got 3.90/0.90/1.60 | tmpl Juwan Howard | 1-6:2/0/0|7-14:3/0/1|15-20:7/3/4|21+:8/6/5
+Mikal Bridges            NY   SF/PF     mpg 30.5 S 6 P 5 3pt 1 line 16 | target 1.75/0.49/0.50 got 1.75/0.45/0.45 | tmpl A.J. Guyton | 1-6:0/0/0|7-14:1/0/0|15-17:3/1/1|18+:6/2/2
+Brandin Podziemski       GS   PG/SG     mpg 31.0 S11 P 7 3pt 4 line 17 | target 2.96/0.75/1.15 got 2.90/0.75/1.10 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:4/1/1|18+:9/3/3
+Luka Doncic              LAL  PG/SG     mpg 35.4 S17 P12 3pt 5 line 16 | target 5.21/1.68/1.85 got 5.25/1.75/1.75 | tmpl Jamal Mashburn | 1-5:2/0/0|6-10:4/2/1|11-15:6/2/2|16-21:9/3/4|22+:11/5/4
+Donovan Mitchell         CLE  PG/SG     mpg 33.4 S14 P 9 3pt 4 line 15 | target 4.48/1.00/1.10 got 4.50/1.00/1.00 | tmpl Michael Finley | 1-5:2/0/0|6-10:4/0/1|11-15:5/1/1|16-21:7/3/2|22+:10/3/3
+James Harden             CLE  PG/SG     mpg 33.4 S14 P 8 3pt 4 line 15 | target 3.75/1.48/0.90 got 3.75/1.55/0.85 | tmpl Andre Miller | 1-4:1/1/0|5-9:3/1/0|10-14:4/2/1|15-20:6/2/2|21+:9/3/3
+Alperen Sengün           HOU  PF/C      mpg 33.3 S 8 P12 3pt 0 line 18 | target 4.20/1.10/2.10 got 4.25/1.00/2.00 | tmpl Jamal Mashburn | 1-5:2/0/0|6-10:3/1/1|11-15:5/1/3|16-21:7/2/4|22+:9/3/4
+Shai Gilgeous-Alexander  OKC  PG        mpg 33.5 S16 P11 3pt 3 line 15 | target 5.14/1.10/1.01 got 5.25/1.00/1.00 | tmpl Michael Finley | 1-5:2/0/0|6-10:5/0/1|11-15:6/1/1|16-21:8/3/2|22+:11/3/3
+Yaxel Lendeborg          GS   SF/PF     mpg 32.8 S10 P10 3pt 2 line 16 | target 3.57/0.70/1.64 got 3.50/0.75/1.75 | tmpl Jamal Mashburn | 1-5:1/0/1|6-10:3/1/1|11-15:4/1/2|16-21:6/1/3|22+:8/2/3
+Giannis Antetokounmpo    MIA  PF/C      mpg 34.2 S 9 P16 3pt 0 line 18 | target 5.06/1.10/2.32 got 5.10/1.05/2.25 | tmpl Antoine Walker | 1-7:3/0/1|8-12:5/1/2|13-16:6/1/3|17-22:8/3/4|23+:11/4/6
+Kevin Durant             HOU  SG/SF/PF  mpg 33.6 S11 P10 3pt 2 line 14 | target 4.26/0.75/1.15 got 4.25/0.75/1.25 | tmpl Michael Finley | 1-5:1/0/1|6-10:4/0/1|11-15:5/1/1|16-21:7/2/2|22+:9/2/3
+Trae Young               WAS  PG        mpg 33.4 S16 P 5 3pt 3 line 16 | target 3.47/1.81/0.50 got 3.45/1.85/0.55 | tmpl Andre Miller | 1-4:1/1/0|5-9:3/1/0|10-14:4/2/1|15-20:5/3/1|21+:8/4/2
+Jalen Johnson            ATL  SF/PF     mpg 34.1 S13 P12 3pt 1 line 16 | target 3.70/1.55/2.10 got 3.75/1.50/2.00 | tmpl Jamal Mashburn | 1-5:2/0/0|6-10:3/1/1|11-15:4/2/3|16-21:6/3/4|22+:8/5/4
+Jaylen Brown             PHI  SG/SF/PF  mpg 33.1 S11 P10 3pt 2 line 16 | target 4.37/0.60/1.25 got 4.30/0.60/1.30 | tmpl Juwan Howard | 1-6:1/0/0|7-14:4/0/1|15-20:8/2/3|21+:10/4/4
+Duncan Robinson          DET  SG/SF     mpg 30.4 S 8 P 5 3pt 4 line 15 | target 2.66/0.38/0.50 got 2.70/0.50/0.60 | tmpl Danny Manning | 1-3:1/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/2/1
+Derrick White            BOS  PG/SG     mpg 30.8 S13 P 7 3pt 3 line 15 | target 2.32/0.85/0.85 got 2.35/0.85/0.85 | tmpl Fred Hoiberg | 1-5:0/0/0|6-13:2/1/1|14-18:3/1/1|19+:8/2/2
+Cade Cunningham          DET  PG/SG     mpg 33.9 S17 P10 3pt 2 line 16 | target 4.53/1.84/1.32 got 4.55/1.85/1.40 | tmpl Andre Miller | 1-4:1/1/0|5-9:4/1/0|10-14:5/2/2|15-20:7/3/3|21+:11/4/5
+Ayo Dosunmu              MIN  PG/SG     mpg 31.4 S13 P 9 3pt 2 line 15 | target 3.30/0.98/1.04 got 3.30/1.05/1.05 | tmpl Baron Davis | 1-7:1/0/0|8-12:3/1/1|13-16:4/2/2|17-22:7/2/2|23+:9/4/2
+Jayson Tatum             BOS  SF/PF     mpg 33.7 S14 P12 3pt 4 line 16 | target 4.72/1.31/1.85 got 4.75/1.25/1.75 | tmpl Jamal Mashburn | 1-5:2/0/0|6-10:3/1/1|11-15:6/1/2|16-21:8/3/4|22+:10/4/4
+Christian Braun          DEN  SG/SF/PF  mpg 31.8 S 7 P 8 3pt 1 line 14 | target 2.30/0.35/1.10 got 2.30/0.25/1.10 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:0/0/0|9-15:3/0/1|16+:5/1/3
+Karl-Anthony Towns       NY   PF/C      mpg 31.3 S 9 P15 3pt 2 line 16 | target 4.12/0.60/2.39 got 4.10/0.50/2.30 | tmpl Shareef Abdur-Rahim | 1-5:1/0/1|6-10:3/0/1|11-14:5/1/3|15-20:7/1/4|21+:9/2/7
+Naz Reid                 CHA  PF/C      mpg 30.8 S 8 P11 3pt 3 line 18 | target 2.87/0.37/1.75 got 2.90/0.40/1.75 | tmpl Elden Campbell | 1-8:2/0/1|9-16:3/0/2|17-19:4/2/2|20+:6/2/5
+Jeremiah Fears           NO   PG/SG     mpg 30.8 S11 P 7 3pt 1 line 16 | target 2.92/1.07/0.96 got 2.90/1.10/0.95 | tmpl Ron Artest | 1-7:1/0/0|8-15:3/1/1|16-18:5/2/1|19+:6/4/4
+Devin Booker             PHO  PG/SG     mpg 33.5 S13 P 9 3pt 2 line 15 | target 4.51/1.10/0.85 got 4.50/1.00/0.75 | tmpl Michael Finley | 1-5:2/0/0|6-10:4/0/0|11-15:5/1/1|16-21:7/3/2|22+:10/3/3
+Dyson Daniels            ATL  SG/SF     mpg 30.3 S15 P 9 3pt 0 line 19 | target 1.70/1.10/1.85 got 1.60/1.05/1.90 | tmpl Baron Davis | 1-7:1/0/0|8-12:1/1/2|13-16:2/2/3|17-22:3/2/4|23+:5/4/4
+Dylan Harper             SA   PG/SG/SF  mpg 31.5 S10 P 8 3pt 1 line 15 | target 3.11/0.85/1.10 got 3.05/0.90/1.10 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:5/1/1|18+:8/4/3
+Deni Avdija              POR  SG/SF/PF  mpg 33.3 S12 P10 3pt 2 line 16 | target 4.22/1.00/1.53 got 4.20/1.00/1.50 | tmpl David Wesley | 1-6:2/0/0|7-14:4/1/2|15-18:6/2/2|19+:8/2/3
+OG Anunoby               NY   SF/PF     mpg 33.2 S 9 P 9 3pt 3 line 16 | target 2.98/0.21/1.10 got 3.00/0.20/1.10 | tmpl Marcus Fizer | 1-7:1/0/0|8-15:3/0/1|16-18:5/0/2|19+:7/2/4
+Rudy Gobert              MIN  C         mpg 30.5 S 3 P12 3pt 0 line 19 | target 1.29/0.20/2.26 got 1.40/0.35/2.35 | tmpl P.J. Brown | 1-6:0/0/2|7-13:1/0/2|14-20:3/1/3|21+:5/1/4
+De'Andre Hunter          SAC  SF/PF     mpg 34.7 S 8 P 8 3pt 3 line 15 | target 3.05/0.50/1.19 got 3.05/0.45/1.20 | tmpl Lamond Murray | 1-7:1/0/0|8-15:3/0/1|16-18:6/1/2|19+:6/3/5
+Immanuel Quickley        TOR  PG/SG     mpg 32.0 S13 P 6 3pt 4 line 16 | target 3.12/1.10/0.95 got 3.15/1.10/0.95 | tmpl Ron Artest | 1-7:1/1/0|8-15:3/1/1|16-18:6/1/1|19+:7/2/4
+Keyonte George           UTA  PG/SG     mpg 31.9 S13 P 6 3pt 3 line 16 | target 3.73/1.10/0.85 got 3.70/1.10/0.80 | tmpl David Wesley | 1-6:2/0/0|7-14:4/1/1|15-18:4/2/1|19+:7/3/2
+AJ Dybantsa              WAS  SF        mpg 32.8 S 7 P 9 3pt 0 line 17 | target 3.10/0.30/1.83 got 3.10/0.30/1.85 | tmpl Elden Campbell | 1-8:2/0/1|9-16:3/0/2|17-19:5/1/3|20+:7/3/4
+Onyeka Okongwu           ATL  C         mpg 30.1 S 8 P11 3pt 2 line 16 | target 2.55/0.47/1.85 got 2.55/0.50/1.95 | tmpl Vitaly Potapenko | 1-3:0/0/0|4-8:2/0/1|9-15:3/0/2|16+:4/2/4
+Franz Wagner             ORL  SF/PF     mpg 34.8 S13 P10 3pt 2 line 15 | target 4.57/1.10/1.49 got 4.50/1.00/1.50 | tmpl Jamal Mashburn | 1-5:2/0/0|6-10:3/1/1|11-15:5/1/2|16-21:8/2/3|22+:10/3/3
+Zach LaVine              SAC  PG/SG/SF  mpg 32.4 S11 P 7 3pt 4 line 15 | target 4.28/0.60/0.85 got 4.30/0.70/0.80 | tmpl David Wesley | 1-6:2/0/0|7-14:4/1/1|15-18:6/1/1|19+:9/1/2
+Austin Reaves            LAL  PG/SG/SF  mpg 34.4 S13 P 9 3pt 3 line 15 | target 4.49/1.03/1.07 got 4.50/1.00/1.00 | tmpl Michael Finley | 1-5:2/0/0|6-10:4/0/1|11-15:5/1/1|16-21:7/3/2|22+:10/3/3
+Payton Pritchard         BOS  PG        mpg 28.5 S 9 P 3 3pt 4 line 16 | target 2.10/0.76/0.70 got 2.15/0.75/0.70 | tmpl Emanual Davis | 1-6:0/0/0|7-14:2/0/1|15-17:4/2/1|18+:5/3/1
+Keegan Murray            SAC  SF/PF     mpg 30.2 S 4 P 8 3pt 1 line 16 | target 2.00/0.06/1.27 got 2.05/0.10/1.35 | tmpl Robert Traylor | 1-3:0/0/0|4-10:1/0/1|11-18:3/0/2|19+:5/1/2
+Brandon Miller           CHA  SF/PF     mpg 31.4 S 9 P 9 3pt 4 line 16 | target 3.80/0.35/1.10 got 3.90/0.30/1.00 | tmpl Juwan Howard | 1-6:2/0/0|7-14:3/0/1|15-20:7/1/2|21+:8/2/3
+Ace Bailey               UTA  SF/PF     mpg 30.0 S 7 P 9 3pt 2 line 16 | target 2.55/0.20/1.05 got 2.55/0.25/1.10 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/1/3
+Wendell Carter Jr.       ORL  C         mpg 30.8 S 6 P11 3pt 1 line 16 | target 2.21/0.20/2.07 got 2.30/0.25/2.10 | tmpl Vitaly Potapenko | 1-3:0/0/1|4-8:1/0/1|9-15:3/0/2|16+:4/1/4
+Ja'Kobe Walter           TOR  PG/SG     mpg 29.1 S 8 P 5 3pt 2 line 16 | target 1.95/0.20/0.86 got 1.95/0.20/0.90 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/1/3
+Domantas Sabonis         SAC  PF/C      mpg 30.7 S 6 P13 3pt 0 line 16 | target 3.10/1.00/2.37 got 3.00/1.00/2.25 | tmpl Jamal Mashburn | 1-5:1/0/0|6-10:2/1/1|11-15:4/1/3|16-21:5/2/5|22+:7/3/5
+Evan Mobley              CLE  PF/C      mpg 31.5 S 7 P13 3pt 1 line 18 | target 3.24/0.55/2.06 got 3.20/0.65/2.05 | tmpl Theo Ratliff | 1-7:2/0/1|8-12:3/1/2|13-19:4/1/3|20+:7/1/3
+Andrew Nembhard          IND  PG/SG     mpg 33.4 S11 P 5 3pt 1 line 16 | target 3.03/1.02/0.76 got 3.05/1.00/0.75 | tmpl Ron Artest | 1-7:1/0/0|8-15:3/1/1|16-18:6/2/1|19+:6/3/2
+Darius Garland           LAC  PG        mpg 31.4 S13 P 6 3pt 4 line 15 | target 4.23/1.10/0.50 got 4.25/1.00/0.50 | tmpl Michael Finley | 1-5:1/0/0|6-10:4/0/0|11-15:5/1/1|16-21:7/3/1|22+:9/3/2
+Stephon Castle           SA   PG/SG     mpg 30.4 S11 P 6 3pt 1 line 18 | target 2.80/1.10/1.10 got 2.75/1.05/1.10 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:4/1/1|18+:8/5/3
+De'Aaron Fox             SA   PG        mpg 29.5 S10 P 6 3pt 1 line 16 | target 2.55/1.05/0.85 got 2.50/1.10/0.85 | tmpl Fred Hoiberg | 1-5:0/1/0|6-13:2/1/1|14-18:4/1/1|19+:7/2/2
+Matas Buzelis            CHI  SF/PF     mpg 28.3 S 8 P10 3pt 3 line 15 | target 3.09/0.26/1.52 got 3.05/0.30/1.50 | tmpl Shareef Abdur-Rahim | 1-5:1/0/1|6-10:2/0/1|11-14:4/0/2|15-20:5/1/2|21+:6/1/4
+Trey Murphy III          NO   SG/SF     mpg 31.2 S13 P 8 3pt 3 line 15 | target 3.07/0.70/1.08 got 3.05/0.75/1.10 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:4/1/1|18+:10/3/3
+Kyshawn George           WAS  SG/SF/PF  mpg 31.2 S10 P 9 3pt 3 line 16 | target 2.83/0.75/1.26 got 2.90/0.75/1.25 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:4/1/1|18+:9/3/4
+Darryn Peterson          UTA  PG/SG     mpg 31.1 S11 P 6 3pt 3 line 16 | target 3.13/0.69/0.85 got 3.15/0.65/0.85 | tmpl Ron Artest | 1-7:1/0/0|8-15:3/1/1|16-18:6/1/1|19+:7/1/3
+Rui Hachimura            LAC  SF/PF     mpg 30.1 S 5 P 8 3pt 2 line 17 | target 2.73/0.05/1.15 got 2.75/0.00/1.10 | tmpl Marcus Fizer | 1-7:1/0/0|8-15:3/0/1|16-18:4/0/2|19+:6/0/4
+Peyton Watson            CLE  SF/PF     mpg 30.1 S 5 P10 3pt 1 line 18 | target 1.81/0.20/1.10 got 1.85/0.15/1.15 | tmpl Michael Doleac | 1-6:0/0/0|7-14:2/0/1|15-17:2/0/2|18+:5/1/3
+Saddiq Bey               NO   SF/PF     mpg 29.2 S 7 P 7 3pt 2 line 16 | target 3.01/0.32/1.10 got 3.00/0.35/1.10 | tmpl Lamond Murray | 1-7:1/0/0|8-15:3/0/1|16-18:5/1/2|19+:7/2/4
+Pelle Larsson            MIA  SG/SF     mpg 29.4 S 8 P 4 3pt 1 line 16 | target 1.88/0.75/0.85 got 1.85/0.75/0.85 | tmpl Emanual Davis | 1-6:0/0/0|7-14:2/0/1|15-17:2/2/1|18+:5/3/2
+Ausar Thompson           DET  SG/SF/PF  mpg 28.2 S11 P10 3pt 0 line 19 | target 1.95/0.83/1.85 got 1.90/0.80/1.80 | tmpl Charles Oakley | 1-6:0/0/0|7-14:2/1/2|15-18:3/1/3|19+:5/2/4
+Cedric Coward            MEM  SG/SF     mpg 29.8 S11 P10 3pt 2 line 15 | target 2.75/0.70/1.80 got 2.65/0.65/1.90 | tmpl Baron Davis | 1-7:1/0/0|8-12:2/1/2|13-16:3/1/3|17-22:6/1/4|23+:8/3/4
+Anthony Black            ORL  PG/SG/SF  mpg 30.4 S11 P 8 3pt 1 line 17 | target 2.75/0.75/0.99 got 2.75/0.75/0.95 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:4/1/1|18+:8/3/2
+P.J. Washington          DAL  PF/C      mpg 30.4 S 6 P10 3pt 1 line 18 | target 2.41/0.20/1.65 got 2.40/0.15/1.60 | tmpl Chris Mihm | 1-6:0/0/0|7-14:3/0/1|15-17:3/0/3|18+:5/1/5
+Collin Gillespie         PHO  PG/SG     mpg 27.4 S12 P 4 3pt 3 line 15 | target 1.86/0.77/0.88 got 1.85/0.75/0.85 | tmpl Emanual Davis | 1-6:0/0/0|7-14:2/0/1|15-17:2/2/1|18+:5/3/2
+Walker Kessler           LAL  C         mpg 30.2 S 5 P16 3pt 0 line 18 | target 2.30/0.20/2.22 got 2.30/0.30/2.30 | tmpl Shareef Abdur-Rahim | 1-5:0/0/1|6-10:2/0/1|11-14:3/0/3|15-20:4/1/4|21+:5/1/6
+Kris Dunn                LAC  PG/SG     mpg 28.5 S11 P 5 3pt 1 line 17 | target 1.16/0.82/0.85 got 1.20/0.80/0.80 | tmpl Randy Brown | 1-3:0/0/0|4-10:0/0/0|11-18:2/1/1|19+:4/4/4
+Moussa Diabaté           CHA  C         mpg 28.5 S 3 P12 3pt 0 line 17 | target 1.40/0.20/2.10 got 1.40/0.20/2.10 | tmpl Shawn Bradley | 1-6:0/0/0|7-14:1/0/2|15-18:3/0/4|19+:4/2/5
+Ajay Mitchell            OKC  PG/SG/SF  mpg 30.1 S11 P 7 3pt 1 line 14 | target 3.37/0.75/0.85 got 3.40/0.75/0.85 | tmpl Ron Artest | 1-7:1/0/0|8-15:3/1/1|16-18:7/1/1|19+:8/2/3
+Cooper Flagg             DAL  SG/SF/PF  mpg 34.1 S13 P11 3pt 1 line 15 | target 4.46/0.85/1.72 got 4.45/0.85/1.80 | tmpl Antoine Walker | 1-7:3/0/1|8-12:4/1/1|13-16:5/1/3|17-22:7/2/3|23+:10/3/4
+Ivica Zubac              IND  C         mpg 28.4 S 3 P12 3pt 0 line 16 | target 2.10/0.25/2.11 got 2.05/0.25/2.10 | tmpl Vitaly Potapenko | 1-3:0/0/1|4-8:0/0/1|9-15:3/0/2|16+:4/1/4
+Derik Queen              NO   PF/C      mpg 25.5 S 6 P10 3pt 0 line 17 | target 2.00/0.75/1.85 got 2.00/0.70/1.85 | tmpl George Lynch | 1-7:1/0/1|8-15:2/0/2|16-18:3/2/2|19+:4/4/4
+Tyler Herro              MIL  PG/SG     mpg 31.8 S13 P 9 3pt 4 line 14 | target 4.34/0.85/1.10 got 4.30/0.80/1.10 | tmpl David Wesley | 1-6:2/0/0|7-14:4/1/1|15-18:6/1/2|19+:9/2/3
+Victor Wembanyama        SA   C         mpg 30.8 S13 P17 3pt 3 line 16 | target 4.99/0.70/2.35 got 5.05/0.75/2.30 | tmpl Shareef Abdur-Rahim | 1-5:2/0/1|6-10:3/1/1|11-14:7/1/3|15-20:8/1/4|21+:10/3/7
+Aaron Nesmith            IND  SG/SF     mpg 29.4 S 4 P 4 3pt 1 line 16 | target 1.75/0.15/0.97 got 1.75/0.20/1.00 | tmpl Mark Blount | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/2|17+:4/1/2
+Daniss Jenkins           DET  PG/SG     mpg 28.1 S12 P 5 3pt 2 line 16 | target 2.52/1.04/0.80 got 2.50/1.00/0.90 | tmpl Kenny Anderson | 1-6:0/0/0|7-14:2/1/0|15-18:5/2/3|19+:7/2/3
+Donovan Clingan          POR  C         mpg 27.2 S 5 P13 3pt 1 line 18 | target 1.79/0.20/2.28 got 1.80/0.20/2.35 | tmpl Baron Davis | 1-7:1/0/0|8-12:1/0/3|13-16:2/0/3|17-22:4/1/5|23+:5/1/5
+Jaime Jaquez Jr.         MIL  SG/SF/PF  mpg 27.9 S 8 P 7 3pt 1 line 17 | target 2.54/0.75/1.16 got 2.60/0.75/1.10 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:4/1/1|18+:7/3/3
+Jared McCain             OKC  PG/SG     mpg 27.8 S 7 P 3 3pt 3 line 16 | target 2.35/0.35/0.66 got 2.35/0.40/0.70 | tmpl Eric Williams | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:7/2/2
+Jonathan Kuminga         MIN  SF/PF     mpg 28.4 S 5 P 8 3pt 1 line 18 | target 2.75/0.40/1.42 got 2.70/0.45/1.45 | tmpl Chris Mihm | 1-6:0/0/0|7-14:3/0/1|15-17:5/0/3|18+:5/3/4
+Jaylen Wells             MEM  SG/SF     mpg 28.4 S 6 P 3 3pt 2 line 17 | target 2.00/0.20/0.85 got 1.95/0.20/0.90 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/1/3
+Julian Champagnie        SA   SF/PF     mpg 26.5 S 5 P 7 3pt 3 line 15 | target 1.75/0.15/1.14 got 1.75/0.20/1.20 | tmpl Mark Blount | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/2|17+:4/1/3
+Brayden Burries          MIL  SG        mpg 28.4 S 8 P 7 3pt 1 line 17 | target 2.55/0.75/1.13 got 2.60/0.75/1.10 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:4/1/1|18+:7/3/3
+Kel'el Ware              MIL  C         mpg 26.3 S 5 P12 3pt 1 line 19 | target 1.95/0.02/2.17 got 2.00/0.00/2.20 | tmpl Shawn Bradley | 1-6:0/0/0|7-14:1/0/2|15-18:5/0/4|19+:6/0/6
+Neemias Queta            BOS  C         mpg 25.9 S 4 P12 3pt 0 line 16 | target 1.72/0.20/2.04 got 1.70/0.20/2.00 | tmpl Shawn Bradley | 1-6:0/0/0|7-14:1/0/2|15-18:4/0/4|19+:5/2/4
+Josh Giddey              CHI  PG/SG     mpg 28.5 S13 P 8 3pt 1 line 17 | target 2.30/1.80/1.47 got 2.30/1.80/1.50 | tmpl Steve Nash | 1-5:0/1/0|6-13:2/1/2|14-18:4/3/2|19+:5/4/2
+Devin Vassell            SA   SG/SF     mpg 28.5 S 8 P 5 3pt 3 line 16 | target 2.14/0.30/0.82 got 2.15/0.40/0.90 | tmpl Eric Williams | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:6/2/3
+Jalen Duren              DET  C         mpg 28.4 S 5 P14 3pt 0 line 15 | target 3.17/0.35/2.24 got 3.25/0.30/2.30 | tmpl Shareef Abdur-Rahim | 1-5:1/0/1|6-10:2/0/1|11-14:5/0/3|15-20:5/1/4|21+:7/1/6
+Norman Powell            CHI  SG/SF     mpg 29.6 S10 P 6 3pt 4 line 16 | target 4.24/0.23/0.70 got 4.30/0.30/0.70 | tmpl Juwan Howard | 1-6:1/0/0|7-14:4/0/1|15-20:8/1/1|21+:9/2/2
+Landry Shamet            NY   SG/SF     mpg 29.6 S 7 P 2 3pt 3 line 17 | target 1.93/0.15/0.44 got 1.95/0.20/0.50 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/1/1
+Michael Porter Jr.       BKN  SF/PF     mpg 32.0 S 8 P10 3pt 4 line 15 | target 3.78/0.35/1.55 got 3.90/0.30/1.60 | tmpl Juwan Howard | 1-6:2/0/0|7-14:3/0/1|15-20:7/1/4|21+:8/2/5
+Mikel Brown Jr.          BKN  PG        mpg 27.8 S 8 P 2 3pt 2 line 16 | target 2.30/0.70/0.48 got 2.35/0.75/0.45 | tmpl A.J. Guyton | 1-6:0/0/0|7-14:1/0/0|15-17:6/2/1|18+:7/3/2
+Miles Bridges            PHO  PF        mpg 28.1 S 5 P 7 3pt 2 line 16 | target 2.30/0.35/1.10 got 2.30/0.25/1.10 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:0/0/0|9-15:3/0/1|16+:5/1/3
+Quentin Grimes           LAL  SG/SF     mpg 25.8 S 6 P 4 3pt 2 line 16 | target 1.90/0.40/0.73 got 1.95/0.40/0.70 | tmpl Eric Williams | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/2/2
+Tristan da Silva         ORL  SF/PF     mpg 27.2 S 8 P 7 3pt 4 line 14 | target 2.37/0.20/1.06 got 2.30/0.25/1.10 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:0/0/0|9-15:3/0/1|16+:5/1/3
+LaMelo Ball              MIN  PG        mpg 29.2 S14 P 7 3pt 4 line 15 | target 3.60/1.14/1.00 got 3.60/1.10/1.00 | tmpl David Wesley | 1-6:2/0/0|7-14:3/1/1|15-18:5/2/2|19+:8/3/2
+Dillon Brooks            PHO  SF/PF     mpg 30.1 S 5 P 5 3pt 2 line 16 | target 2.55/0.20/0.84 got 2.55/0.25/0.85 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/1/2
+Alexandre Sarr           WAS  C         mpg 27.8 S 5 P11 3pt 1 line 19 | target 2.10/0.35/1.55 got 2.05/0.30/1.55 | tmpl Robert Traylor | 1-3:0/0/0|4-10:1/0/1|11-18:3/0/2|19+:5/3/4
+Draymond Green           GS   PF/C      mpg 27.8 S 6 P 9 3pt 1 line 19 | target 1.26/1.01/1.35 got 1.30/1.05/1.40 | tmpl Fred Hoiberg | 1-5:0/0/1|6-13:1/1/1|14-18:2/1/1|19+:4/4/5
+Ty Jerome                MEM  PG/SG     mpg 31.4 S13 P 6 3pt 3 line 15 | target 4.03/0.92/0.60 got 4.00/1.00/0.70 | tmpl David Wesley | 1-6:2/0/0|7-14:4/1/1|15-18:5/2/1|19+:8/2/1
+Jarrett Allen            CLE  C         mpg 26.9 S 5 P12 3pt 0 line 15 | target 2.55/0.20/2.10 got 2.55/0.15/2.05 | tmpl Tyrone Hill | 1-4:1/0/1|5-11:2/0/1|12-17:3/0/3|18+:5/1/4
+Naji Marshall            DAL  SG/SF/PF  mpg 26.1 S 9 P 5 3pt 0 line 17 | target 2.09/0.50/1.09 got 2.15/0.45/1.15 | tmpl Michael Doleac | 1-6:0/0/0|7-14:2/0/1|15-17:4/0/2|18+:5/3/3
+Fred VanVleet            HOU  PG        mpg 31.2 S13 P 4 3pt 3 line 17 | target 2.39/1.09/0.70 got 2.40/1.10/0.70 | tmpl Kenny Anderson | 1-6:0/0/0|7-14:2/1/0|15-18:5/2/2|19+:6/3/3
+Jalen Green              PHO  SG/SF     mpg 27.1 S 7 P 3 3pt 2 line 16 | target 2.55/0.35/0.70 got 2.55/0.25/0.60 | tmpl Danny Manning | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/1/1
+Kingston Flemings        ATL  PG        mpg 27.8 S 8 P 2 3pt 1 line 15 | target 1.60/0.85/0.33 got 1.60/0.85/0.35 | tmpl Milt Palacio | 1-5:0/0/0|6-13:1/0/0|14-17:3/2/1|18+:4/3/1
+Josh Hart                NY   SG/SF     mpg 29.5 S 9 P 7 3pt 1 line 17 | target 1.63/0.80/1.62 got 1.65/0.80/1.65 | tmpl George Lynch | 1-7:1/0/1|8-15:2/0/2|16-18:2/2/2|19+:2/5/2
+Jamal Shead              TOR  PG        mpg 24.4 S 9 P 2 3pt 1 line 16 | target 1.38/1.10/0.35 got 1.45/1.10/0.25 | tmpl Bryce Drew | 1-3:0/0/0|4-8:1/0/0|9-15:2/1/0|16+:2/3/1
+Ryan Rollins             MIL  PG/SG     mpg 25.7 S 9 P 5 3pt 2 line 17 | target 2.00/0.85/0.85 got 2.00/0.90/0.85 | tmpl Emanual Davis | 1-6:0/0/0|7-14:2/0/1|15-17:3/3/1|18+:5/3/2
+Cameron Johnson          DEN  SF/PF     mpg 30.8 S 8 P 7 3pt 3 line 15 | target 2.55/0.45/0.85 got 2.55/0.50/0.85 | tmpl Danny Manning | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/2/2
+Anthony Edwards          MIN  PG/SG     mpg 35.3 S14 P10 3pt 5 line 15 | target 4.91/0.70/1.24 got 4.90/0.70/1.20 | tmpl Jason Terry | 1-6:2/0/0|7-14:5/1/1|15-18:7/1/2|19+:9/1/4
+Dennis Schröder          CHA  PG/SG     mpg 26.1 S11 P 3 3pt 2 line 17 | target 2.55/1.10/0.70 got 2.60/1.10/0.70 | tmpl Kenny Anderson | 1-6:0/0/0|7-14:2/1/0|15-18:6/2/2|19+:6/3/3
+RJ Barrett               TOR  SG/SF/PF  mpg 31.5 S 9 P 8 3pt 2 line 18 | target 4.21/0.79/1.45 got 4.20/0.80/1.50 | tmpl David Wesley | 1-6:2/0/0|7-14:4/1/2|15-18:6/1/2|19+:8/2/3
+Zaccharie Risacher       DAL  SF/PF     mpg 26.0 S 6 P 7 3pt 2 line 17 | target 1.95/0.07/0.95 got 1.95/0.00/0.90 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/0/3
+Oso Ighodaro             PHO  C         mpg 25.1 S 3 P10 3pt 0 line 17 | target 1.13/0.50/1.54 got 1.20/0.40/1.55 | tmpl Evan Eschmeyer | 1-3:0/0/0|4-10:0/0/1|11-16:2/0/2|17+:3/2/3
+Paolo Banchero           ORL  PF        mpg 35.2 S 9 P10 3pt 1 line 17 | target 4.47/0.95/1.96 got 4.50/1.00/2.00 | tmpl David Wesley | 1-6:2/0/1|7-14:4/1/2|15-18:7/2/2|19+:9/2/5
+Sion James               CHA  SG/SF     mpg 26.4 S 4 P 2 3pt 1 line 17 | target 1.07/0.35/1.00 got 1.10/0.35/1.10 | tmpl Eduardo Najera | 1-5:0/0/0|6-13:1/0/1|14-20:2/1/2|21+:3/2/4
+Anthony Davis            WAS  PF/C      mpg 33.1 S 8 P13 3pt 0 line 17 | target 4.41/0.20/2.15 got 4.45/0.20/2.15 | tmpl Theo Ratliff | 1-7:3/0/1|8-12:4/0/2|13-19:6/0/3|20+:6/4/5
+Collin Murray-Boyles     TOR  PF/C      mpg 26.0 S 5 P10 3pt 0 line 17 | target 1.70/0.34/1.55 got 1.75/0.40/1.55 | tmpl Jamaal Magloire | 1-3:0/0/0|4-10:1/0/1|11-16:2/0/2|17+:4/2/3
+Zion Williamson          NO   PF/C      mpg 29.4 S 7 P11 3pt 0 line 17 | target 4.32/0.50/1.50 got 4.30/0.60/1.60 | tmpl Juwan Howard | 1-6:1/0/1|7-14:4/0/1|15-20:8/2/3|21+:10/3/5
+Egor Demin               BKN  PG/SG     mpg 25.5 S 8 P 3 3pt 3 line 17 | target 2.05/0.70/0.80 got 2.00/0.75/0.85 | tmpl Emanual Davis | 1-6:0/0/0|7-14:2/0/1|15-17:3/2/1|18+:5/3/2
+Isaac Okoro              CHI  SG/SF     mpg 25.8 S 4 P 3 3pt 1 line 17 | target 1.45/0.20/0.63 got 1.55/0.20/0.70 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:3/1/2
+Paul George              BOS  SF/PF     mpg 30.2 S13 P 8 3pt 3 line 16 | target 3.14/0.73/1.10 got 3.20/0.75/1.10 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:5/1/1|18+:9/3/3
+Kyrie Irving             DAL  PG/SG     mpg 31.8 S13 P 8 3pt 5 line 14 | target 4.30/0.85/0.94 got 4.30/0.80/0.90 | tmpl David Wesley | 1-6:2/0/0|7-14:4/1/1|15-18:6/1/1|19+:9/2/3
+Keldon Johnson           SA   SF/PF     mpg 23.0 S 4 P 7 3pt 1 line 16 | target 2.15/0.20/1.45 got 2.15/0.20/1.45 | tmpl Robert Traylor | 1-3:0/0/0|4-10:1/0/1|11-18:3/0/2|19+:6/2/3
+John Collins             DET  PF/C      mpg 24.9 S 4 P10 3pt 1 line 18 | target 2.18/0.09/1.46 got 2.20/0.10/1.45 | tmpl Robert Traylor | 1-3:1/0/0|4-10:1/0/1|11-18:3/0/2|19+:5/1/3
+Kelly Oubre Jr.          IND  SF/PF     mpg 27.2 S 6 P 9 3pt 1 line 16 | target 2.48/0.12/1.10 got 2.55/0.00/1.10 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/0/3
+LeBron James             PHI  SF/PF     mpg 32.1 S11 P 9 3pt 1 line 17 | target 3.10/1.62/1.51 got 3.10/1.65/1.50 | tmpl Steve Nash | 1-5:1/0/0|6-13:2/1/2|14-18:5/3/2|19+:8/5/2
+Ziaire Williams          LAL  SG/SF     mpg 26.6 S 8 P 5 3pt 2 line 16 | target 1.84/0.11/0.95 got 1.90/0.20/0.90 | tmpl DerMarr Johnson | 1-3:1/0/0|4-10:1/0/0|11-16:2/0/1|17+:4/1/3
+Grayson Allen            CHA  SG/SF     mpg 27.0 S10 P 5 3pt 4 line 16 | target 2.58/0.53/0.78 got 2.55/0.50/0.85 | tmpl Danny Manning | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/2/2
+Isaiah Hartenstein       OKC  C         mpg 25.4 S 4 P11 3pt 0 line 19 | target 1.45/0.75/2.20 got 1.50/0.70/2.20 | tmpl Charles Oakley | 1-6:1/0/1|7-14:1/1/2|15-18:2/1/3|19+:4/1/5
+Terrence Shannon Jr.     MIN  SG/SF     mpg 25.4 S 6 P 4 3pt 1 line 16 | target 2.10/0.35/0.71 got 2.10/0.40/0.70 | tmpl Eric Williams | 1-3:1/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/2/2
+Royce O'Neale            CHA  SF/PF     mpg 24.6 S 7 P 6 3pt 4 line 18 | target 1.46/0.35/1.10 got 1.45/0.35/1.10 | tmpl Eduardo Najera | 1-5:0/0/0|6-13:1/0/1|14-20:3/1/2|21+:4/2/4
+Sam Hauser               BOS  SF/PF     mpg 23.2 S 4 P 5 3pt 4 line 15 | target 1.70/0.15/0.98 got 1.70/0.20/1.00 | tmpl Mark Blount | 1-3:1/0/0|4-10:1/0/0|11-16:2/0/2|17+:3/1/2
+Aaron Wiggins            ATL  SG/SF     mpg 26.8 S 8 P 6 3pt 2 line 16 | target 2.31/0.25/1.03 got 2.30/0.25/1.10 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:0/0/0|9-15:3/0/1|16+:5/1/3
+Day'Ron Sharpe           BKN  C         mpg 25.2 S 6 P12 3pt 0 line 17 | target 2.00/0.75/2.09 got 2.00/0.80/2.10 | tmpl Charles Oakley | 1-6:1/0/1|7-14:2/1/2|15-18:2/1/3|19+:5/2/4
+Kevin Huerter            DET  SG/SF     mpg 28.5 S 9 P 5 3pt 2 line 17 | target 1.96/0.72/0.85 got 2.00/0.75/0.85 | tmpl Emanual Davis | 1-6:0/0/0|7-14:2/0/1|15-17:3/2/1|18+:5/3/2
+Isaiah Joe               DET  SG/SF     mpg 24.4 S 9 P 5 3pt 5 line 15 | target 2.57/0.22/0.85 got 2.55/0.25/0.85 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/1/2
+Keaton Wagler            LAC  SG        mpg 24.4 S 5 P 3 3pt 1 line 17 | target 2.10/0.39/0.70 got 2.10/0.40/0.70 | tmpl Eric Williams | 1-3:1/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/2/2
+Tobias Harris            SA   PF        mpg 26.2 S 5 P 8 3pt 1 line 15 | target 2.04/0.25/1.12 got 2.00/0.30/1.15 | tmpl Michael Doleac | 1-6:0/0/0|7-14:2/0/1|15-17:3/0/2|18+:5/2/3
+Nicolas Claxton          CHI  C         mpg 25.4 S 3 P12 3pt 0 line 19 | target 1.80/0.50/1.81 got 1.75/0.45/1.85 | tmpl George Lynch | 1-7:1/0/1|8-15:2/0/2|16-18:2/1/2|19+:3/3/4
+Luguentz Dort            ATL  SG/SF     mpg 24.8 S 6 P 3 3pt 3 line 17 | target 1.43/0.13/0.85 got 1.50/0.20/0.90 | tmpl DerMarr Johnson | 1-3:1/0/0|4-10:1/0/0|11-16:2/0/1|17+:2/1/3
+Allen Graves             TOR  PF        mpg 24.0 S 7 P 8 3pt 1 line 17 | target 1.75/0.20/1.55 got 1.75/0.20/1.55 | tmpl Jamaal Magloire | 1-3:0/0/0|4-10:1/0/1|11-16:2/0/2|17+:4/1/3
+Cam Spencer              MEM  PG/SG     mpg 25.8 S10 P 5 3pt 3 line 14 | target 2.55/0.88/0.60 got 2.55/0.90/0.65 | tmpl Ron Artest | 1-7:1/0/0|8-15:3/1/1|16-18:4/2/1|19+:4/2/1
+Gui Santos               GS   SF/PF     mpg 23.1 S 6 P 6 3pt 1 line 18 | target 1.48/0.50/1.17 got 1.45/0.35/1.10 | tmpl Eduardo Najera | 1-5:0/0/0|6-13:1/0/1|14-20:3/1/2|21+:4/3/4
+Andrew Wiggins           MIA  SG/SF/PF  mpg 24.4 S 7 P 6 3pt 2 line 17 | target 2.13/0.25/0.85 got 2.15/0.20/0.90 | tmpl Eric Williams | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:6/1/3
+Herbert Jones            NO   SG/SF     mpg 24.4 S 8 P 2 3pt 1 line 17 | target 1.23/0.40/0.70 got 1.35/0.50/0.70 | tmpl Randy Brown | 1-3:0/0/0|4-10:1/0/0|11-18:2/1/1|19+:2/1/3
+Kon Knueppel             CHA  SG/SF     mpg 32.3 S10 P 8 3pt 5 line 15 | target 3.54/0.60/1.18 got 3.60/0.60/1.30 | tmpl Juwan Howard | 1-6:1/0/0|7-14:3/0/1|15-20:7/2/3|21+:8/4/4
+Myles Turner             MIL  C         mpg 27.4 S 4 P10 3pt 1 line 17 | target 1.67/0.15/1.45 got 1.75/0.20/1.50 | tmpl Jamaal Magloire | 1-3:0/0/1|4-10:1/0/1|11-16:2/0/2|17+:4/1/2
+Tre Jones                CHI  PG/SG     mpg 23.9 S11 P 5 3pt 0 line 15 | target 2.27/1.23/0.80 got 2.30/1.20/0.90 | tmpl Kenny Anderson | 1-6:0/0/0|7-14:2/1/0|15-18:5/2/3|19+:5/4/3
+Kyle Kuzma               MIL  SF/PF     mpg 27.0 S 4 P 6 3pt 2 line 18 | target 2.12/0.40/1.10 got 2.15/0.45/1.15 | tmpl Michael Doleac | 1-6:0/0/0|7-14:2/0/1|15-17:4/0/2|18+:5/3/3
+Aaron Gordon             DEN  PF/C      mpg 27.9 S 3 P 7 3pt 1 line 17 | target 1.94/0.50/1.11 got 1.90/0.45/1.15 | tmpl Greg Buckner | 1-7:0/0/0|8-15:2/0/1|16-18:4/1/3|19+:5/3/3
+Derrick Jones Jr.        LAC  SF/PF     mpg 27.8 S 4 P 7 3pt 1 line 17 | target 1.70/0.03/0.85 got 1.75/0.00/0.90 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:4/0/3
+Ron Holland II           DET  SF/PF     mpg 21.2 S 5 P 7 3pt 0 line 17 | target 1.76/0.20/1.15 got 1.75/0.20/1.20 | tmpl Mark Blount | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/2|17+:4/1/3
+Jarace Walker            IND  SF/PF     mpg 22.2 S 7 P 7 3pt 2 line 18 | target 1.92/0.42/1.23 got 1.90/0.45/1.25 | tmpl Greg Buckner | 1-7:0/0/0|8-15:2/0/1|16-18:4/1/3|19+:5/3/4
+Paul Reed                DET  PF/C      mpg 23.1 S 8 P12 3pt 0 line 16 | target 2.33/0.29/1.87 got 2.30/0.25/1.95 | tmpl Vitaly Potapenko | 1-3:0/0/0|4-8:1/0/1|9-15:3/0/2|16+:4/1/4
+Will Richard             GS   SG/SF     mpg 22.1 S 8 P 3 3pt 1 line 15 | target 1.36/0.20/0.80 got 1.35/0.20/0.70 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:2/1/2
+Sam Merrill              CLE  SG/SF     mpg 24.4 S 7 P 2 3pt 3 line 15 | target 1.70/0.30/0.54 got 1.75/0.20/0.50 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:4/1/1
+Klay Thompson            MIA  SG/SF     mpg 26.4 S 8 P 4 3pt 5 line 16 | target 2.59/0.20/0.52 got 2.55/0.25/0.60 | tmpl Danny Manning | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/1/1
+Aday Mara                OKC  C         mpg 26.4 S 3 P12 3pt 0 line 18 | target 2.07/0.35/1.98 got 2.10/0.35/2.00 | tmpl George Lynch | 1-7:1/0/1|8-15:2/0/2|16-18:3/1/3|19+:5/2/4
+Jalen Smith              CHI  PF/C      mpg 25.4 S 5 P12 3pt 2 line 16 | target 2.55/0.20/2.02 got 2.55/0.25/1.95 | tmpl Vitaly Potapenko | 1-3:0/0/0|4-8:2/0/1|9-15:3/0/2|16+:4/1/4
+Baylor Scheierman        BOS  SG/SF     mpg 22.0 S 5 P 3 3pt 2 line 16 | target 1.20/0.30/1.10 got 1.10/0.35/1.10 | tmpl Eduardo Najera | 1-5:0/0/0|6-13:1/0/1|14-20:2/1/2|21+:3/2/4
+Bilal Coulibaly          WAS  SG/SF     mpg 25.5 S 7 P 5 3pt 1 line 18 | target 1.75/0.50/1.00 got 1.80/0.45/1.00 | tmpl Greg Buckner | 1-7:0/0/0|8-15:2/0/1|16-18:4/1/2|19+:4/3/3
+Marcus Smart             HOU  PG/SG     mpg 25.5 S 8 P 2 3pt 2 line 17 | target 1.54/0.60/0.50 got 1.55/0.60/0.50 | tmpl Randy Brown | 1-3:0/0/0|4-10:1/0/0|11-18:2/1/1|19+:4/2/1
+Joel Embiid              PHI  C         mpg 29.4 S 5 P12 3pt 1 line 16 | target 3.86/0.50/2.00 got 3.85/0.50/2.05 | tmpl Theo Ratliff | 1-7:2/0/1|8-12:4/0/2|13-19:5/1/3|20+:8/3/3
+Matisse Thybulle         LAL  SG/SF     mpg 25.4 S12 P 6 3pt 2 line 17 | target 1.44/0.20/0.85 got 1.50/0.20/0.90 | tmpl DerMarr Johnson | 1-3:1/0/0|4-10:1/0/0|11-16:2/0/1|17+:2/1/3
+Kenrich Williams         OKC  PF/C      mpg 25.4 S 5 P 8 3pt 2 line 19 | target 1.75/0.30/1.28 got 1.80/0.35/1.25 | tmpl Greg Buckner | 1-7:0/0/0|8-15:2/0/1|16-18:4/1/3|19+:4/2/4
+Sidy Cissoko             POR  SF/PF     mpg 25.4 S 5 P 5 3pt 1 line 19 | target 1.41/0.35/0.85 got 1.45/0.35/0.75 | tmpl Eduardo Najera | 1-5:0/0/0|6-13:1/0/1|14-20:3/1/1|21+:4/2/3
+Jaxson Hayes             UTA  C         mpg 23.8 S 3 P12 3pt 0 line 16 | target 1.71/0.15/1.55 got 1.75/0.20/1.55 | tmpl Jamaal Magloire | 1-3:0/0/0|4-10:1/0/1|11-16:2/0/2|17+:4/1/3
+Jrue Holiday             POR  PG/SG     mpg 28.2 S10 P 5 3pt 3 line 15 | target 2.55/0.85/1.02 got 2.60/0.90/0.95 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:4/1/1|18+:7/4/2
+Anfernee Simons          PHI  PG/SG     mpg 22.7 S 7 P 2 3pt 3 line 15 | target 2.43/0.50/0.31 got 2.50/0.45/0.30 | tmpl A.J. Guyton | 1-6:0/0/0|7-14:1/0/0|15-17:6/1/1|18+:8/2/1
+Precious Achiuwa         SAC  PF/C      mpg 21.1 S 4 P10 3pt 0 line 19 | target 1.70/0.15/1.89 got 1.70/0.10/1.90 | tmpl Shawn Bradley | 1-6:0/0/0|7-14:1/0/2|15-18:4/0/3|19+:5/1/5
+Damian Lillard           POR  PG        mpg 30.2 S13 P 5 3pt 4 line 15 | target 3.63/0.85/0.80 got 3.60/0.80/0.80 | tmpl David Wesley | 1-6:2/0/0|7-14:3/1/1|15-18:5/1/1|19+:8/2/2
+Malik Monk               SAC  PG/SG     mpg 22.2 S 8 P 4 3pt 2 line 15 | target 2.45/0.75/0.50 got 2.50/0.75/0.50 | tmpl Ron Artest | 1-7:1/0/0|8-15:3/1/0|16-18:3/1/2|19+:5/2/2
+Bub Carrington           WAS  PG/SG     mpg 20.4 S 7 P 2 3pt 2 line 18 | target 1.45/0.81/0.85 got 1.45/0.80/0.80 | tmpl Randy Brown | 1-3:0/0/0|4-10:1/0/0|11-18:2/1/1|19+:3/4/4
+Jaylon Tyson             CLE  SG/SF/PF  mpg 21.4 S 7 P 6 3pt 2 line 17 | target 2.08/0.30/1.15 got 2.15/0.30/1.15 | tmpl Michael Doleac | 1-6:0/0/0|7-14:2/0/1|15-17:4/0/2|18+:5/2/3
+Patrick Williams         CHI  SF/PF     mpg 21.4 S 4 P 4 3pt 2 line 19 | target 1.52/0.24/1.00 got 1.45/0.35/1.10 | tmpl Eduardo Najera | 1-5:0/0/0|6-13:1/0/1|14-20:3/1/2|21+:4/1/4
+DeMar DeRozan            DEN  SF/PF     mpg 20.8 S 4 P 4 3pt 0 line 16 | target 2.10/0.20/0.40 got 2.10/0.20/0.50 | tmpl DerMarr Johnson | 1-3:1/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/1/1
+Buddy Hield              CHI  SG/SF     mpg 27.2 S 9 P 5 3pt 4 line 16 | target 2.34/0.40/0.85 got 2.30/0.50/0.85 | tmpl Danny Manning | 1-3:0/0/0|4-8:0/0/0|9-15:3/0/1|16+:5/2/2
+Zach Edey                MEM  C         mpg 22.8 S 4 P13 3pt 0 line 16 | target 2.03/0.04/2.13 got 2.00/0.00/2.10 | tmpl Shawn Bradley | 1-6:0/0/0|7-14:1/0/2|15-18:5/0/4|19+:6/0/5
+Isaiah Stewart           MEM  PF/C      mpg 23.1 S 3 P12 3pt 0 line 17 | target 2.06/0.20/1.63 got 2.05/0.20/1.60 | tmpl Robert Traylor | 1-3:0/0/1|4-10:1/0/1|11-18:3/0/2|19+:5/2/3
+Brook Lopez              LAC  C         mpg 24.4 S 6 P10 3pt 2 line 16 | target 2.60/0.20/1.10 got 2.55/0.25/1.10 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/1/3
+Taylor Hendricks         MEM  PF/C      mpg 24.4 S 6 P 9 3pt 2 line 17 | target 1.75/0.08/1.22 got 1.75/0.00/1.20 | tmpl Mark Blount | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/2|17+:4/0/3
+Jake LaRavia             LAL  SF/PF     mpg 20.8 S 5 P 5 3pt 1 line 17 | target 1.35/0.35/1.10 got 1.45/0.35/1.10 | tmpl Eduardo Najera | 1-5:0/0/0|6-13:1/0/1|14-20:3/1/2|21+:4/2/4
+Danny Wolf               BKN  PF/C      mpg 21.7 S 4 P 8 3pt 2 line 17 | target 1.75/0.40/1.45 got 1.75/0.40/1.55 | tmpl Jamaal Magloire | 1-3:0/0/0|4-10:1/0/1|11-16:2/0/2|17+:4/2/3
+Tari Eason               HOU  SG/SF/PF  mpg 24.2 S 8 P 8 3pt 1 line 17 | target 1.99/0.16/1.61 got 1.95/0.20/1.60 | tmpl Robert Traylor | 1-3:0/0/1|4-10:1/0/1|11-18:3/0/2|19+:4/2/3
+Coby White               CHA  PG/SG     mpg 27.8 S 8 P 4 3pt 3 line 15 | target 2.94/0.75/0.60 got 2.90/0.75/0.65 | tmpl Ron Artest | 1-7:1/0/0|8-15:3/1/1|16-18:5/1/1|19+:6/2/1
+Tre Johnson              WAS  PG/SG/SF  mpg 22.2 S 6 P 3 3pt 3 line 15 | target 2.55/0.33/0.70 got 2.55/0.25/0.60 | tmpl Danny Manning | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/1/1
+Collin Sexton            LAL  PG/SG     mpg 20.4 S 7 P 3 3pt 1 line 15 | target 2.63/0.58/0.38 got 2.70/0.50/0.50 | tmpl Danny Manning | 1-3:1/0/0|4-8:1/0/0|9-15:3/0/0|16+:5/2/2
+Caleb Martin             DAL  SF/PF     mpg 26.4 S 8 P 7 3pt 3 line 17 | target 1.37/0.60/1.10 got 1.45/0.70/1.10 | tmpl Eduardo Najera | 1-5:0/0/0|6-13:1/0/1|14-20:3/2/2|21+:4/3/4
+Stephen Curry            GS   PG        mpg 31.6 S14 P 9 3pt 5 line 14 | target 4.85/1.00/0.85 got 4.80/1.00/0.80 | tmpl Jason Terry | 1-6:2/0/0|7-14:5/1/1|15-18:7/2/1|19+:8/2/2
+Jakob Poeltl             TOR  C         mpg 24.5 S 3 P11 3pt 0 line 17 | target 1.75/0.25/1.84 got 1.75/0.25/1.85 | tmpl George Lynch | 1-7:1/0/1|8-15:2/0/2|16-18:2/1/2|19+:3/1/4
+Jalen Suggs              ORL  PG/SG     mpg 28.4 S10 P 5 3pt 2 line 17 | target 1.97/1.00/0.85 got 1.95/0.95/0.85 | tmpl Fred Hoiberg | 1-5:0/0/0|6-13:2/1/1|14-18:3/1/1|19+:4/3/2
+Noah Clowney             BKN  PF/C      mpg 22.1 S 4 P 6 3pt 2 line 17 | target 1.75/0.10/0.95 got 1.75/0.20/0.90 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:4/1/3
+Isaiah Jackson           LAC  C         mpg 22.8 S 4 P12 3pt 0 line 18 | target 1.77/0.18/2.08 got 1.80/0.20/2.10 | tmpl Shawn Bradley | 1-6:0/0/0|7-14:1/0/2|15-18:4/0/4|19+:6/2/5
+Ryan Dunn                PHO  SF/PF     mpg 20.1 S 4 P 7 3pt 1 line 17 | target 1.45/0.15/1.30 got 1.50/0.20/1.20 | tmpl Mark Blount | 1-3:1/0/0|4-10:1/0/0|11-16:2/0/2|17+:2/1/3
+Luke Kennard             PHO  SG/SF     mpg 20.0 S 8 P 3 3pt 2 line 14 | target 1.74/0.65/0.70 got 1.70/0.60/0.70 | tmpl Randy Brown | 1-3:1/0/0|4-10:1/0/0|11-18:2/1/1|19+:4/2/3
+Reed Sheppard            HOU  PG/SG     mpg 18.8 S10 P 4 3pt 4 line 17 | target 2.02/0.51/0.56 got 1.95/0.60/0.50 | tmpl Eric Williams | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/3/1
+Sandro Mamukelashvili    LAL  PF/C      mpg 18.8 S 5 P 9 3pt 2 line 18 | target 1.98/0.20/1.45 got 1.95/0.20/1.45 | tmpl Robert Traylor | 1-3:0/0/0|4-10:1/0/1|11-18:3/0/2|19+:4/2/3
+Kobe Sanders             LAC  SG/SF     mpg 21.4 S 6 P 2 3pt 2 line 15 | target 1.50/0.25/0.68 got 1.55/0.20/0.70 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:3/1/2
+Tyrese Haliburton        IND  PG/SG     mpg 30.9 S15 P 7 3pt 4 line 15 | target 3.10/1.82/0.70 got 3.10/1.80/0.75 | tmpl Steve Nash | 1-5:1/1/0|6-13:2/1/1|14-18:5/3/1|19+:8/4/1
+Daniel Gafford           DAL  C         mpg 21.7 S 3 P12 3pt 0 line 16 | target 2.00/0.15/1.94 got 2.05/0.25/1.95 | tmpl Vitaly Potapenko | 1-3:0/0/0|4-8:1/0/1|9-15:3/0/2|16+:3/1/4
+Max Christie             DAL  SG/SF     mpg 18.5 S 4 P 2 3pt 2 line 15 | target 1.45/0.20/0.58 got 1.55/0.20/0.50 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:3/1/1
+De'Anthony Melton        GS   PG/SG     mpg 25.2 S10 P 5 3pt 2 line 16 | target 2.55/0.50/0.92 got 2.55/0.50/0.85 | tmpl Danny Manning | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/2/2
+Brice Sensabaugh         UTA  SG/SF/PF  mpg 18.7 S 7 P 4 3pt 3 line 15 | target 2.56/0.20/0.81 got 2.55/0.25/0.85 | tmpl Eddie Robinson | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/1/2
+Hugo González            BOS  SG/SF     mpg 19.2 S 4 P 6 3pt 1 line 17 | target 1.10/0.01/1.55 got 1.00/0.00/1.55 | tmpl Evan Eschmeyer | 1-3:0/0/0|4-10:0/0/1|11-16:2/0/2|17+:2/0/3
+Bradley Beal             LAC  SG/SF     mpg 27.5 S 8 P 4 3pt 2 line 16 | target 2.50/0.50/0.50 got 2.55/0.50/0.60 | tmpl Danny Manning | 1-3:0/0/0|4-8:1/0/0|9-15:3/0/1|16+:5/2/1
+Cameron Boozer           MEM  PF/C      mpg 30.4 S 7 P10 3pt 1 line 17 | target 3.10/0.75/1.60 got 3.05/0.75/1.55 | tmpl Toni Kukoc | 1-4:0/0/0|5-11:1/0/1|12-17:5/1/2|18+:8/3/4
+Miles McBride            NY   PG/SG     mpg 20.1 S 8 P 2 3pt 3 line 17 | target 1.75/0.50/0.50 got 1.75/0.45/0.45 | tmpl A.J. Guyton | 1-6:0/0/0|7-14:1/0/0|15-17:3/1/1|18+:6/2/2
+Kentavious Caldwell-Pope PHI  SG/SF     mpg 20.1 S 6 P 2 3pt 1 line 15 | target 1.42/0.28/0.46 got 1.35/0.20/0.50 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:2/1/1
+Scoot Henderson          POR  PG        mpg 22.7 S 8 P 2 3pt 1 line 17 | target 1.91/0.85/0.50 got 1.90/0.85/0.50 | tmpl Milt Palacio | 1-5:0/0/0|6-13:1/0/0|14-17:3/2/1|18+:6/3/2
+Bones Hyland             MIN  PG/SG     mpg 18.9 S11 P 5 3pt 4 line 16 | target 2.69/0.78/0.60 got 2.65/0.75/0.65 | tmpl Ron Artest | 1-7:1/0/0|8-15:3/1/1|16-18:4/1/1|19+:5/2/1
+Luke Kornet              SA   C         mpg 20.0 S 3 P12 3pt 0 line 15 | target 1.32/0.35/1.92 got 1.40/0.40/1.90 | tmpl Evan Eschmeyer | 1-3:0/0/1|4-10:0/0/1|11-16:2/0/2|17+:4/2/4
+Alex Caruso              OKC  SG/SF     mpg 23.4 S10 P 5 3pt 2 line 16 | target 1.57/0.63/1.00 got 1.45/0.70/1.10 | tmpl Eduardo Najera | 1-5:0/0/0|6-13:1/0/1|14-20:3/2/2|21+:4/4/4
+Lauri Markkanen          UTA  SF/PF     mpg 30.1 S 7 P 9 3pt 3 line 16 | target 3.67/0.17/1.45 got 3.60/0.30/1.30 | tmpl Juwan Howard | 1-6:1/0/0|7-14:3/0/1|15-20:7/1/3|21+:8/1/4
+Tim Hardaway Jr.         MIA  SG/SF     mpg 17.0 S 4 P 2 3pt 3 line 16 | target 1.95/0.15/0.50 got 1.95/0.20/0.50 | tmpl DerMarr Johnson | 1-3:0/0/0|4-10:1/0/0|11-16:2/0/1|17+:5/1/1

@@ -11,7 +11,7 @@ A fan-made, print-and-play cube for NBA Showdown, built from the current NBA ros
 |---|---|
 | Rules baseline | NBA Showdown **2002** rules (the only edition; see `docs/rules-spec.md`), with minimal changes |
 | Salary cap | Draft freely, then build a lineup under the **5000-point cap** (as in MTG, where you draft 45 and play 40) |
-| Stats source | **2025-26** full-season stats, with players on their **current 2026-27** teams |
+| Stats source | The **2026-27 projection sheet** you supplied (`data/nba_source_sheet.csv`: 456 players with per-season projections and current teams). It replaced the 2025-26 actuals originally planned. |
 | Pod size | Designed for **8 drafters**, with alternate rules for **4** and **2** (for example, Grid or Winston draft) |
 | Archetypes | **Playstyle lanes** (starting idea: Pace & Space, Bully Ball, Switch-Everything D, Heliocentric Star, Deep Bench) |
 | Player pool | About 120 players, **curated** for archetype fit and a **wide spread of point values** so the cap creates real choices |
