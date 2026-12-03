@@ -345,23 +345,35 @@ class ExtraCard(Effect):
 
 @dataclass
 class QuarterBuff(Effect):
-    """For the rest of the quarter, your players get stat changes.
+    """For the rest of the quarter, your players get +n Speed and +n Power on offense / defense.
 
-    scope: 'all' or 'others' (everyone except this player).
+    scope: 'all', 'others' (everyone except this player), or 'filter' (players matching `only`).
     """
     scope: str
-    off: int = 0  # +n Speed and +n Power on offense
-    deff: int = 0  # +n Speed and +n Power on defense
+    off: int = 0
+    deff: int = 0
+    only: Optional[Callable[["PlayerState"], bool]] = None
+
+    def _applies(self, view: View) -> Callable[["PlayerState"], bool]:
+        if self.scope == "others":
+            me = view.me
+            return lambda ps: ps is not me
+        if self.scope == "filter" and self.only is not None:
+            return self.only
+        return lambda ps: True
 
     def execute(self, view: View) -> None:
-        exclude = view.me.card.name if self.scope == "others" else None
-        view.owner.quarter_buffs.append((exclude, self.off, self.deff))
+        view.owner.quarter_buffs.append((self._applies(view), self.off, self.deff))
 
     def value(self, bot, view: View) -> float:
-        exclude = view.me if self.scope == "others" else None
+        applies = self._applies(view)
         # buffs take effect immediately, so the roll being resolved counts too
-        my_rolls = sum(1 for ps in view.owner.lineup.values() if not ps.used and ps is not exclude)
+        my_rolls = sum(1 for ps in view.owner.lineup.values() if not ps.used and applies(ps))
         opp_rolls = sum(1 for ps in view.opponent.lineup.values() if not ps.used)
+        if self.deff and self.scope != "all":
+            # defensive buffs only help when a covered player is the one defending
+            covered = sum(1 for ps in view.owner.lineup.values() if applies(ps)) / 5
+            opp_rolls *= covered
         return bot.stat_point_value * (self.off * my_rolls + self.deff * opp_rolls)
 
 
@@ -426,6 +438,92 @@ class Branch(Effect):
 
 
 # ---------------------------------------------------------------------------
+# Effects added for the new set
+# ---------------------------------------------------------------------------
+@dataclass
+class If(Effect):
+    """Apply `effects` only if `cond(view)` holds when the card is played."""
+    cond: Callable[[View], bool]
+    effects: Sequence[Effect]
+
+
+@dataclass
+class GainAssists(Effect):
+    """Add assists to your Assist Track (or remove from the opponent's with n<0 via LoseAssists)."""
+    n: int
+
+    def execute(self, view: View) -> None:
+        if view.game.rules.use_assists:
+            view.owner.assists = min(view.game.rules.assist_track_max, view.owner.assists + self.n)
+
+    def value(self, bot, view: View) -> float:
+        room = view.game.rules.assist_track_max - view.owner.assists
+        return min(self.n, max(0, room)) * bot.assist_bank_value
+
+
+@dataclass
+class RollBonusFor(Effect):
+    """+1 to the scoring roll per unit of `count(view)` (capped). Counted when played."""
+    count: Callable[[View], int]
+    per: int = 1
+    cap: int = 99
+
+    def execute(self, view: View) -> None:
+        pass  # applied through modify_with_view
+
+    def modify_with_view(self, mods: Mods, view: View) -> None:
+        mods.roll_bonus += min(self.cap, self.count(view)) * self.per
+
+
+@dataclass
+class ScoreFor(Effect):
+    """This player scores `per` points per unit of `count(view)` (capped)."""
+    count: Callable[[View], int]
+    per: int = 1
+    cap: int = 99
+
+    def _n(self, view: View) -> int:
+        return min(self.cap, self.count(view)) * self.per
+
+    def execute(self, view: View) -> None:
+        n = self._n(view)
+        if n:
+            view.game.add_points(view.owner, n, view.me, source="card")
+
+    def value(self, bot, view: View) -> float:
+        return float(self._n(view))
+
+
+@dataclass
+class Cleanse(Effect):
+    """Remove all cold markers from this player."""
+
+    def execute(self, view: View) -> None:
+        if view.me.markers < 0:
+            view.me.markers = 0
+
+    def value(self, bot, view: View) -> float:
+        v = 0.0
+        for _ in range(max(0, -view.me.markers)):
+            v -= bot.marker_value(view.game, view.owner, view.me, False)
+        return v
+
+
+@dataclass
+class CoolTeam(Effect):
+    """Each opposing player on the court with a hot marker gets a cold marker."""
+
+    def execute(self, view: View) -> None:
+        for ps in view.opponent.lineup.values():
+            if ps.markers > 0:
+                view.game.give_marker(ps, False)
+
+    def value(self, bot, view: View) -> float:
+        return -sum(bot.marker_value(view.game, view.opponent, ps, False)
+                    for ps in view.opponent.lineup.values() if ps.markers > 0)
+
+
+# ---------------------------------------------------------------------------
 # Cards
 # ---------------------------------------------------------------------------
 Condition = Callable[[View], bool]
@@ -442,6 +540,8 @@ class Card:
     requires: Optional[Condition] = None
     discard_cost: int = 0
     note: str = ""  # e.g. assumptions about incomplete source text
+    lane: str = ""  # new set: archetype lane
+    rarity: str = ""  # new set: C / U / R
 
     def __hash__(self) -> int:
         return id(self)
@@ -454,22 +554,40 @@ class Card:
             return False
         return self.requires is None or bool(self.requires(view))
 
-    def bundles(self) -> list[tuple[float, list[Effect]]]:
-        """Enumerate (probability, flat effect list) over all Branch outcomes."""
-        results: list[tuple[float, list[Effect]]] = [(1.0, [])]
-        for e in self.effects:
-            if isinstance(e, Branch):
-                new = []
-                for p, acc in results:
-                    for lo, hi, sub in e.outcomes:
-                        q = (hi - lo + 1) / 20
-                        sub_card = Card("", "", self.kind, list(sub))
-                        for p2, flat in sub_card.bundles():
-                            new.append((p * q * p2, acc + flat))
-                results = new
-            else:
-                results = [(p, acc + [e]) for p, acc in results]
-        return results
+    def bundles(self, view: Optional[View] = None) -> list[tuple[float, list[Effect]]]:
+        """Enumerate (probability, flat effect list) over all Branch outcomes.
+
+        `If` effects are resolved against `view` (dropped if no view is given).
+        """
+        return _bundles(self.effects, view)
+
+
+def _bundles(effects: Sequence[Effect], view: Optional[View]) -> list[tuple[float, list[Effect]]]:
+    results: list[tuple[float, list[Effect]]] = [(1.0, [])]
+    for e in effects:
+        if isinstance(e, Branch):
+            new = []
+            for p, acc in results:
+                for lo, hi, sub in e.outcomes:
+                    q = (hi - lo + 1) / 20
+                    for p2, flat in _bundles(sub, view):
+                        new.append((p * q * p2, acc + flat))
+            results = new
+        elif isinstance(e, If):
+            if view is not None and e.cond(view):
+                sub_bundles = _bundles(e.effects, view)
+                results = [(p * p2, acc + flat) for p, acc in results for p2, flat in sub_bundles]
+        else:
+            results = [(p, acc + [e]) for p, acc in results]
+    return results
+
+
+def apply_mods(effects: Sequence[Effect], mods: Mods, view: View) -> None:
+    """Apply the roll-modifying part of a flat effect list."""
+    for e in effects:
+        e.modify(mods)
+        if isinstance(e, RollBonusFor):
+            e.modify_with_view(mods, view)
 
 
 def run_effects(effects: Sequence[Effect], view: View) -> None:
@@ -477,6 +595,11 @@ def run_effects(effects: Sequence[Effect], view: View) -> None:
     for e in effects:
         if isinstance(e, Branch):
             run_effects(e.pick(view.game.d20()), view)
+        elif isinstance(e, If):
+            if e.cond(view):
+                run_effects(e.effects, view)
         else:
             e.modify(view.ctx.mods)
+            if isinstance(e, RollBonusFor):
+                e.modify_with_view(view.ctx.mods, view)
             e.execute(view)

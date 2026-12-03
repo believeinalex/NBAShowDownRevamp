@@ -113,7 +113,7 @@ def test_this_is_my_house_zeroes_points_and_costs_a_discard():
     ctx = RollContext(g, a, b, "C", "power")
     assert not BY_NAME["This Is My House!"].can_play(View(ctx, False))
     # give the defender a big edge with a quarter buff, then it's playable
-    b.quarter_buffs.append((None, 0, 5))
+    b.quarter_buffs.append((lambda ps: True, 0, 5))
     assert BY_NAME["This Is My House!"].can_play(View(ctx, False))
     g.play_card(b, b.hand[0], ctx, offense=False)
     assert ctx.mods.zero_pts and b.hand == [] and len(b.discard) == 2

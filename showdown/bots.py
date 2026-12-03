@@ -8,7 +8,7 @@ from functools import lru_cache
 from typing import Optional
 
 from .cards import ADJACENT, POSITIONS, PlayerCard
-from .effects import Card, View
+from .effects import Card, View, apply_mods
 from .game import Game, PlayerState, RollContext, Side
 
 
@@ -84,10 +84,9 @@ class HeuristicBot:
         ctx.pending_discard_cost = card.discard_cost
         total = 0.0
         try:
-            for p, effects in card.bundles():
+            for p, effects in card.bundles(view):
                 trial = saved.copy()
-                for e in effects:
-                    e.modify(trial)
+                apply_mods(effects, trial, view)
                 ctx.mods = trial
                 roll = self.expected_roll_value(ctx)
                 actions = sum(e.value(self, view) for e in effects)

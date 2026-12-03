@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass, field
-from typing import Optional, Protocol
+from typing import Callable, Optional, Protocol
 
 from .cards import ADJACENT, POSITIONS, PlayerCard, Row
 from .effects import Card, Mods, View, run_effects
@@ -42,8 +42,8 @@ class Side:
     score: int = 0
     quarter_scores: list[int] = field(default_factory=list)
     double_team: Optional[tuple[str, str]] = None  # (helped_pos, helper_pos)
-    # rest-of-quarter buffs: (excluded player name or None, +off Speed/Power, +def Speed/Power)
-    quarter_buffs: list[tuple[Optional[str], int, int]] = field(default_factory=list)
+    # rest-of-quarter buffs: (applies_to(player_state) -> bool, +off Speed/Power, +def Speed/Power)
+    quarter_buffs: list[tuple[Callable[[PlayerState], bool], int, int]] = field(default_factory=list)
     # per-game stat lines: card name -> [pts, ast, reb, rolls]
     box: dict[str, list[int]] = field(default_factory=dict)
     cards_played: list[str] = field(default_factory=list)
@@ -59,8 +59,8 @@ class Side:
 
     def buff(self, ps: PlayerState, offense: bool) -> int:
         total = 0
-        for exclude, off, deff in self.quarter_buffs:
-            if exclude != ps.card.name:
+        for applies, off, deff in self.quarter_buffs:
+            if applies(ps):
                 total += off if offense else deff
         return total
 

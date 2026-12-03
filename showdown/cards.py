@@ -37,6 +37,7 @@ class PlayerCard:
     three_pt: int
     rows: tuple[Row, ...]
     shot_line: int  # shot check succeeds on total >= shot_line
+    keywords: tuple[str, ...] = ()  # e.g. ("Sniper",): archetype tags strategy cards can reference
 
     def result(self, total: int) -> Row:
         total = max(1, total)
@@ -102,6 +103,7 @@ def load_cards(path: str | Path) -> list[PlayerCard]:
                     three_pt=int(rec["three_pt"] or 0),
                     rows=rows,
                     shot_line=int(shot) if shot else default_shot_line(rows),
+                    keywords=tuple(k for k in (rec.get("keywords") or "").split("/") if k),
                 )
             )
     return cards
