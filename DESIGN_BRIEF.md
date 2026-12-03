@@ -9,7 +9,7 @@ A fan-made, print-and-play cube for NBA Showdown, built from the current NBA ros
 
 | Area | Decision |
 |---|---|
-| Rules baseline | NBA Showdown **'04-05** rules, reconstructed from online research, with minimal changes |
+| Rules baseline | NBA Showdown **2002** rules (the only edition; see `docs/rules-spec.md`), with minimal changes |
 | Salary cap | Draft freely, then build a lineup under the **5000-point cap** (as in MTG, where you draft 45 and play 40) |
 | Stats source | **2025-26** full-season stats, with players on their **current 2026-27** teams |
 | Pod size | Designed for **8 drafters**, with alternate rules for **4** and **2** (for example, Grid or Winston draft) |
