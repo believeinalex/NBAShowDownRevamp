@@ -195,7 +195,9 @@ class Game:
 
     def move_rebounds(self, side: Side, n: int) -> None:
         if self.rules.use_rebounds:
+            end = len(self.rules.rebound_track) - 1  # the marker stops at the last space
             self.rebound_track += n if side is self.sides[0] else -n
+            self.rebound_track = max(-end, min(end, self.rebound_track))
 
     def shot_check(self, ps: PlayerState, bonus: int, three: bool) -> tuple[int, bool]:
         natural = self.d20()
