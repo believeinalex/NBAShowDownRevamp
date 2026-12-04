@@ -1,281 +1,281 @@
-120 drafts x 4 drafters, 4 games per pair; 479 decks (1 failed to build)
+150 drafts x 4 drafters, 2 games per pair; 599 decks (1 failed to build)
 
 == Primary lane (most non-neutral cards in deck)
 lane                   decks  share   win%     ±  margin
 Neutral                    0
-Pace & Space              79   0.37   50.0   3.2    0.24   starters' value   72.6, cheap starters 0.2
-Bully Ball                95   0.34   51.2   2.9    0.93   starters' value   72.1, cheap starters 0.1
-Heliocentric Star         51   0.32   52.1   4.0    1.03   starters' value   73.3, cheap starters 0.1
-Switch-Everything D       91   0.33   49.4   3.0   -0.03   starters' value   72.6, cheap starters 0.1
-Heat Check                78   0.32   51.3   3.2    0.94   starters' value   72.6, cheap starters 0.1
-Deep Bench                85   0.33   46.9   3.1   -2.70   starters' value   71.0, cheap starters 0.2
+Pace & Space              97   0.33   48.4   4.1   -1.13   starters' value   75.6, cheap starters 0.0
+Bully Ball               102   0.36   48.2   4.0   -1.67   starters' value   75.7, cheap starters 0.0
+Heliocentric Star         62   0.31   47.3   5.1   -1.81   starters' value   75.3, cheap starters 0.0
+Switch-Everything D      108   0.35   52.2   3.9    1.82   starters' value   75.3, cheap starters 0.0
+Heat Check               129   0.33   49.5   3.5    0.41   starters' value   75.0, cheap starters 0.0
+Deep Bench               101   0.35   53.3   4.0    1.41   starters' value   74.5, cheap starters 0.0
 
 == Lane pairs (primary/secondary), 6+ decks
-  BP   decks  19  win%  58.8  margin   8.03
-  BH   decks  28  win%  55.7  margin   4.08
-  DH   decks  21  win%  54.0  margin   2.66
-  BM   decks  35  win%  53.6  margin   1.38
-  HM   decks  33  win%  51.8  margin   2.28
-  EH   decks  39  win%  50.9  margin   0.89
-  BD   decks  28  win%  50.3  margin   0.22
-  EM   decks  40  win%  48.8  margin  -1.74
-  HP   decks  19  win%  48.7  margin  -0.77
-  DM   decks  34  win%  48.5  margin   0.29
-  MP   decks  25  win%  48.3  margin  -2.03
-  DE   decks  44  win%  47.9  margin  -1.03
-  DP   decks  26  win%  47.8  margin  -1.30
-  EP   decks  42  win%  46.6  margin  -1.57
-  BE   decks  46  win%  46.2  margin  -4.70
+  EM   decks  49  win%  54.8  margin   2.46
+  DH   decks  38  win%  53.9  margin   0.49
+  EH   decks  42  win%  53.2  margin   2.27
+  BD   decks  29  win%  52.3  margin   2.29
+  EP   decks  37  win%  52.3  margin  -0.07
+  DE   decks  48  win%  51.7  margin   1.06
+  BE   decks  39  win%  50.4  margin  -0.17
+  MP   decks  55  win%  49.7  margin   1.10
+  DM   decks  43  win%  49.6  margin   2.82
+  BM   decks  56  win%  48.5  margin  -0.84
+  HP   decks  32  win%  47.9  margin  -2.68
+  DP   decks  26  win%  47.4  margin  -0.63
+  BP   decks  31  win%  45.7  margin  -4.81
+  HM   decks  39  win%  45.3  margin  -1.26
+  BH   decks  35  win%  44.3  margin  -5.04
 
 == Does committing pay? (share of deck from top two lanes)
-  two-lane share 0.00-0.45: decks   79  win%  47.3  margin  -2.26
-  two-lane share 0.45-0.60: decks  229  win%  50.6  margin   0.80
-  two-lane share 0.60-0.75: decks  155  win%  50.6  margin   0.12
-  two-lane share 0.75-1.01: decks   16  win%  49.0  margin  -1.42
-  bot commit 0.0: decks  126  two-lane share 0.50  win%  50.4  margin   0.42
-  bot commit 0.5: decks  121  two-lane share 0.56  win%  47.7  margin  -1.86
-  bot commit 1.0: decks  119  two-lane share 0.57  win%  53.1  margin   2.08
-  bot commit 2.0: decks  113  two-lane share 0.59  win%  48.7  margin  -0.69
+  two-lane share 0.00-0.45: decks   87  win%  46.7  margin  -2.09
+  two-lane share 0.45-0.60: decks  251  win%  49.5  margin  -0.54
+  two-lane share 0.60-0.75: decks  244  win%  51.8  margin   1.63
+  two-lane share 0.75-1.01: decks   17  win%  47.0  margin  -4.86
+  bot commit 0.0: decks  148  two-lane share 0.52  win%  51.2  margin   1.22
+  bot commit 0.5: decks  163  two-lane share 0.55  win%  49.8  margin   1.50
+  bot commit 1.0: decks  149  two-lane share 0.58  win%  48.2  margin  -2.44
+  bot commit 2.0: decks  139  two-lane share 0.61  win%  50.8  margin  -0.45
 
 == Build sanity
-players drafted: mean 14.5 min 10; strategy drafted: mean 30.5 min 27
-deck size: mean 25.0 min 25; roster cost mean 4705
+players drafted: mean 14.5 min 10; strategy drafted: mean 30.5 min 26
+deck size: mean 25.0 min 25; roster cost mean 4853
 
 == Strategy cards: avg pick taken (ATA), times drafted, win% of decks playing it (min 30 games)
 card                             lane rar   ATA    n   win%
-Two-Way Contract                 E    R    17.0   64   47.0
-MVP Mode                         H    R    19.2   55   65.5
-Heat Wave                        M    R    19.3   65   49.7
-Veteran Savvy                    N    R    19.4   56   48.2
-Chase-Down Block                 D    R    20.3   73   46.2
-Bench Mob                        E    C    20.4  188   48.3
-Role Players Win Rings           E    R    20.5   64   46.7
-Pick Six                         D    R    20.8   57   47.5
-Splash Brothers                  P    R    20.8   61   55.1
-Junkyard Dog                     E    R    21.3   60   43.3
-Deep Rotation                    E    R    21.4   62   47.7
-On Fire                          M    R    21.5   57   50.0
-Timeout                          N    U    21.5  112   49.9
-Hand in the Face                 N    C    21.5  181   51.9
-Switch Everything                D    R    21.7   65   52.1
-Shake It Off                     M    U    21.8  109   50.7
-Waiver Wire                      E    U    21.9  105   50.5
-Legacy Game                      H    R    22.1   65   50.9
-Poster Dunk                      B    R    22.2   55   49.5
-Scouting Report                  N    U    22.2  126   51.2
-Point God                        H    R    22.2   56   57.4
-To the Line                      N    C    22.3  193   50.1
-Heliocentric                     H    R    22.5   50   48.5
-Energy Guy                       E    U    22.5  108   49.3
-Flamethrower                     M    R    22.6   66   49.3
-Bang!                            P    R    22.6   53   51.3
-Logo Three                       P    R    22.7   63   52.7
-Charge Drawn                     N    U    22.7  123   51.7
-Sixth Man of the Year            E    R    22.8   54   45.8
-Momentum                         N    U    23.0  127   48.8
-Buzzer Beater                    N    R    23.1   59   50.6
-No Easy Buckets                  D    R    23.1   69   44.8
-Splash                           P    U    23.2  122   50.1
-Ice Water                        M    C    23.2  190   50.8
-Lockdown                         N    R    23.4   61   51.2
-Bombs Away                       M    U    23.4  131   54.0
-Box Out                          N    C    23.5  167   52.1
-Depth Chart                      E    U    23.5  125   48.1
-Next Man Up                      E    U    23.6  113   50.1
-Relocation                       P    U    23.7  121   48.6
-Rotation                         E    C    23.8  173   48.9
-Closeout                         P    C    23.8  182   50.6
-Moreyball                        P    R    23.8   59   47.6
-Putback                          B    C    23.9  189   50.2
-Rim Wrecker                      B    R    23.9   65   51.1
-Hustle Play                      E    C    24.0  173   50.7
-Full-Court Press                 N    R    24.0   68   51.7
-Double the Star                  H    C    24.1  171   51.4
-Instant Heat                     M    U    24.1  126   49.3
-Offensive Board                  B    U    24.1  132   51.4
-Isolation                        H    C    24.1  190   48.1
-Hard Foul                        B    U    24.1  127   51.8
-Glass Eater                      B    R    24.1   56   50.6
-Shot Clock Violation             D    U    24.2  115   50.5
-Rhythm                           M    C    24.2  197   49.1
-Wall Up                          B    C    24.2  179   49.3
-Defensive Player of the Year     D    R    24.2   57   54.8
-Pull-Up Three                    P    C    24.4  174   48.6
-Catch Fire                       M    C    24.4  170   51.8
-Kill the Momentum                M    R    24.5   52   51.1
-Cool Down                        M    U    24.5  118   50.5
-Ball Pressure                    N    C    24.6  183   48.7
-Microwave                        M    U    24.6  108   50.4
-Glue Guy                         E    C    24.7  175   50.7
-Second Wind                      N    U    24.7  134   51.0
-Size Advantage                   B    U    24.7  116   51.2
-Second Unit                      E    U    24.7  115   47.7
-Spark Plug                       E    U    24.7  119   46.8
-Run It Through Him               H    U    24.8  124   50.4
-Loose Ball                       E    C    25.0  182   48.5
-Help Defense                     D    C    25.0  174   49.0
-Corner Three                     P    C    25.2  178   50.2
-Passing Lanes                    D    C    25.2  189   47.7
-Lockdown Defender                D    U    25.2  112   50.6
-Rim Protection                   D    U    25.2  119   52.4
-The Closer                       H    R    25.3   65   52.5
-Shut Down                        D    U    25.3  118   52.5
-Extra Pass                       N    C    25.3  179   51.0
-Stay Home                        D    C    25.4  162   48.4
-Gravity                          P    R    25.4   59   47.0
-Star Treatment                   H    U    25.5  125   52.5
-Fresh Legs                       E    C    25.6  166   49.1
-Swing Swing                      P    U    25.7  114   44.3
-Can't Miss                       M    U    25.8  115   50.0
-Catch and Shoot                  N    C    25.8  187   48.9
-Draw and Dish                    H    U    25.9  116   52.1
-Instant Offense                  M    C    25.9  189   49.1
-Crash the Glass                  B    C    25.9  176   51.0
-Run Them Off the Line            P    U    26.0  126   49.8
-Superstar Whistle                H    U    26.0  123   51.9
-Switch                           D    C    26.1  172   49.6
-Bully Drive                      B    U    26.1  110   50.0
-Load Up                          H    C    26.1  191   48.2
-Contest                          D    C    26.1  187   48.2
-Spot-Up                          P    C    26.2  194   48.1
-Five-Out                         P    U    26.2  108   49.7
-Hockey Assist                    H    C    26.4  169   51.3
-Clear Out                        H    U    26.4  133   52.3
-Twin Towers                      B    R    26.4   59   49.1
-And-One                          B    U    26.5  133   51.8
-Screen for the Star              H    C    26.6  180   50.2
-Strip                            D    C    26.7  178   49.7
-Bash Brothers                    B    R    26.7   60   54.8
-Spacing                          P    U    26.8  114   52.8
-Deflection                       D    U    26.8  104   53.0
-Post Up                          B    C    26.9  171   50.6
-Takeover                         H    U    27.1  113   52.0
-Transition Bucket                N    U    27.1  126   47.5
-Unconscious                      M    R    27.6   52   51.9
-Open Look                        H    C    27.7  179   54.2
-Feeling It                       M    C    27.8  188   50.6
-Drop Step                        B    C    28.2  169   50.2
-Stunt                            P    C    28.5  180   46.0
-Hot Streak                       M    C    28.7  182   47.8
-Rebound Battle                   B    U    28.7  108   53.2
-Body Up                          B    C    28.7  189   50.6
-Weak-Side Help                   D    U    29.1  126   50.0
-Drive and Kick                   P    C    29.6  183   48.1
+Poster Dunk                      B    R    16.9   69   47.3
+Heat Wave                        M    R    18.5   79   47.9
+Microwave                        M    U    18.6  138   49.5
+Kill the Momentum                M    R    18.9   67   49.0
+Two-Way Contract                 E    R    19.4   81   53.3
+Cool Down                        M    U    19.4  142   51.8
+MVP Mode                         H    R    19.4   74   48.8
+On Fire                          M    R    19.7   67   50.8
+Veteran Savvy                    N    R    20.0   68   45.8
+Energy Guy                       E    U    20.3  134   53.2
+Pick Six                         D    R    20.4   71   50.0
+Junkyard Dog                     E    R    20.5   77   55.4
+Bench Mob                        E    C    20.9  245   53.1
+Chase-Down Block                 D    R    21.0   95   51.6
+Ice Water                        M    C    21.0  236   49.6
+Catch Fire                       M    C    21.0  217   50.8
+Point God                        H    R    21.2   72   50.5
+Splash Brothers                  P    R    21.4   80   46.7
+Hand in the Face                 N    C    21.5  233   48.8
+Rhythm                           M    C    21.7  239   50.3
+Charge Drawn                     N    U    22.3  156   49.7
+Flamethrower                     M    R    22.4   83   49.8
+No Easy Buckets                  D    R    22.4   85   50.7
+Lockdown                         N    R    22.5   77   50.7
+Shake It Off                     M    U    22.6  143   48.8
+Logo Three                       P    R    22.6   84   50.0
+Switch Everything                D    R    22.6   84   50.6
+Timeout                          N    U    22.7  140   53.7
+Role Players Win Rings           E    R    22.8   81   50.4
+Scouting Report                  N    U    22.8  155   49.1
+To the Line                      N    C    22.9  237   48.1
+Instant Heat                     M    U    22.9  152   48.8
+Heliocentric                     H    R    23.0   58   52.0
+Momentum                         N    U    23.1  158   48.6
+Relocation                       P    U    23.3  150   51.7
+Waiver Wire                      E    U    23.4  134   51.6
+Bang!                            P    R    23.5   67   52.3
+Closeout                         P    C    23.6  218   49.1
+Defensive Player of the Year     D    R    23.7   68   57.3
+Second Unit                      E    U    23.8  141   53.5
+Size Advantage                   B    U    23.8  139   50.1
+Shot Clock Violation             D    U    23.9  150   51.6
+Rim Wrecker                      B    R    23.9   76   45.7
+Deep Rotation                    E    R    23.9   75   51.3
+Star Treatment                   H    U    24.0  155   49.6
+Hard Foul                        B    U    24.1  156   49.4
+Legacy Game                      H    R    24.1   79   49.0
+Splash                           P    U    24.2  149   51.7
+Spark Plug                       E    U    24.3  149   54.3
+Buzzer Beater                    N    R    24.3   76   52.4
+Next Man Up                      E    U    24.4  139   50.7
+Rotation                         E    C    24.4  217   52.0
+Box Out                          N    C    24.5  207   49.3
+Wall Up                          B    C    24.5  219   49.5
+Offensive Board                  B    U    24.5  163   48.7
+Bombs Away                       M    U    24.5  155   45.6
+Full-Court Press                 N    R    24.8   80   50.4
+Twin Towers                      B    R    24.8   77   46.2
+Putback                          B    C    24.8  235   48.5
+Moreyball                        P    R    24.8   75   50.7
+Can't Miss                       M    U    24.9  141   49.9
+Shut Down                        D    U    25.0  147   52.6
+Help Defense                     D    C    25.0  228   51.8
+The Closer                       H    R    25.1   79   54.8
+Corner Three                     P    C    25.2  226   50.0
+Sixth Man of the Year            E    R    25.2   71   56.2
+Double the Star                  H    C    25.3  213   49.0
+Hot Streak                       M    C    25.5  229   49.4
+Glass Eater                      B    R    25.5   71   48.4
+Stay Home                        D    C    25.6  209   51.2
+Ball Pressure                    N    C    25.6  227   51.6
+Five-Out                         P    U    25.6  147   50.0
+Depth Chart                      E    U    25.7  158   51.9
+Catch and Shoot                  N    C    25.7  236   46.3
+Pull-Up Three                    P    C    25.7  217   48.3
+Run Them Off the Line            P    U    25.7  156   47.4
+Hustle Play                      E    C    25.7  218   51.8
+Isolation                        H    C    25.8  237   50.6
+Fresh Legs                       E    C    25.8  209   51.9
+Passing Lanes                    D    C    25.8  238   50.4
+Swing Swing                      P    U    25.8  142   49.8
+Spot-Up                          P    C    25.9  240   48.3
+Drop Step                        B    C    26.0  214   49.6
+Second Wind                      N    U    26.0  165   48.8
+Rim Protection                   D    U    26.0  153   51.5
+Extra Pass                       N    C    26.0  230   48.5
+Glue Guy                         E    C    26.1  207   49.9
+Bully Drive                      B    U    26.1  135   50.3
+Run It Through Him               H    U    26.2  152   45.8
+And-One                          B    U    26.3  164   51.1
+Hockey Assist                    H    C    26.3  214   48.1
+Loose Ball                       E    C    26.4  231   49.8
+Bash Brothers                    B    R    26.4   72   55.6
+Superstar Whistle                H    U    26.4  152   49.5
+Crash the Glass                  B    C    26.5  214   48.9
+Post Up                          B    C    26.5  221   47.6
+Clear Out                        H    U    26.6  160   48.6
+Unconscious                      M    R    26.6   68   50.6
+Load Up                          H    C    26.6  233   52.7
+Instant Offense                  M    C    26.6  241   50.3
+Transition Bucket                N    U    26.7  156   51.1
+Lockdown Defender                D    U    26.7  143   53.0
+Stops to Starts                  D    U    26.9  157   51.4
+Switch                           D    C    27.3  219   49.4
+Draw and Dish                    H    U    27.3  146   49.7
+Open Look                        H    C    27.4  224   52.4
+Strip                            D    C    27.4  234   49.6
+Takeover                         H    U    27.5  142   51.6
+Contest                          D    C    27.5  230   48.5
+Screen for the Star              H    C    27.6  231   50.4
+Deflection                       D    U    27.8  136   52.2
+Feeling It                       M    C    27.9  228   45.7
+Stunt                            P    C    28.1  221   53.2
+Rebound Battle                   B    U    28.1  137   45.9
+Gravity                          P    R    28.3   74   52.8
+Body Up                          B    C    28.6  225   48.4
+Drive and Kick                   P    C    29.4  227   50.8
+Spacing                          P    U    29.8  148   50.0
 
 == Players: ATA, win% of rosters including him (min 30 games)
-Davion Mitchell              430             13.3   66   49.8
-Jamal Murray                1080 Sniper      13.5   60   51.7
-Scottie Barnes               920             14.3   53   54.4
-Keldon Johnson               130 Microwave   14.6   51   53.7
-Austin Reaves                870             14.9   63   46.7
-Jayson Tatum                1220 Bruiser     15.0   58   52.0
-Nikola Jokic                1520 Bruiser     15.1   51   46.7
-James Harden                 710 Sniper      15.2   61   48.6
-Victor Wembanyama           1570 Bruiser     15.2   64   52.8
-Luka Doncic                 1590 Sniper      15.2   56   50.9
-Keyonte George               590             15.2   67   47.4
-Cooper Flagg                 930             15.7   67   46.3
-Brandin Podziemski           510             15.7   63   49.6
-Karl-Anthony Towns          1010 Bruiser     15.8   69   51.5
-OG Anunoby                   510 Stopper     16.0   61   54.1
-Paolo Banchero               880             16.1   58   49.8
-Jalen Johnson               1000 Bruiser     16.1   60   54.3
-Franz Wagner                 980             16.6   63   48.9
-RJ Barrett                   640             16.6   62   49.7
-Toumani Camara               330 Stopper     16.8   68   48.6
-Tyler Herro                  760 Sniper      16.9   49   50.2
-Bam Adebayo                  910 Stopper     17.1   63   54.2
-Jalen Suggs                  310 Stopper     17.2   52   46.2
-Giannis Antetokounmpo       1410 Bruiser     17.3   59   48.8
-Ivica Zubac                  270 Bruiser     17.4   68   50.8
-Darius Garland               660 Sniper      17.4   64   46.7
-Nicolas Claxton              230             17.5   59   49.0
-Stephen Curry               1060 Sniper      17.5   65   52.2
-Danny Wolf                   160             17.5   55   53.9
-Anthony Davis                840 Bruiser     17.6   57   47.8
-Donovan Clingan              410 Stopper     17.6   65   48.9
-Tyrese Maxey                1010 Sniper      17.7   55   45.2
-Alexandre Sarr               280             17.7   64   51.1
-Cade Cunningham             1350             17.8   62   51.1
-Brayden Burries              320 Microwave   17.9   49   49.4
-Wendell Carter Jr.           290             17.9   57   52.7
-Kris Dunn                    280 Stopper     17.9   50   54.9
-Maxime Raynaud               210 Microwave   18.0   67   48.7
-Jeremiah Fears               460             18.0   61   48.0
-Pascal Siakam                740             18.0   55   52.8
-Darius Acuff Jr.             770             18.0   60   50.6
-Ajay Mitchell                440             18.0   63   46.0
-Isaiah Joe                   210 Sniper      18.1   68   45.2
-Shai Gilgeous-Alexander     1220             18.2   62   46.4
-Ja Morant                    370 Microwave   18.2   61   51.0
-Cedric Coward                520 Microwave   18.3   61   54.4
-LeBron James                 790             18.3   60   48.4
-Jaden McDaniels              740 Stopper     18.4   56   51.7
-Derrick White                490 Stopper     18.7   65   51.1
-Julius Randle                750             18.7   67   48.4
-Anthony Edwards             1070 Sniper      18.8   56   51.7
-Day'Ron Sharpe               410 Bruiser     18.9   57   48.1
-Christian Braun              220             18.9   48   47.0
-Ausar Thompson               570 Stopper     19.0   61   50.8
-Andrew Nembhard              400             19.0   69   51.9
-Jalen Green                   90 Microwave   19.0   64   51.3
-Zion Williamson              810 Microwave   19.1   55   49.8
-Moussa Diabaté               230 Bruiser     19.1   55   49.2
-Stephon Castle               550             19.1   60   40.1
-Donovan Mitchell             900 Sniper      19.1   68   52.8
-Ace Bailey                   230             19.1   61   47.1
-Naz Reid                     450             19.2   53   53.4
-Deni Avdija                  820             19.2   67   56.2
-Jabari Smith Jr.             360             19.2   69   46.0
-Naji Marshall                180             19.3   61   60.2
-Matas Buzelis                430 Microwave   19.3   60   46.6
-Oso Ighodaro                 100             19.3   57   48.3
-Coby White                   210 Microwave   19.3   59   46.0
-Kawhi Leonard                700             19.4   62   50.3
-Cameron Boozer               680             19.4   52   48.4
-Egor Demin                   130             19.5   61   47.9
-Ryan Rollins                 200             19.5   58   54.2
-P.J. Washington              320             19.9   60   44.9
-Cam Spencer                  260 Microwave   19.9   63   53.0
-Luguentz Dort                 10 Stopper     20.0   57   41.7
-Brandon Miller               540             20.1   68   51.9
-Sam Hauser                    10 Sniper      20.2   63   45.8
-Darryn Peterson              390             20.3   58   51.0
-Desmond Bane                 530 Sniper      20.3   58   50.4
-Jusuf Nurkic                 490 Bruiser     20.5   60   49.8
-Isaiah Jackson               290 Bruiser     20.5   60   52.3
-Derik Queen                  330             20.5   64   46.7
-Kyshawn George               520             20.6   52   49.4
-Sam Merrill                   10             20.7   61   47.2
-Dillon Brooks                150 Stopper     20.8   60   49.6
-Jared McCain                 120             20.9   52   56.7
-Shaedon Sharpe               280 Microwave   20.9   62   52.4
-Anthony Black                490             21.0   56   48.9
-Moses Moody                   60 Microwave   21.1   55   54.9
-Josh Hart                    370             21.2   58   44.0
-Peyton Watson                130             21.2   53   55.4
-Baylor Scheierman             10             21.3   61   54.2
-Trey Murphy III              620             21.5   60   44.2
-Rui Hachimura                210             21.5   61   54.3
-Royce O'Neale                 90             21.6   62   54.5
-Bilal Coulibaly              120             21.7   61   55.3
-Marcus Smart                  40 Stopper     21.9   66   47.9
-Aaron Gordon                  90             22.0   60   43.9
-Collin Murray-Boyles         210             22.0   52   52.5
-Kevin Huerter                190             22.3   71   52.9
-Devin Vassell                110             22.4   64   53.2
-Kyle Kuzma                   140             22.4   60   52.3
-Keegan Murray                 70             22.6   64   45.2
-Aaron Wiggins                190             22.8   63   47.5
-Collin Gillespie             200             23.5   58   50.0
-Landry Shamet                 10             23.5   54   50.0
-Kris Murray                   40             23.5   56   51.0
-Jaylen Wells                  30             23.7   59   40.9
-Noah Clowney                  30             24.0   47   52.1
-Sidy Cissoko                  10             24.0   61   54.2
-Kingston Flemings             30             24.1   56      -
-Miles Bridges                160             24.3   55   57.7
-Ja'Kobe Walter               100             24.7   57   64.4
-Sion James                    10             24.7   60   43.8
-Jamal Shead                   80             24.8   60   51.0
-Jarace Walker                190             26.0   64   52.1
+Stephen Curry               1060 Sniper      14.0   80   50.3
+Giannis Antetokounmpo       1410 Bruiser     14.3   67   47.8
+Jayson Tatum                1220 Bruiser     14.5   71   45.0
+Scottie Barnes               920             14.9   76   49.3
+Alex Caruso                  290 Stopper     15.0   65   54.7
+Victor Wembanyama           1570 Bruiser     15.2   76   53.7
+Jaden McDaniels              740 Stopper     15.2   76   51.6
+Davion Mitchell              430             15.2   81   52.1
+Cooper Flagg                 930             15.2   84   50.3
+Jamal Murray                1080 Sniper      15.6   64   44.9
+Donovan Mitchell             900 Sniper      15.8   83   44.3
+Nickeil Alexander-Walker     670 Sniper      15.9   82   51.2
+Nikola Jokic                1520 Bruiser     15.9   75   55.2
+Luka Doncic                 1590 Sniper      16.3   68   51.6
+Devin Booker                 770             16.5   78   50.9
+Jalen Johnson               1000 Bruiser     16.6   78   49.1
+Karl-Anthony Towns          1010 Bruiser     16.9   78   52.2
+Bam Adebayo                  910 Stopper     17.0   71   52.3
+Julius Randle                750             17.1   67   51.0
+Daniel Gafford               270 Bruiser     17.2   67   54.7
+Joel Embiid                  610 Bruiser     17.3   62   51.0
+Brook Lopez                  350 Stopper     17.3   80   51.4
+Kon Knueppel                 670 Sniper      17.4   74   51.5
+Day'Ron Sharpe               410 Bruiser     17.4   78   47.0
+Zion Williamson              810 Microwave   17.5   76   47.8
+Josh Giddey                  650             17.7   78   56.1
+Franz Wagner                 980             17.7   72   50.3
+Trae Young                   670             18.0   78   51.4
+Domantas Sabonis             710 Bruiser     18.1   75   48.6
+Isaiah Hartenstein           270 Bruiser     18.1   71   48.9
+Matas Buzelis                430 Microwave   18.1   80   50.0
+Isaiah Stewart               250 Bruiser     18.1   69   46.5
+Cedric Coward                520 Microwave   18.1   82   44.9
+Anthony Davis                840 Bruiser     18.2   69   50.0
+Ja Morant                    370 Microwave   18.3   77   50.0
+Michael Porter Jr.           630 Sniper      18.3   83   50.7
+Stephon Castle               550             18.3   73   51.6
+Jakob Poeltl                 220             18.4   75   52.1
+Jalen Williams               520 Stopper     18.4   72   46.8
+De'Anthony Melton            260 Microwave   18.4   79   51.8
+Darius Garland               660 Sniper      18.4   78   49.1
+Alperen Sengün               840 Bruiser     18.4   84   46.9
+Shaedon Sharpe               280 Microwave   18.4   79   56.5
+Jalen Brunson                800             18.4   78   51.0
+Pascal Siakam                740             18.5   79   44.9
+Cade Cunningham             1350             18.5   82   48.8
+Tyrese Haliburton            740 Sniper      18.6   77   47.8
+Dyson Daniels                500 Stopper     18.6   63   49.5
+Anthony Edwards             1070 Sniper      18.7   70   50.0
+Ty Jerome                    550             18.7   69   50.7
+Amen Thompson                620 Stopper     18.7   80   51.3
+Tyrese Maxey                1010 Sniper      18.8   72   46.7
+Zach Edey                    440 Bruiser     18.8   70   50.4
+Jaren Jackson Jr.            650 Stopper     19.1   70   53.8
+James Harden                 710 Sniper      19.1   82   56.7
+Jrue Holiday                 430 Stopper     19.1   80   48.0
+Kawhi Leonard                700             19.2   59   46.7
+CJ McCollum                  240 Microwave   19.2   74   59.3
+Ivica Zubac                  270 Bruiser     19.2   66   41.9
+Norman Powell                510 Microwave   19.2   64   46.2
+Jusuf Nurkic                 490 Bruiser     19.3   73   54.5
+Draymond Green               300 Stopper     19.3   83   53.0
+Dillon Brooks                150 Stopper     19.4   78   57.3
+Zach LaVine                  530 Sniper      19.4   75   47.8
+Charles Bassey               280 Bruiser     19.5   75   50.5
+LaMelo Ball                  640 Sniper      19.5   75   51.4
+Kris Dunn                    280 Stopper     19.6   78   51.7
+LeBron James                 790             19.6   88   46.8
+Neemias Queta                250 Bruiser     19.6   81   52.1
+Shai Gilgeous-Alexander     1220             19.6   88   53.0
+Grayson Allen                210 Microwave   19.8   72   43.3
+Yaxel Lendeborg              720             19.9   64   54.4
+Austin Reaves                870             19.9   79   46.1
+Jeremiah Fears               460             20.0   72   55.1
+Desmond Bane                 530 Sniper      20.0   80   47.7
+Daniss Jenkins               370             20.0   82   51.2
+Cam Spencer                  260 Microwave   20.1   72   48.8
+Jaylen Brown                 860             20.1   84   53.0
+Saddiq Bey                   330 Microwave   20.1   79   48.9
+Cameron Boozer               680             20.1   76   51.2
+Deni Avdija                  820             20.1   75   46.3
+Walker Kessler               420 Stopper     20.2   74   47.7
+Jonathan Kuminga             290 Microwave   20.2   79   40.2
+Maxime Raynaud               210 Microwave   20.2   72   34.7
+Dejounte Murray              550 Microwave   20.2   72   48.6
+Paolo Banchero               880             20.2   90   47.2
+Kyrie Irving                 730 Sniper      20.3   67   56.0
+Dylan Harper                 600             20.3   79   54.0
+Tyler Herro                  760 Sniper      20.4   72   47.5
+Tristan da Silva             220 Sniper      20.5   77   37.2
+Darius Acuff Jr.             770             20.5   71   40.4
+Jarace Walker                190             20.6   74   58.3
+Trey Murphy III              620             20.6   76   49.5
+Moussa Diabaté               230 Bruiser     20.6   72   45.8
+Malik Monk                   230 Microwave   20.7   64   52.9
+Cason Wallace                130 Stopper     20.8   63   49.1
+Nicolas Claxton              230             21.1   76   54.3
+Jimmy Butler III             470 Microwave   21.1   81   51.3
+Paul George                  750             21.2   71   47.2
+Anthony Black                490             21.4   73   52.9
+Dennis Schröder              290 Microwave   21.5   77   50.5
+Kevin Durant                 690             21.6   72   55.6
+Ayo Dosunmu                  630             21.6   67   48.0
+Alexandre Sarr               280             21.6   70   49.3
+Lauri Markkanen              470             21.7   73   52.8
+Kyshawn George               520             21.7   67   57.9
+Brandon Ingram               520             21.7   84   47.6
+Chet Holmgren                410 Stopper     22.0   70   48.3
+Wendell Carter Jr.           290             22.1   70   46.1
+Isaiah Jackson               290 Bruiser     22.3   78   49.5
+RJ Barrett                   640             22.8   76   55.7
+Ajay Mitchell                440             22.9   77   48.5
+Myles Turner                 190 Stopper     23.0   75   48.7
+Caleb Wilson                 440             23.0   76   53.5
+Christian Braun              220             24.1   74   47.4
+John Collins                 210             25.3   82   51.9

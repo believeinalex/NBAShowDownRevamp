@@ -1,4 +1,4 @@
-# New Strategy Cards — v3
+# New Strategy Cards — v4
 
 Code: `showdown/new_strategy.py` · Power script: `scripts/card_power.py` · Output: `analysis/output/card_power.txt`
 
@@ -77,3 +77,88 @@ Open items:
 - **Cards that work in any lane:** about 50 cards play as well off-lane, mostly commons and Neutral glue. That's intended for commons, but Catch Fire and Sixth Man of the Year are still a bit generic.
 - **Transition Bucket** reads as weak. The bot values a discard at a full card, and in the 2002 sim the same template (Tomahawk Dunk) was a top card, so the bot probably undervalues it.
 - **Next step:** draft bots and full simulated drafts to measure lane win rates, not just card power.
+
+## v4 tuning (after playtest round 2)
+
+**Core rules set by the designer (unchanged by tuning):**
+- **Rebound Track:** 8 spaces each way, 1 point per space.
+- **Assist Track:** no maximum.
+- **Everything else:** as in the 2002 rules.
+
+**New tools:**
+- **`scripts/sim_lanes.py`** (lane gauntlet). Forced-lane teams (20 per lane, plus a lane-agnostic "good stuff" baseline) play a full round robin of 38,920 games. It reports:
+  - the lane matrix;
+  - game flow: card use, empty hands, rebound points, assists;
+  - each card's play rate (the share of drawn copies that ever get played), measured in decks of its own lane.
+- **`scripts/card_list.py`** writes `docs/card-list.md`, the printed text of every card.
+
+**The cube** (`scripts/curate_cube.py` v2) fixes the missing-stars bug:
+- It now holds every player costing 600+ (56 players: Brunson, Booker, Jaylen Brown, Sengün, Sabonis and the rest are back).
+- Keyword players: 16–21 per keyword, chosen by value for cost, half of them cheap.
+- Positions: 24+ PG-eligible and 24+ C-eligible.
+
+### Baseline: v3 cards under the new rules (same sim settings as the result)
+
+| | Pace & Space | Bully Ball | Heliocentric | Switch-D | Heat Check | Deep Bench | Good stuff |
+|---|---|---|---|---|---|---|---|
+| Lane gauntlet win% | 53.6 | 48.5 | 49.4 | 54.2 | 47.9 | 48.4 | 48.1 |
+
+**Dead cards** (in their own lane's decks, played under half the time they're drawn): Star Treatment, Open Look, MVP Mode, Weak-Side Help, Junkyard Dog, Poster Dunk.
+
+A first gauntlet pass with harsher drafting tilts had Heat Check at 42% and Deep Bench at 35%, because it forced cheap players into the lineup. Its numbers aren't comparable to the table above.
+
+### Changes (`showdown/new_strategy.py`)
+
+- **Pace & Space** (too strong):
+  - Gravity and Spacing: +2 → +1 to the other players.
+  - Splash: +5 → +4.
+- **Bully Ball:**
+  - Size Advantage and Poster Dunk: the Power 15+ checks become Power 13+. Only 5 cube players have Power 15+; 14 have 13+. Poster Dunk also works for any Bruiser.
+  - Bully Drive needs 2+ more Power (was 3+).
+  - Drop Step: +2 → +3.
+- **Heliocentric** (fewer superstar-only cards, more teammate payoffs):
+  - MVP Mode and The Closer: franchise player only. The superstar part is now a bonus.
+  - Point God: franchise player *or* Speed 15+.
+  - Open Look and Star Treatment now pay off a **teammate** of the franchise player, with more if that franchise player is a superstar.
+- **Switch-D:**
+  - Switch: +3/+3 becomes +2/+2, or +3/+3 on a Stopper.
+  - Contest needs a Stopper or a stat edge.
+  - Lockdown Defender: +3/+3 → +2/+2.
+  - The lane gets offense: **Pick Six** becomes an offense card (steal and score 2; Stoppers +2 to the roll), and **Weak-Side Help** is replaced by the offense card **Stops to Starts**.
+- **Heat Check** (every conditional card gets a floor):
+  - Catch Fire: +2 to the roll, hot on 15–20.
+  - Feeling It: +1, or +3 if hot.
+  - Ice Water: −1, plus a cold marker if the shooter is hot.
+  - Can't Miss and Hot Streak no longer require heat.
+  - The Microwave card: +2 to the roll, hot on 11–20 (a reliable enabler).
+  - On Fire: +3, hot on 13–20.
+  - Rhythm: +2, hot on 17–20.
+  - Heat Wave needs no Microwave on the court.
+  - Kill the Momentum: no discard cost, −2 points.
+  - Cool Down also works against the franchise player.
+  - Instant Heat works on anyone.
+- **Deep Bench** (defense that can guard stars, fewer hard gates):
+  - Bench Mob and Energy Guy work on anyone, and better on a role player.
+  - Rotation works on anyone.
+  - Junkyard Dog: −3 with no Power check.
+  - Deep Rotation and Role Players Win Rings: +1 to everyone, +3 to role players, with no gate.
+  - Sixth Man of the Year: no 2-role-player gate.
+  - Second Unit: +2, or +4 and +1 Assist on a role player.
+  - Spark Plug: +5.
+- **Tested and rejected:** an absolute definition of role player (cost 400 or less). It made Deep Bench worse (41%), so the relative definition (at most half your franchise player) stays.
+
+### Result
+
+| | Pace & Space | Bully Ball | Heliocentric | Switch-D | Heat Check | Deep Bench | Good stuff |
+|---|---|---|---|---|---|---|---|
+| Lane gauntlet win% | 50.2 | 47.9 | 49.1 | 52.5 | 51.1 | 49.6 | 49.6 |
+| 8-player bot drafts, win% (150 drafts) | 49.2 | 48.5 | 50.8 | 51.7 | 50.2 | 49.7 | |
+| 4-player bot drafts, win% (150 drafts, ±4) | 48.4 | 48.2 | 47.3 | 52.2 | 49.5 | 53.3 | |
+
+- **Dead cards:** 6 lane cards were dead, and now none are. Stunt never makes a Pace & Space deck in the sim, so it has no play rate in either run.
+- **Spread:** in the gauntlet it narrowed from 47.9–54.2 to 47.9–52.5. In the 8-player drafts it went from 46.9–52.1 (the v3 cube) to 48.5–51.7.
+- **Still clunky (55–70%):** Spacing, No Easy Buckets, Sixth Man of the Year, Isolation, and the franchise-only Heliocentric cards (the star rolls only 4 times a game).
+- **Sim caveats:**
+  - Gauntlet teams follow scripted drafting tilts: Heliocentric and Deep Bench drafters take one star; Heat Check drafters only lean toward Microwave players, because those are cheap bench scorers.
+  - The team with more rebound points wins about 81% of games where rebound points differ. That is mostly a symptom of the stronger team, not the cause.
+- **Bot drafters still don't gain from committing to a lane.** In 8-player drafts, two-lane decks win 49–50%, mixed decks about 52%. Forced lanes do match or beat the good-stuff baseline in the gauntlet.

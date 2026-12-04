@@ -87,8 +87,8 @@ How the encoding reads the cards:
 - **S25 Slam Dunk:** the source text is cut off after "he scores", so **2 points is assumed**, matching Layup, Rimshaker and Wham Bam Slam!.
 
 ## Open data needs
-1. **Rebound Track** point values per space, and how far the track runs.
-2. **Assist Track** maximum.
+1. **Rebound Track:** set by the designer to 8 spaces each way, 1 point per space.
+2. **Assist Track:** set by the designer to have no maximum.
 3. **Shot Lines.** They aren't in the card data (see `default_shot_line` in `showdown/cards.py`).
 4. **The end of S25 Slam Dunk's text.**
 5. More player cards (50 of 228 so far).

@@ -1,0 +1,146 @@
+Lane gauntlet: 20 teams per lane, 4 games per pair of teams, 38920 games total. Rules: rebound track 8 spaces (1 pt/space), no assist cap.
+
+== Lane win% (vs other lanes) and game flow (per team per game)
+lane                    win%  score   reb  ast+  ast-  maxA  off%  def%  empty  hot unplay
+Pace & Space            53.6  127.4   5.7  34.9  30.7  10.0  48.9  25.2    5.4  2.0    2.4
+Bully Ball              48.5  121.2   9.5  34.8  29.9   9.9  46.4  28.5    6.8  2.0    2.0
+Heliocentric Star       49.4  122.9   8.4  38.8  33.9  11.5  44.4  28.0    1.9  2.0    3.1
+Switch-Everything D     54.2  115.8   6.9  33.3  28.3   9.9  26.1  50.0    5.5  2.0    2.4
+Heat Check              47.9  123.4   6.1  37.0  31.6  11.0  47.7  25.2    2.7  2.0    2.8
+Deep Bench              48.4  121.5   8.2  38.7  32.5  11.7  50.6  32.5    5.1  2.0    2.5
+Good stuff              48.1  121.0   7.3  36.9  32.1  10.6  38.6  30.7    3.9  2.0    3.4
+  reb = rebound points; ast+/ast- = assists earned/spent; maxA = highest assist track;
+  off%/def% = turns a card was played; empty = turns with an empty hand; unplay = cards drawn, never played
+  team with more rebound points won 80.5% of games where rebound points differed
+
+== Matrix: row lane's win% vs column lane
+            P      B      H      D      M      E      G
+P           -   55.7   54.4   49.0   54.9   54.1   53.3
+B        44.3      -   48.8   46.4   52.9   51.0   47.8
+H        45.6   51.2      -   47.1   52.3   50.1   50.3
+D        51.0   53.6   52.9      -   55.4   57.0   55.1
+M        45.1   47.1   47.7   44.6      -   49.8   53.0
+E        45.9   49.0   49.9   43.0   50.2      -   52.1
+G        46.7   52.2   49.7   44.9   47.0   47.9      -
+
+== Card play rate (share of drawn copies that got played) and win% of games where drawn
+  in-lane = only in decks of the card's own lane (all decks for Neutral); flag uses in-lane
+card                             lane rar  drawn  play% in-lane   win% flag
+Stunt                            P    C      758   75.9     0.0   53.2 DEAD
+Star Treatment                   H    U     5668   30.0    30.0   48.5 DEAD
+Weak-Side Help                   D    U     3177   38.9    38.9   44.2 DEAD
+Open Look                        H    C     5641   40.2    40.2   47.4 DEAD
+Junkyard Dog                     E    R     4990   41.7    41.2   53.0 DEAD
+Poster Dunk                      B    R     2661   42.8    42.8   54.3 DEAD
+MVP Mode                         H    R     4229   42.8    42.8   47.2 DEAD
+Kill the Momentum                M    R     6780   53.5    52.1   51.4 clunky
+The Closer                       H    R     4327   54.1    54.1   52.3 clunky
+Draw and Dish                    H    U    12415   75.0    58.2   49.9 clunky
+Point God                        H    R     7740   56.0    58.6   50.6 clunky
+Feeling It                       M    C     2309   56.6    59.2   46.9 clunky
+Hot Streak                       M    C     3555   54.7    59.6   50.3 clunky
+No Easy Buckets                  D    R     3582   59.6    59.6   52.6 clunky
+Heat Wave                        M    R     6904   30.8    59.9   50.6 clunky
+Microwave                        M    U     9189   50.0    60.1   50.0 clunky
+Cool Down                        M    U    14687   62.5    60.2   47.3 clunky
+Instant Heat                     M    U    10521   44.1    60.3   47.3 clunky
+Sixth Man of the Year            E    R     6655   30.2    60.5   47.4 clunky
+Ice Water                        M    C    22315   64.4    62.3   51.5 clunky
+Clear Out                        H    U    11423   60.6    63.8   49.7 clunky
+Deep Rotation                    E    R     7323   42.5    64.3   45.6 clunky
+Run It Through Him               H    U    13255   78.6    64.9   48.2 clunky
+Can't Miss                       M    U    12481   62.7    65.2   51.0 clunky
+Load Up                          H    C    12286   69.2    66.8   47.9 clunky
+Rim Wrecker                      B    R     4620   64.7    68.1   51.6 clunky
+Takeover                         H    U     4430   70.6    69.8   46.8 clunky
+Bully Drive                      B    U    14319   68.9    70.9   50.9 
+Isolation                        H    C     9656   68.8    71.0   49.0 
+Unconscious                      M    R     5686   72.7    73.5   46.9 
+Shot Clock Violation             D    U    12897   70.2    73.9   52.4 
+Buzzer Beater                    N    R    11264   75.9    75.9   51.1 
+Spark Plug                       E    U    14830   71.6    76.0   50.7 
+Bash Brothers                    B    R     2986   76.6    76.6   49.3 
+Flamethrower                     M    R     7450   70.9    76.7   51.2 
+Drop Step                        B    C     7130   81.7    78.6   45.1 
+Ball Pressure                    N    C    18382   79.5    79.5   49.8 
+On Fire                          M    R    10308   73.0    80.9   48.2 
+Superstar Whistle                H    U     9686   83.2    81.8   49.5 
+Post Up                          B    C    17880   80.3    83.9   48.4 
+Loose Ball                       E    C    21372   70.5    83.9   47.9 
+Switch                           D    C    17808   92.3    85.8   53.0 
+Pick Six                         D    R     6191   86.4    86.6   47.0 
+Legacy Game                      H    R     2860   76.2    86.9   54.5 
+Second Unit                      E    U    13629   66.3    87.6   51.0 
+Glue Guy                         E    C    21129   74.2    87.7   48.5 
+Passing Lanes                    D    C    15538   93.4    88.0   52.3 
+Hustle Play                      E    C    24395   75.9    88.2   49.9 
+Energy Guy                       E    U    15637   72.5    88.3   50.4 
+Rim Protection                   D    U    12308   76.1    88.6   50.6 
+Strip                            D    C    18054   90.4    89.2   49.6 
+Closeout                         P    C    20276   91.9    89.3   50.1 
+Twin Towers                      B    R     3093   90.6    90.6   51.8 
+Rotation                         E    C    18980   78.1    92.0   51.0 
+Pull-Up Three                    P    C    22268   87.9    92.2   50.9 
+Lockdown Defender                D    U     6545   71.1    92.3   52.9 
+Lockdown                         N    R     6743   92.7    92.7   51.9 
+Two-Way Contract                 E    R     8991   80.5    92.9   51.0 
+Charge Drawn                     N    U    19689   92.9    92.9   50.9 
+Run Them Off the Line            P    U    16360   92.9    93.3   52.2 
+Bench Mob                        E    C    23800   82.1    93.5   51.1 
+Double the Star                  H    C    17876   93.0    93.9   49.6 
+Catch Fire                       M    C    19292   93.8    94.5   48.3 
+And-One                          B    U     6095   88.8    94.7   48.2 
+Putback                          B    C    17232   94.3    95.2   50.1 
+Gravity                          P    R     3528   95.6    95.6   56.2 
+Catch and Shoot                  N    C    11726   95.8    95.8   47.2 
+Stay Home                        D    C    23391   94.9    95.8   52.5 
+Wall Up                          B    C    18497   96.8    96.1   51.3 
+Hard Foul                        B    U    11643   94.9    96.5   51.2 
+Shut Down                        D    U    15563   64.3    96.8   49.6 
+Spot-Up                          P    C     6127   96.5    97.4   49.2 
+Box Out                          N    C    24986   97.6    97.6   51.8 
+Role Players Win Rings           E    R     4631   69.3    97.7   49.8 
+Rhythm                           M    C    17209   98.2    98.2   49.1 
+Depth Chart                      E    U    15068   82.0    98.3   50.3 
+Body Up                          B    C     6500   95.7    98.3   48.8 
+Corner Three                     P    C    17953   98.6    98.4   51.6 
+Size Advantage                   B    U    14785   99.0    98.6   49.2 
+Rebound Battle                   B    U     9019   97.8    98.7   47.8 
+Drive and Kick                   P    C    12668   98.6    98.8   50.5 
+Extra Pass                       N    C    11132   98.9    98.9   49.1 
+Spacing                          P    U     6536   92.8    98.9   54.5 
+Next Man Up                      E    U    13292   98.9    99.1   49.7 
+Second Wind                      N    U    17805   99.1    99.1   49.9 
+Shake It Off                     M    U    14018   98.5    99.1   49.7 
+Defensive Player of the Year     D    R    10859   71.4    99.1   51.9 
+Logo Three                       P    R     5646   92.4    99.2   52.0 
+Contest                          D    C    14158   99.7    99.3   49.9 
+Waiver Wire                      E    U    15136   99.5    99.4   50.4 
+Moreyball                        P    R     8148   99.0    99.5   50.7 
+Fresh Legs                       E    C    18026   99.7    99.5   49.3 
+Crash the Glass                  B    C    17130   99.6    99.5   48.4 
+Transition Bucket                N    U     2265   99.5    99.5   45.0 
+Scouting Report                  N    U    20230   99.5    99.5   49.7 
+Help Defense                     D    C    16287   99.4    99.5   49.2 
+To the Line                      N    C    24034   99.6    99.6   48.2 
+Timeout                          N    U    17264   99.6    99.6   54.6 
+Splash                           P    U     5374   99.6    99.6   53.5 
+Swing Swing                      P    U     4258   99.7    99.7   55.3 
+Full-Court Press                 N    R     8479   99.8    99.8   52.1 
+Switch Everything                D    R     5976   99.8    99.8   54.9 
+Deflection                       D    U    14121   99.7    99.8   54.0 
+Glass Eater                      B    R     4477   99.9    99.8   48.7 
+Instant Offense                  M    C    17195   99.5    99.8   49.1 
+Hand in the Face                 N    C    24491   99.8    99.8   49.5 
+Momentum                         N    U    17927   99.8    99.8   49.9 
+Splash Brothers                  P    R     1734   74.5    99.8   52.0 
+Offensive Board                  B    U    13080   99.3    99.9   51.6 
+Veteran Savvy                    N    R     8351   99.9    99.9   52.9 
+Screen for the Star              H    C    18260   99.6    99.9   48.4 
+Five-Out                         P    U     9973   88.5    99.9   49.9 
+Hockey Assist                    H    C     7920   99.0    99.9   47.0 
+Bombs Away                       M    U    13009   99.7    99.9   47.8 
+Relocation                       P    U    13620   99.8    99.9   51.8 
+Bang!                            P    R     4157   90.4   100.0   52.0 
+Chase-Down Block                 D    R     6162   99.9   100.0   52.7 
+Heliocentric                     H    R     4631   99.9   100.0   56.7 

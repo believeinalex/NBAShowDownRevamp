@@ -1,4 +1,4 @@
-# How to Play — NBA Showdown Cube (draft rules, v0.2)
+# How to Play — NBA Showdown Cube (draft rules, v0.3)
 
 A two-coach basketball card game based on Richard Garfield's 2002 NBA Showdown. You draft players and strategy cards, build a team under a salary cap, and play four quarters with a twenty-sided die (d20).
 
@@ -32,11 +32,10 @@ A two-coach basketball card game based on Richard Garfield's 2002 NBA Showdown. 
 ## The court and the tracks
 
 - Each coach puts 5 players in the five positions. Your PG is guarded by their PG, your SG by their SG, and so on.
-- **Assist Track** (one per coach): runs **0–10**.
-  - Assists that would go past 10 are lost.
+- **Assist Track** (one per coach): starts at 0 and has **no maximum**. Keep count with a die or tokens if you run off the printed track.
   - The track can't go below 0.
   - It never resets during the game.
-- **Rebound Track** (shared): starts in the center and runs **6 spaces toward each coach**.
+- **Rebound Track** (shared): starts in the center and runs **8 spaces toward each coach**.
   - Each rebound moves it one space toward the coach who got it.
   - The marker stops at the last space.
 
@@ -51,10 +50,10 @@ A two-coach basketball card game based on Richard Garfield's 2002 NBA Showdown. 
 1. **Substitutions.** Both coaches may change their lineups: swap bench players in, or move players to other positions they can play. This quarter's first coach places first, alternating one player at a time.
    - A player who goes to the **bench loses all his markers**.
    - A player who only changes position keeps his markers.
-2. **Double team** (optional, one per coach per quarter). This quarter's first coach declares first.
+2. **Double team** (optional, one per coach per quarter, **from Q2 on**; there are no double teams in Q1). This quarter's first coach declares first.
    - One of your players **helps** an **adjacent** teammate on **defense**. Adjacency runs C–PF–SF–SG–PG, so PG and C are not adjacent.
    - For the whole quarter, the helped defender gets **+2 Speed and +2 Power on defense**.
-   - The helper gets **−4 Speed and −4 Power on defense** when guarding his own man.
+   - The helper gets **−4 Speed and −4 Power on defense** when guarding his own man (never below 1).
    - Double teams never affect offense.
 
 ## A turn
@@ -111,7 +110,7 @@ Speed, Power, the defender and banked assists do **not** apply.
 
 ## End of each quarter
 
-1. **Rebounds:** whoever the Rebound Track is closer to scores **1 point per space** it is from the center (up to 6). Then reset it to the center.
+1. **Rebounds:** whoever the Rebound Track is closer to scores **1 point per space** it is from the center (up to 8). Then reset it to the center.
 2. **Players:** turn all players upright. Assist Tracks do **not** reset.
 3. **Draws:** after Q1, Q2 and Q3, each coach draws **3** cards. If your deck is empty, you simply don't draw.
 4. **Next quarter:** the other coach goes first.
@@ -135,11 +134,12 @@ Speed, Power, the defender and banked assists do **not** apply.
 - **"Teammate"** means another player on your court, never the player himself.
 - **"On your court"** means your 5 current players, counting this player.
 
-**Conditions** ("If more Speed", "Power 15+", "Sniper only", "If hot"):
+**Conditions** ("If more Speed", "Power 13+", "Sniper only", "If hot"):
 - They are checked **when you play the card**, using current numbers, including bonuses already in effect.
 - If a condition isn't met, you can't play the card, and it stays in your hand.
 - Once played, a card resolves fully even if its condition stops being true later in the turn.
-- "More Speed" compares Speed even if you chose Power for the roll.
+- "More Speed" / "more Power" compares that stat even if the shooter chose the other one for the roll.
+- "More" means strictly more: a tie doesn't count.
 
 **Effects:**
 
@@ -147,7 +147,7 @@ Speed, Power, the defender and banked assists do **not** apply.
 |---|---|
 | "Score N points" | Points added straight to your score, on top of the chart result |
 | "+N Assists" / "+N Rebounds" / "−N points" | Change **this scoring roll's** chart result (nothing goes below 0). The assists then go to your Assist Track and the rebounds move the Rebound Track as usual |
-| "Add N to your Assist Track" | Goes straight onto your Assist Track (still capped at 10) |
+| "Add N to your Assist Track" | Goes straight onto your Assist Track |
 | "You get a Rebound" | Moves the Rebound Track one space toward you, the card's owner |
 | "+N to the roll" | Adds to this scoring roll's total |
 | "+N Speed/Power on defense" | Adds N to **both** Speed and Power while defending |
@@ -175,7 +175,7 @@ Every strategy card belongs to a lane or is Neutral.
 | Lane | Plan | Look for |
 |---|---|---|
 | **Pace & Space** | 3-point shot checks | Snipers |
-| **Bully Ball** | Power, rebounds, dunks | Bruisers, Power 15+ |
+| **Bully Ball** | Power, rebounds, dunks | Bruisers, Power 13+ |
 | **Heliocentric Star** | Build around one superstar | One very expensive player and cheaper teammates |
 | **Switch-Everything D** | Shut down the opponent | Stoppers |
 | **Heat Check** | Get players hot and ride them | Microwave players |

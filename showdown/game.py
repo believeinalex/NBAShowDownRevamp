@@ -47,12 +47,20 @@ class Side:
     # per-game stat lines: card name -> [pts, ast, reb, rolls]
     box: dict[str, list[int]] = field(default_factory=dict)
     cards_played: list[str] = field(default_factory=list)
+    cards_drawn: list[str] = field(default_factory=list)
+    # analysis counters: off_turns, off_cards (turns with an offense card), def_turns, def_cards,
+    # reb_pts, assists_spent, assists_earned, hot (markers gained), cold, empty_off (no cards in hand)
+    stats: dict[str, int] = field(default_factory=lambda: dict.fromkeys(
+        ("off_turns", "off_cards", "def_turns", "def_cards", "reb_pts", "assists_spent",
+         "assists_earned", "hot", "cold", "empty_off", "empty_def", "max_assists"), 0))
 
     def draw(self, n: int) -> None:
         for _ in range(n):
             if not self.library:
                 return
-            self.hand.append(self.library.pop())
+            card = self.library.pop()
+            self.hand.append(card)
+            self.cards_drawn.append(card.name)
 
     def all_players(self) -> list[PlayerState]:
         return list(self.lineup.values()) + self.bench
@@ -150,6 +158,8 @@ class GameResult:
     overtimes: int
     box: tuple[dict, dict]
     cards_played: tuple[list[str], list[str]]
+    cards_drawn: tuple[list[str], list[str]] = ([], [])
+    stats: tuple[dict, dict] = ({}, {})
 
     @property
     def winner(self) -> Optional[int]:
@@ -263,7 +273,8 @@ class Game:
                 overtimes += 1
         s0, s1 = self.sides
         return GameResult((s0.score, s1.score), (s0.quarter_scores, s1.quarter_scores), overtimes,
-                          (s0.box, s1.box), (s0.cards_played, s1.cards_played))
+                          (s0.box, s1.box), (s0.cards_played, s1.cards_played),
+                          (s0.cards_drawn, s1.cards_drawn), (s0.stats, s1.stats))
 
     def play_quarter(self, first: int) -> None:
         self.set_lineups(first)
@@ -296,6 +307,7 @@ class Game:
             winner = self.sides[0] if self.rebound_track > 0 else self.sides[1]
             pts = self.rules.rebound_points(self.rebound_track)
             winner.score += pts
+            winner.stats["reb_pts"] += pts
             self.log(f"Q{self.quarter} rebounds: {winner.team.name} +{pts}")
         for i, side in enumerate(self.sides):
             side.quarter_scores.append(side.score - start_scores[i])
@@ -330,12 +342,20 @@ class Game:
         ctx.mods.roll_bonus += self.handicaps[self.sides.index(side)].roll_bonus
 
         allowed = [1, 1]  # cards the offense / defense may play on this roll
+        side.stats["off_turns"] += 1
+        opp.stats["def_turns"] += 1
+        side.stats["empty_off"] += not side.hand
+        opp.stats["empty_def"] += not opp.hand
         for who, s in ((0, side), (1, opp)):
+            first = True
             while allowed[who] > 0:
                 card = s.bot.choose_card(self, ctx, offense=(who == 0))
                 allowed[who] -= 1
                 if card is None:
                     break
+                if first:
+                    s.stats["off_cards" if who == 0 else "def_cards"] += 1
+                    first = False
                 self.play_card(s, card, ctx, offense=(who == 0))
                 allowed[who] += ctx.extra_cards[who]
                 ctx.extra_cards[who] = 0
@@ -346,6 +366,7 @@ class Game:
         if self.rules.use_assists and side.assists:
             spend = max(0, min(side.assists, side.bot.choose_assists(self, ctx, natural)))
             side.assists -= spend
+            side.stats["assists_spent"] += spend
         total += spend
         row = player.card.result(total)
         pts, ast, reb = ctx.adjust(row)
@@ -356,12 +377,16 @@ class Game:
         if self.rules.hot_cold_markers:
             if natural in self.rules.hot_naturals:
                 player.add_marker(True)
+                side.stats["hot"] += 1
             elif natural in self.rules.cold_naturals:
                 player.add_marker(False)
+                side.stats["cold"] += 1
 
         side.score += pts
         if self.rules.use_assists:
             side.assists = min(self.rules.assist_track_max, side.assists + ast)
+            side.stats["assists_earned"] += ast
+            side.stats["max_assists"] = max(side.stats["max_assists"], side.assists)
         self.move_rebounds(side, reb)
         box = side.box[player.card.name]
         box[0] += pts

@@ -15,11 +15,11 @@ class Rules:
     marker_value: int = 4
     markers_on_shot_checks: bool = True  # rulebook is ambiguous; see rules-spec
     use_assists: bool = True
-    assist_track_max: int = 10  # UNKNOWN: playmat value
+    assist_track_max: int = 10**6  # no cap (designer's call)
     use_rebounds: bool = True
-    # UNKNOWN: points shown on each Rebound Track space, indexed by distance
-    # from center. Distances past the end clamp to the last value.
-    rebound_track: tuple[int, ...] = field(default=(0, 1, 2, 3, 4, 5, 6))
+    # Points shown on each Rebound Track space, indexed by distance from center:
+    # 1 point per space, 8 spaces each way (designer's call). The marker stops at the end.
+    rebound_track: tuple[int, ...] = field(default=tuple(range(9)))
     double_teams: bool = True
     double_team_helped_bonus: int = 2
     double_team_helper_penalty: int = 4
