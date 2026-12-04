@@ -35,7 +35,7 @@ A two-coach basketball card game based on Richard Garfield's 2002 NBA Showdown. 
 1. **Pick an unused player** to shoot. The opposing player at that position defends.
 2. **Choose Speed or Power.**
 3. **Your bonus** is your chosen stat minus the defender's same stat, if that's positive (being lower is never a penalty).
-4. **Cards:** you may play **one offense card** on your player. Then your opponent may play **one defense card** on the defender.
+4. **Cards:** you may play **one offense card** on your player. Then your opponent may play **one defense card** on the defender. Resolve both cards now, including any shot checks or foul shots (see below).
 5. **Roll the d20** and add:
    - your bonus,
    - **+4 for each hot marker** and **−4 for each cold marker** on your player,
@@ -60,8 +60,27 @@ A two-coach basketball card game based on Richard Garfield's 2002 NBA Showdown. 
 
 ## Shot checks and foul shots
 
-- **Shot check:** some cards say "shot check at +X: N points". Roll the d20 and add X, plus hot/cold markers, plus the 3PT bonus if it's a 3-pt check. If the total reaches the player's **Shot Line**, he scores N points. Speed and Power don't apply.
-- **Foul shot:** a shot check at **+10** worth 1 point.
+A **shot check is a bonus shot on top of the normal roll.** It never replaces the player's scoring roll on the chart.
+
+**To make a shot check** ("shot check at +X: N points"):
+1. Roll the d20.
+2. Add X.
+3. Add **+4 per hot marker** and **−4 per cold marker** on the shooter.
+4. On a **3-pt** shot check only, add the player's **3PT** bonus.
+5. If the total is **at least the player's Shot Line**, he scores N points.
+
+Speed, Power, the defender and banked assists do **not** apply.
+
+**Foul shot:** a shot check at **+10**, worth 1 point. "Take 2 foul shots" means two separate rolls.
+
+**When it happens:** card effects, including shot checks and foul shots, resolve right after both coaches have played their cards. That is *before* the normal scoring roll, so their points count at once. Then the player makes his normal scoring roll as usual.
+
+**Edge cases:**
+- **No markers from shot checks.** A natural 19–20 or 1–2 on a shot check or foul shot gives no marker. Only a scoring roll does, unless the card says otherwise (for example "Natural 19-20: hot marker").
+- **"−N points" and "no points"** on defense cards reduce only the **scoring roll's** chart points, never below 0. They don't affect shot checks or foul shots.
+- **A natural 1 is not an automatic miss.** Only the total matters.
+
+**Example:** Isaiah Joe has Shot Line 16 and 3PT +5. You play *Splash* ("3-pt shot check at +5: 3 points"). Joe needs d20 + 5 + 5 ≥ 16, which is any natural 6 or better (a 75% chance), to score 3. Then he makes his normal scoring roll. A foul shot for him also needs d20 + 10 ≥ 16 (natural 6+) for 1 point.
 
 ## Strategy cards
 
