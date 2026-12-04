@@ -24,73 +24,12 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from showdown.bots import HeuristicBot  # noqa: E402
-from showdown.cards import load_cards  # noqa: E402
-from showdown.draft import LANE_KEYWORD, build_roster, load_power  # noqa: E402
-from showdown.game import Game, Team  # noqa: E402
-from showdown.new_strategy import LANES, NEW_CARDS, cube_list  # noqa: E402
+from showdown.game import Game  # noqa: E402
+from showdown.new_strategy import NEW_CARDS  # noqa: E402
 
-PLAYERS = load_cards(ROOT / "data/cube_players.csv")
-STRATEGY = cube_list()
-POWER = load_power()
+from showdown.presets import LANE_SET, NAMES, make_team  # noqa: E402
+
 CARD = {c.name: c for c in NEW_CARDS}
-LANE_SET = [l for l in LANES if l != "N"] + ["G"]
-NAMES = dict(LANES, G="Good stuff")
-
-
-def player_pool(lane, rng, n=15):
-    if lane == "H":
-        star = rng.choice([p for p in PLAYERS if p.points >= 1100])
-        rest = [p for p in PLAYERS if p is not star]
-        w = [1.6 if p.points <= 400 else 1.0 for p in rest]
-        return [star] + weighted_sample(rest, w, n - 1, rng)
-    if lane in LANE_KEYWORD:
-        word = LANE_KEYWORD[lane]
-        # Microwave players are cheap bench scorers and most Heat Check cards work on anyone,
-        # so a Heat Check drafter only leans toward them (the playtest M drafter started stars)
-        w = [(2.0 if lane == "M" else 4.0) if word in p.keywords else 1.0 for p in PLAYERS]
-    elif lane == "E":  # one go-to scorer and a cheap supporting cast (the playtest E drafter's plan)
-        star = rng.choice([p for p in PLAYERS if p.points >= 900])
-        rest = [p for p in PLAYERS if p is not star]
-        return [star] + weighted_sample(rest, [1.6 if p.points <= 450 else 1.0 for p in rest], n - 1, rng)
-    else:
-        w = [1.0] * len(PLAYERS)
-    return weighted_sample(PLAYERS, w, n, rng)
-
-
-def weighted_sample(items, weights, k, rng):
-    items, weights = list(items), list(weights)
-    out = []
-    for _ in range(min(k, len(items))):
-        i = rng.choices(range(len(items)), weights=weights)[0]
-        out.append(items.pop(i))
-        weights.pop(i)
-    return out
-
-
-def card_power(c, lane):
-    pin, poff = POWER.get(c.num, (1.0, 1.0))
-    return pin if (c.lane == lane or c.lane == "N") else poff
-
-
-def make_deck(lane, rng, pool_size=32, size=25):
-    w = [5.0 if c.lane == lane else 2.0 if c.lane == "N" else 1.0 for c in STRATEGY]
-    if lane == "G":
-        w = [1.0] * len(STRATEGY)
-    pool = weighted_sample(STRATEGY, w, pool_size, rng)
-    pool.sort(key=lambda c: -(card_power(c, lane) + rng.gauss(0, 0.2)))
-    return pool[:size]
-
-
-def make_team(lane, seed):
-    rng = random.Random(seed)
-    for _ in range(20):
-        try:
-            roster = build_roster(player_pool(lane, rng), size=9,
-                                  lane=None if lane == "G" else lane, weight=0 if lane in "GM" else 8.0)
-            break
-        except ValueError:
-            continue
-    return Team(f"{lane}{seed}", roster, make_deck(lane, rng))
 
 
 TEAMS = {}  # filled in main before the pool forks (cards aren't picklable)

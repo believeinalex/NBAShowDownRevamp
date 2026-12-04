@@ -1,5 +1,7 @@
 # Handoff: Web Practice Tool (Play the Cube Against Bots)
 
+> **Status (2026-12-04): MVP built and published.** See `web/README.md`. The scheduled builder session couldn't push, so the work was finished in the original session. The "Next, if time allows" list below is still open.
+
 Written 2026-12-04 for a fresh agent. **Read this file, then `DESIGN_BRIEF.md`, `docs/how-to-play.md` and `docs/card-list.md`.** You don't need the earlier chat history.
 
 ## The goal

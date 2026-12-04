@@ -1,0 +1,495 @@
+<meta charset="utf-8">
+<title>Showdown Cube Practice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday — a practice table for a card game, clear and lively
+   IDEA an arena scoreboard over a hardwood table: two lineups face off by position
+   PICTURE the court itself: bot five on top, your five below, the matchup column lit on each roll
+   COLOUR deep arena navy ground, warm maple court, shot-clock orange accent, hot red / cold blue markers
+   TYPE Oswald (scoreboard numerals, headings) + Inter (text)
+   LAYOUT scoreboard band; court full width; decision panel + hand + log below (side by side on laptop) */
+:root{
+  --ground:#f4efe6; --panel:#fffdf9; --ink:#1b1d24; --muted:#5d6170; --line:#dcd3c3;
+  --court:#e9c99a; --court2:#dfb983; --courtline:#fffaf0;
+  --navy:#14213d; --navy2:#1f3157; --orange:#f26b1d; --orange-ink:#b84a0a;
+  --hot:#d7263d; --cold:#2a6fdb; --good:#1f8a4c; --you:#f26b1d; --bot:#3b5b9a;
+  --chip:#efe7d8;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0e1320; --panel:#161d2e; --ink:#eef0f6; --muted:#a3a9ba; --line:#2a3550;
+  --court:#4a3a26; --court2:#3f3120; --courtline:#7a6446;
+  --navy:#0a0f1b; --navy2:#1a2540; --orange:#ff7f35; --orange-ink:#ff9a5c;
+  --hot:#ff5468; --cold:#5c9bff; --good:#3fc47a; --you:#ff7f35; --bot:#7fa0e6; --chip:#222c44;
+}}
+:root[data-theme="dark"]{
+  --ground:#0e1320; --panel:#161d2e; --ink:#eef0f6; --muted:#a3a9ba; --line:#2a3550;
+  --court:#4a3a26; --court2:#3f3120; --courtline:#7a6446;
+  --navy:#0a0f1b; --navy2:#1a2540; --orange:#ff7f35; --orange-ink:#ff9a5c;
+  --hot:#ff5468; --cold:#5c9bff; --good:#3fc47a; --you:#ff7f35; --bot:#7fa0e6; --chip:#222c44;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.num{font-family:Oswald,Impact,sans-serif;letter-spacing:.01em}
+h1{font-size:34px;line-height:1.05;margin:0}
+h2{font-size:20px;margin:0 0 8px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px}
+button:hover:not(:disabled){border-color:var(--orange)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:600}
+button.hinted{box-shadow:0 0 0 2px var(--good) inset}
+select,input{font:inherit;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-width:0}
+label{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* top band */
+.band{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+.band .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.band h1{color:#fff;font-size:26px}
+.band .sub{color:#b9c3dc;font-size:13px}
+.board{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.score{background:var(--navy2);border-radius:12px;padding:6px 14px;text-align:center;min-width:92px}
+.score .who{font-size:12px;color:#b9c3dc}
+.score .n{font-family:Oswald,sans-serif;font-size:36px;line-height:1;color:#ffcf5a}
+.score.you .n{color:#ffb071}
+.score .ast{font-size:12px;color:#d7def0}
+.qbox{background:var(--navy2);border-radius:12px;padding:6px 12px;text-align:center}
+.qbox .n{font-family:Oswald,sans-serif;font-size:24px;color:#fff;line-height:1.1}
+.qbox .who{font-size:12px;color:#b9c3dc}
+
+/* rebound track */
+.track{display:grid;grid-template-columns:repeat(17,1fr);gap:2px;margin:12px 0 4px}
+.track div{height:18px;border-radius:3px;background:var(--chip);font-size:10px;text-align:center;line-height:18px;color:var(--muted)}
+.track div.mid{background:var(--line)}
+.track div.on{background:var(--orange);color:#fff;font-weight:700}
+.track div.on.botside{background:var(--bot)}
+.trackcap{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+/* court */
+.courtwrap{overflow-x:auto;margin:8px 0 4px}
+.court{min-width:600px;background:repeating-linear-gradient(90deg,var(--court) 0 46px,var(--court2) 46px 48px);border-radius:16px;padding:12px;border:3px solid var(--courtline);position:relative}
+.court .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.court .mid{height:2px;background:var(--courtline);margin:10px 0;position:relative}
+.court .mid span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--courtline);color:var(--navy);font:700 11px Oswald,sans-serif;padding:1px 8px;border-radius:9px;letter-spacing:.06em}
+.pc{background:var(--panel);border-radius:10px;padding:7px 8px;border:2px solid transparent;min-width:0;position:relative;font-size:12px}
+.pc.botc{border-top:4px solid var(--bot)}
+.pc.youc{border-bottom:4px solid var(--you)}
+.pc.used{opacity:.55}
+.pc.lit{border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,107,29,.25)}
+.pc .pos{font:700 12px Oswald,sans-serif;color:var(--muted);display:flex;justify-content:space-between}
+.pc .nm{font-weight:700;font-size:13px;line-height:1.2;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .st{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted)}
+.pc .st b{color:var(--ink)}
+.pc .kw{display:inline-block;background:var(--chip);border-radius:6px;padding:0 5px;font-size:11px;margin-top:3px}
+.mk{display:inline-block;border-radius:6px;padding:0 5px;font-size:11px;font-weight:700;color:#fff}
+.mk.hot{background:var(--hot)} .mk.cold{background:var(--cold)}
+.dt{font-size:11px;color:var(--orange-ink);font-weight:600}
+table.chart{width:100%;border-collapse:collapse;margin-top:4px;font-size:11px}
+table.chart td{padding:0 2px;border-top:1px solid var(--line);text-align:right}
+table.chart td:first-child{text-align:left;color:var(--muted)}
+table.chart tr.hit td{background:rgba(242,107,29,.18);font-weight:700}
+
+/* lower grid */
+.lower{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin:14px 0 40px;align-items:start}
+@media (max-width:820px){.lower{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.decide{border:2px solid var(--orange)}
+.decide .kind{font:700 12px Oswald,sans-serif;color:var(--orange-ink);letter-spacing:.08em;text-transform:uppercase}
+.decide h2{font-size:24px;margin:2px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opts button{text-align:left}
+.opt-big{min-width:120px}
+.opt-big .t{font-weight:700}
+.opt-big .s{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:var(--panel);text-align:left;font-size:13px;min-width:0}
+.card .cn{font-weight:700}
+.card .ck{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.card .ck.off{color:var(--orange-ink)} .card .ck.def{color:var(--bot)}
+.card .tx{margin-top:3px}
+.card .gain{font-size:12px;color:var(--good);margin-top:4px}
+.card.dead{opacity:.5}
+.card.sel{outline:3px solid var(--orange)}
+.rows{width:100%;border-collapse:collapse;margin-top:8px}
+.rows td,.rows th{padding:6px 8px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.rows th{font-size:12px;color:var(--muted);font-weight:600;border-top:none}
+.rows td:first-child,.rows th:first-child{text-align:left}
+.rows tr.pick{cursor:pointer}
+.rows tr.pick:hover td{background:rgba(242,107,29,.1)}
+.rows tr.hint td{box-shadow:inset 0 -2px 0 var(--good)}
+.lineup{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:8px}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}
+.steps span{font-size:11px;padding:2px 7px;border-radius:9px;background:var(--chip);color:var(--muted)}
+.steps span.on{background:var(--orange);color:#fff}
+.log{max-height:360px;overflow:auto;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:var(--ground);border-radius:8px;padding:8px;margin-top:6px}
+.log .q{color:var(--orange-ink);font-weight:700}
+.handhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.err{color:var(--hot);font-weight:600;margin-top:8px}
+.coach{font-size:13px;color:var(--good);margin-top:6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* setup */
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0}
+@media (max-width:720px){.setup{grid-template-columns:minmax(0,1fr)}}
+.lanepick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.lanepick button.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.roster{font-size:13px}
+.roster div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:3px 0}
+.boot{padding:40px 0;font-size:16px}
+.bar{height:8px;background:var(--chip);border-radius:4px;overflow:hidden;max-width:420px;margin-top:10px}
+.bar div{height:100%;background:var(--orange);width:0;transition:width .3s}
+.box{width:100%;border-collapse:collapse;font-size:13px}
+.box td,.box th{padding:4px 6px;border-top:1px solid var(--line);text-align:right}
+.box td:first-child,.box th:first-child{text-align:left}
+.tablewrap{overflow-x:auto}
+</style>
+
+<div class="band"><div class="wrap">
+  <div><h1>Showdown Cube Practice</h1><div class="sub">Play a full game against the bot. Same rules as the printed cube.</div></div>
+  <div class="board" id="board"></div>
+</div></div>
+
+<div class="wrap" id="app"><div class="boot" id="boot">Loading the game engine (about 14 MB, first time only)…<div class="bar"><div id="bootbar"></div></div><div class="small muted" id="bootmsg"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.asm.js"></script>
+<script>
+const POS = ["PG","SG","SF","PF","C"];
+const $ = (s, el=document) => el.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let py, api = {};
+let state = {screen:"setup", setup:null, decisions:[], coach:true, view:null, err:""};
+let lanes = [];
+let pick = {you_lane:"P", you_seed:1, bot_lane:"B", bot_seed:2, seed:Math.floor(Math.random()*1e6)};
+
+function store(){ try{ localStorage.setItem("sdc-game", JSON.stringify({screen:state.screen, setup:state.setup, decisions:state.decisions, coach:state.coach, pick})); }catch(e){} }
+function restore(data){
+  let d = data && data.setup ? data : null;
+  if(!d){ try{ d = JSON.parse(localStorage.getItem("sdc-game")||"null"); }catch(e){} }
+  if(d){ Object.assign(state, {screen:d.screen||"setup", setup:d.setup||null, decisions:d.decisions||[], coach:d.coach!==false}); if(d.pick) pick = d.pick; }
+}
+
+/* Artifacts can't serve .zip files, so Python's standard library arrives as JSON and is
+   packed back into an uncompressed ("stored") zip here, which Pyodide mounts as usual. */
+const CRC = (() => { const t = new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(b){ let c = 0xFFFFFFFF; for(let i=0;i<b.length;i++) c = CRC[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+async function stdlibZip(url, progress){
+  const res = await fetch(url);
+  if(!res.ok) throw new Error("stdlib " + res.status);
+  const total = 9213789, reader = res.body.getReader(), parts = []; let got = 0;
+  for(;;){ const {done, value} = await reader.read(); if(done) break; parts.push(value); got += value.length; progress(Math.min(1, got/total)); }
+  const lib = JSON.parse(await new Blob(parts).text());
+  const enc = new TextEncoder(), entries = [];
+  for(const d of lib.dirs) entries.push([d, new Uint8Array(0)]);
+  for(const [n, t] of Object.entries(lib.text)) entries.push([n, enc.encode(t)]);
+  for(const [n, b] of Object.entries(lib.binary)) entries.push([n, Uint8Array.from(atob(b), c => c.charCodeAt(0))]);
+  const chunks = [], central = []; let off = 0;
+  for(const [name, data] of entries){
+    const nb = enc.encode(name), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(12,0x21,true);
+    h.setUint32(14,crc,true); h.setUint32(18,data.length,true); h.setUint32(22,data.length,true); h.setUint16(26,nb.length,true);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(14,0x21,true);
+    c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true); c.setUint16(28,nb.length,true); c.setUint32(42,off,true);
+    chunks.push(new Uint8Array(h.buffer), nb, data); central.push(new Uint8Array(c.buffer), nb);
+    off += 30 + nb.length + data.length;
+  }
+  const cdSize = central.reduce((a,b)=>a+b.length,0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,entries.length,true); e.setUint16(10,entries.length,true); e.setUint32(12,cdSize,true); e.setUint32(16,off,true);
+  return URL.createObjectURL(new Blob([...chunks, ...central, new Uint8Array(e.buffer)], {type:"application/zip"}));
+}
+
+async function boot(start){
+  const bar = $("#bootbar"), msg = $("#bootmsg");
+  const step = (p, m) => { bar.style.width = p + "%"; msg.textContent = m; };
+  try{
+    step(5, "Fetching Python's standard library…");
+    const stdLibURL = await stdlibZip("pyodide/stdlib.json", p => step(5 + p * 30, "Fetching Python's standard library…"));
+    step(40, "Starting Python (WebAssembly)…");
+    py = await loadPyodide({indexURL: new URL("pyodide/", location.href).href, stdLibURL});
+    step(70, "Loading the cube and rules engine…");
+    const files = await (await fetch("engine.json")).json();
+    for(const [path, text] of Object.entries(files)){
+      const full = "/repo/" + path;
+      py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
+      py.FS.writeFile(full, text);
+    }
+    step(90, "Building teams…");
+    py.runPython("import sys; sys.path.insert(0, '/repo')\nfrom showdown.human import web_step, web_team, web_lanes");
+    for(const f of ["web_step","web_team","web_lanes"]) api[f] = py.globals.get(f);
+    lanes = JSON.parse(api.web_lanes());
+    step(100, "");
+    restore(start);
+    render();
+  }catch(e){
+    $("#boot").innerHTML = '<p class="err">The engine failed to load.</p><pre class="small">' + esc(e && (e.stack || e.message || e)) + '</pre>';
+    console.error(e);
+  }
+}
+
+function team(lane, seed){ return JSON.parse(api.web_team(lane, seed)); }
+
+function step(){
+  const t0 = performance.now();
+  let r;
+  try{ r = JSON.parse(api.web_step(JSON.stringify(state.setup), JSON.stringify(state.decisions))); }
+  catch(e){
+    state.decisions.pop();
+    state.err = "That choice isn't legal here: " + String(e.message || e).split("\n").filter(Boolean).slice(-1)[0];
+    r = JSON.parse(api.web_step(JSON.stringify(state.setup), JSON.stringify(state.decisions)));
+  }
+  state.view = r; state.ms = Math.round(performance.now() - t0);
+  state.screen = r.status === "over" ? "over" : "game";
+  store();
+}
+
+function answer(kind, value){
+  state.err = "";
+  state.decisions.push([kind, value]);
+  step(); render();
+}
+function undo(){
+  // back up to your previous real choice
+  if(!state.decisions.length) return;
+  state.decisions.pop(); state.err = ""; step(); render();
+}
+
+/* ---------------------------------------------------------------- render */
+function render(){
+  const app = $("#app");
+  if(state.screen === "setup" || !state.setup){ renderBoard(null); app.innerHTML = setupHTML(); bindSetup(); return; }
+  if(!state.view) step();
+  const v = state.view;
+  const st = v.status === "over" ? v.state : v.request.state;
+  renderBoard(st, v);
+  app.innerHTML = gameHTML(st, v);
+  bindGame(v);
+  const lg = $(".log"); if(lg) lg.scrollTop = lg.scrollHeight;
+}
+
+function renderBoard(st, v){
+  const b = $("#board");
+  if(!st){ b.innerHTML = ""; return; }
+  const q = st.quarter > 4 ? "OT" + (st.quarter - 4) : "Q" + st.quarter;
+  b.innerHTML = `
+    <div class="score you"><div class="who">You</div><div class="n">${st.you.score}</div><div class="ast">${st.you.assists} assists</div></div>
+    <div class="qbox"><div class="who">${v && v.status === "over" ? "Game" : "Quarter"}</div><div class="n">${v && v.status==="over" ? "FINAL" : q}</div></div>
+    <div class="score"><div class="who">Bot</div><div class="n">${st.bot.score}</div><div class="ast">${st.bot.assists} assists</div></div>`;
+}
+
+function setupHTML(){
+  const lanePick = (who) => lanes.map(l => `<button data-lane="${who}:${l.code}" class="${pick[who+'_lane']===l.code?'on':''}">${esc(l.name)}</button>`).join("");
+  const preview = (who) => {
+    const t = team(pick[who+"_lane"], pick[who+"_seed"]);
+    const cost = t.players.reduce((a,p)=>a+p.cost,0);
+    const decks = {offense:0, defense:0};
+    t.deck.forEach(c => decks[c.kind] = (decks[c.kind]||0)+1);
+    return `<div class="roster">${t.players.map(p => `<div><span><b>${esc(p.name)}</b> <span class="muted">${esc(p.positions.join("/"))}</span></span><span class="muted">${p.cost} · Spd ${p.speed} · Pow ${p.power}${p.keywords.length? " · "+esc(p.keywords.join(", ")):""}</span></div>`).join("")}</div>
+      <p class="small muted">9 players, ${cost} points. Deck: ${t.deck.length} cards (${decks.offense} offense, ${decks.defense} defense).</p>`;
+  };
+  return `<div class="setup">
+    <div class="panel"><h2>Your team</h2><label>Lane</label><div class="lanepick">${lanePick("you")}</div>
+      <div class="toolbar"><label for="you_seed">Team #</label><input id="you_seed" type="number" value="${pick.you_seed}" style="width:90px"><button data-reroll="you">New team</button></div>
+      ${preview("you")}</div>
+    <div class="panel"><h2>Bot's team</h2><label>Lane</label><div class="lanepick">${lanePick("bot")}</div>
+      <div class="toolbar"><label for="bot_seed">Team #</label><input id="bot_seed" type="number" value="${pick.bot_seed}" style="width:90px"><button data-reroll="bot">New team</button></div>
+      ${preview("bot")}</div>
+  </div>
+  <div class="panel" style="margin-bottom:40px"><div class="toolbar">
+    <label for="seed">Game seed</label><input id="seed" type="number" value="${pick.seed}" style="width:120px">
+    <label><input type="checkbox" id="coach" ${state.coach?"checked":""}> Show coach hints</label>
+    <button class="primary" id="go">Tip off</button>
+    ${state.setup && state.decisions.length ? '<button id="resume">Resume last game</button>' : ''}
+  </div><p class="small muted">Teams are ready-made lane builds: a 9-player roster and a 25-card deck, like a drafter who forced that lane. The same seed and the same choices always give the same game, so you can replay a game and try a different line.</p></div>`;
+}
+
+function bindSetup(){
+  document.querySelectorAll("[data-lane]").forEach(b => b.onclick = () => { const [who, code] = b.dataset.lane.split(":"); pick[who+"_lane"] = code; render(); });
+  document.querySelectorAll("[data-reroll]").forEach(b => b.onclick = () => { const w = b.dataset.reroll; pick[w+"_seed"] = Math.floor(Math.random()*9999)+1; render(); });
+  ["you_seed","bot_seed","seed"].forEach(id => $("#"+id).onchange = e => { pick[id] = parseInt(e.target.value)||1; if(id!=="seed") render(); });
+  $("#coach").onchange = e => { state.coach = e.target.checked; store(); };
+  $("#go").onclick = () => { pick.seed = parseInt($("#seed").value)||1; state.setup = {...pick}; state.decisions = []; state.view = null; state.err = ""; step(); render(); };
+  const r = $("#resume"); if(r) r.onclick = () => { state.view = null; step(); render(); };
+}
+
+/* ---------------------------------------------------------------- game screen */
+function rowFor(chart, total){ return chart.findIndex(r => total >= r.lo && total <= r.hi); }
+function chartHTML(chart, hitTotal){
+  const hi = hitTotal != null ? rowFor(chart, hitTotal) : -1;
+  return `<table class="chart"><tbody>${chart.map((r,i) => `<tr class="${i===hi?'hit':''}"><td>${r.lo}${r.hi>=99?'+':'–'+r.hi}</td><td>${r.pts}p</td><td>${r.ast}a</td><td>${r.reb}r</td></tr>`).join("")}</tbody></table>`;
+}
+function marker(m){ if(!m) return ""; return m > 0 ? `<span class="mk hot">Hot ×${m}</span>` : `<span class="mk cold">Cold ×${-m}</span>`; }
+function playerCard(p, pos, cls, lit, dtNote, total){
+  if(!p) return `<div class="pc ${cls}"><div class="pos">${pos}</div><div class="nm muted">—</div></div>`;
+  return `<div class="pc ${cls} ${p.used?'used':''} ${lit?'lit':''}">
+    <div class="pos"><span>${pos}</span><span>${p.cost}</span></div>
+    <div class="nm" title="${esc(p.name)}">${esc(p.name)}</div>
+    <div class="st"><span>Spd <b>${p.speed}</b></span><span>Pow <b>${p.power}</b></span><span>3PT <b>${p.three_pt}</b></span><span>SL <b>${p.shot_line}</b></span></div>
+    <div>${p.keywords.map(k=>`<span class="kw">${esc(k)}</span>`).join(" ")} ${marker(p.markers)} ${p.used?'<span class="kw">rolled</span>':''}</div>
+    ${dtNote?`<div class="dt">${dtNote}</div>`:""}
+    ${chartHTML(p.chart, lit && typeof total === "number" ? total : null)}
+  </div>`;
+}
+function dtNotes(side){
+  const n = {}; if(side.double_team){ const [helped, helper] = side.double_team; n[helped] = "Helped +2/+2"; n[helper] = "Helping −4/−4"; } return n;
+}
+
+const STEPS = ["Pick shooter","Speed or Power","Offense card","Defense card","Roll d20","Spend assists","Read chart"];
+function stepIndex(req){
+  if(!req) return -1;
+  return {scorer:0, stat:1, card:req.offense?2:3, assists:5, trade:6, foul_shooter:2, brute_force:2}[req.kind] ?? -1;
+}
+
+function gameHTML(st, v){
+  const req = v.status === "decision" ? v.request : null;
+  const roll = req && req.roll;
+  const litPos = roll ? roll.pos : (req && req.kind==="stat" ? req.pos : null);
+  const litTotal = req && req.kind === "assists" ? req.base_total : null;
+  const dtY = dtNotes(st.you), dtB = dtNotes(st.bot);
+  const track = st.rebound_track, max = st.rebound_max;
+  let cells = "";
+  for(let i=-max;i<=max;i++){
+    const on = (track>0 && i>0 && i<=track) || (track<0 && i<0 && i>=track);
+    cells += `<div class="${i===0?'mid':''} ${on?'on':''} ${on&&i<0?'botside':''}">${i===0?'0':Math.abs(i)}</div>`;
+  }
+  const court = `<div class="courtwrap"><div class="court">
+      <div class="row">${POS.map(p => playerCard(st.bot.lineup[p], p, "botc", p===litPos, dtB[p], roll && !roll.you_on_offense ? litTotal : null)).join("")}</div>
+      <div class="mid"><span>${esc(st.bot.name.toUpperCase())} ↑ · ↓ YOU</span></div>
+      <div class="row">${POS.map(p => playerCard(st.you.lineup[p], p, "youc", p===litPos, dtY[p], roll && roll.you_on_offense ? litTotal : null)).join("")}</div>
+    </div></div>`;
+  const reb = `<div class="trackcap"><span>← Bot rebounds</span><b>Rebound Track ${track>0?'+'+track+' you':track<0?(-track)+' bot':'even'}</b><span>You →</span></div><div class="track">${cells}</div>`;
+  const left = v.status === "over" ? overHTML(v) : decideHTML(req);
+  const hand = st.you.hand || [];
+  const right = `<div class="panel"><div class="handhead"><h2>Your hand (${hand.length})</h2><span class="small muted">Deck ${st.you.deck_count} · Bot hand ${st.bot.hand_count}, deck ${st.bot.deck_count}</span></div>
+      <div class="cards">${hand.map(c => cardHTML(c)).join("") || '<p class="muted small">Empty. You draw 3 between quarters.</p>'}</div>
+      <div class="small muted" style="margin-top:8px">Bench: ${st.you.bench.map(p=>esc(p.name)).join(", ") || "—"}</div>
+    </div>
+    <div class="panel" style="margin-top:16px"><div class="handhead"><h2>Play-by-play</h2><span class="small muted">${state.ms!=null?`replayed in ${state.ms} ms`:''}</span></div>
+      <div class="log">${st.log.map(l => /^Q\d|^OT/.test(l) ? `<div class="q">${esc(l)}</div>` : `<div>${esc(l)}</div>`).join("") || '<span class="muted">The game log appears here.</span>'}</div></div>`;
+  return `${reb}${court}<div class="lower"><div>${left}</div><div>${right}</div></div>`;
+}
+
+function cardHTML(c, extra){
+  const k = c.kind === "offense" ? "off" : "def";
+  return `<div class="card ${extra||''}"><div class="ck ${k}">${esc(c.kind)} · ${esc(c.lane)} · ${esc(c.rarity)}${c.discard_cost?` · discard ${c.discard_cost}`:''}</div><div class="cn">${esc(c.name)}</div><div class="tx">${esc(c.text)}</div></div>`;
+}
+
+function coachLine(text){ return state.coach ? `<div class="coach">Coach: ${text}</div>` : ""; }
+const hintCls = ok => state.coach && ok ? "hinted" : "";
+
+function decideHTML(req){
+  const steps = `<div class="steps">${STEPS.map((s,i)=>`<span class="${i===stepIndex(req)?'on':''}">${i+1}. ${s}</span>`).join("")}</div>`;
+  const foot = `<div class="toolbar" style="margin-top:12px"><button id="undo" ${state.decisions.length?'':'disabled'}>Undo last choice</button>
+     <label><input type="checkbox" id="coach" ${state.coach?"checked":""}> Coach hints</label>
+     <button id="quit">New game</button></div>${state.err?`<div class="err">${esc(state.err)}</div>`:''}`;
+  let body = "";
+  const k = req.kind;
+  if(k === "lineup"){
+    const cur = Object.keys(req.current).length ? req.current : req.hint;
+    body = `<div class="kind">Before Q${req.quarter}</div><h2>${req.quarter===1?'Set your starting five':'Substitutions'}</h2>
+      <p class="small muted">Each player can play only his listed positions. Benching a player clears his markers.</p>
+      <div class="lineup">${POS.map(pos => `<label for="lu-${pos}">${pos}</label><select id="lu-${pos}">${req.players.filter(p=>p.positions.includes(pos)).map(p=>`<option ${cur[pos]===p.name?'selected':''} value="${esc(p.name)}">${esc(p.name)} · ${p.cost} · Spd ${p.speed} / Pow ${p.power}${p.markers?(p.markers>0?' · hot '+p.markers:' · cold '+(-p.markers)):''}</option>`).join("")}</select>`).join("")}</div>
+      ${coachLine(POS.map(p=>`${p} ${esc(req.hint[p])}`).join(", "))}
+      <div class="opts"><button class="primary" id="lu-ok">Confirm lineup</button>${state.coach?'<button id="lu-hint">Use coach lineup</button>':''}</div>`;
+  } else if(k === "double_team"){
+    body = `<div class="kind">Q${req.state.quarter} defense</div><h2>Double team?</h2>
+      <p class="small muted">The helped defender gets +${req.helped_bonus}/+${req.helped_bonus} Speed and Power; the helper gets −${req.helper_penalty}/−${req.helper_penalty}, so <b>his</b> man gets easier rolls. Help only when the helper's man can't score.</p>
+      <div class="opts"><button class="opt-big ${hintCls(!req.hint)}" data-dt="none"><div class="t">No double team</div><div class="s">Play straight up</div></button>
+      ${req.options.map((o,i)=>`<button class="opt-big ${hintCls(req.hint && req.hint[0]===o.helped && req.hint[1]===o.helper)}" data-dt="${i}"><div class="t">Help on ${esc(o.helped_shooter)}</div><div class="s">${o.helped}: ${esc(o.helped_defender)} +${req.helped_bonus}<br>${o.helper}: ${esc(o.helper_defender)} −${req.helper_penalty} vs ${esc(o.helper_shooter)}</div></button>`).join("")}</div>
+      ${coachLine(req.hint ? `help at ${req.hint[0]} from ${req.hint[1]}` : "no double team")}`;
+  } else if(k === "scorer"){
+    body = `<div class="kind">Your turn · step 1</div><h2>Who shoots?</h2><p class="small muted">Each player rolls once per quarter. Bonus = your stat minus his defender's.</p>
+      <div class="opts">${req.options.map(pos => { const p = req.state.you.lineup[pos], b = req.bonus[pos];
+        return `<button class="opt-big ${hintCls(req.hint===pos)}" data-scorer="${pos}"><div class="t">${pos} ${esc(p.name)}</div><div class="s">Speed ${sgn(b.speed)} · Power ${sgn(b.power)}${p.markers?' · '+(p.markers>0?'hot':'cold')+' '+Math.abs(p.markers):''}</div></button>`; }).join("")}</div>
+      ${coachLine(`${req.hint} ${esc(req.state.you.lineup[req.hint].name)}`)}`;
+  } else if(k === "stat"){
+    body = `<div class="kind">Your turn · step 2</div><h2>${esc(req.shooter)} vs ${esc(req.defender)}</h2><p class="small muted">Roll on Speed or Power. You add the difference (if positive) to the d20.</p>
+      <div class="opts">${["speed","power"].map(s=>`<button class="opt-big ${hintCls(req.hint===s)}" data-stat="${s}"><div class="t">${s[0].toUpperCase()+s.slice(1)}</div><div class="s">d20 ${sgn(req.bonus[s])}</div></button>`).join("")}</div>
+      ${coachLine(req.hint)}`;
+  } else if(k === "card"){
+    const r = req.roll;
+    const who = r.you_on_offense ? `${esc(r.shooter)} (${r.pos}, ${r.stat}) vs ${esc(r.defender)}` : `Bot: ${esc(r.shooter)} (${r.pos}, ${r.stat}) vs your ${esc(r.defender)}`;
+    body = `<div class="kind">${req.offense?'Your turn · offense card':'Bot\'s turn · defense card'}</div><h2>${req.offense?'Play an offense card?':'Play a defense card?'}</h2>
+      <p class="small">${who}. ${r.stat[0].toUpperCase()+r.stat.slice(1)} ${r.off_stat} vs ${r.def_stat}: roll gets ${sgn(r.roll_modifier)}${r.card_bonus?` (cards ${sgn(r.card_bonus)})`:''}.</p>
+      <p class="small muted">Cards resolve before the roll. Greyed cards can't be played on this roll.</p>
+      <div class="cards">${req.cards.map(c=>`<button class="card ${c.playable?'':'dead'} ${hintCls(req.hint===c.name)}" ${c.playable?'':'disabled'} data-card="${esc(c.name)}"><div class="ck ${c.kind==='offense'?'off':'def'}">${esc(c.kind)} · ${esc(c.lane)} · ${esc(c.rarity)}${c.discard_cost?` · discard ${c.discard_cost}`:''}</div><div class="cn">${esc(c.name)}</div><div class="tx">${esc(c.text)}</div>${state.coach && c.playable && c.gain!=null?`<div class="gain">worth about ${c.gain>0?'+':''}${c.gain} pts here</div>`:''}</button>`).join("")}</div>
+      <div class="opts"><button class="${hintCls(!req.hint)}" data-card="">Pass (no card)</button></div>
+      ${coachLine(req.hint ? `play ${esc(req.hint)}` : "pass, save your cards")}`;
+  } else if(k === "assists"){
+    const r = req.roll;
+    body = `<div class="kind">Your turn · spend assists</div><h2>You rolled ${req.natural}. Total ${req.base_total}.</h2>
+      <p class="small">${esc(r.shooter)} (${r.stat}). Each assist you spend adds +1. You have ${req.max}.</p>
+      <div class="tablewrap"><table class="rows"><thead><tr><th>Spend</th><th>Total</th><th>Points</th><th>Assists</th><th>Rebounds</th></tr></thead><tbody>
+      ${req.rows.filter((row,i)=> i===0 || row.pts!==req.rows[i-1].pts || row.ast!==req.rows[i-1].ast || row.reb!==req.rows[i-1].reb).map(row=>`<tr class="pick ${state.coach&&req.hint===row.spend?'hint':''}" data-spend="${row.spend}"><td><button>${row.spend===0?'Spend 0':'Spend '+row.spend}</button></td><td>${row.total}</td><td><b>${row.pts}</b></td><td>${row.ast}</td><td>${row.reb}</td></tr>`).join("")}
+      </tbody></table></div><p class="small muted">Only spends that change the result are listed.</p>
+      ${coachLine(`spend ${req.hint}`)}`;
+  } else if(k === "discards"){
+    body = `<div class="kind">Discard</div><h2>Discard ${req.n} card${req.n>1?'s':''}</h2>
+      <div class="cards">${req.cards.map((c,i)=>`<button class="card ${state.coach&&req.hint.includes(c.name)?'hinted':''}" data-disc="${i}"><div class="cn">${esc(c.name)}</div><div class="tx">${esc(c.text)}</div></button>`).join("")}</div>
+      <div class="opts"><button class="primary" id="disc-ok" disabled>Discard selected</button></div>${coachLine(req.hint.map(esc).join(", "))}`;
+  } else if(k === "brute_force"){
+    body = `<div class="kind">Card choice</div><h2>Discard for power?</h2><p class="small">Discard up to ${req.max} cards for +${req.per_card} each.</p>
+      <div class="opts">${Array.from({length:req.max+1},(_,i)=>`<button class="${hintCls(req.hint===i)}" data-bf="${i}">Discard ${i} (+${i*req.per_card})</button>`).join("")}</div>${coachLine(String(req.hint))}`;
+  } else if(k === "foul_shooter"){
+    body = `<div class="kind">Foul shots</div><h2>Who takes the foul shots?</h2><p class="small muted">Foul shot: d20 + 10 must reach the player's Shot Line for 1 point. Lower Shot Line is better.</p>
+      <div class="opts">${req.options.map(o=>`<button class="opt-big ${hintCls(req.hint===o.pos)}" data-fs="${o.pos}"><div class="t">${o.pos} ${esc(o.name)}</div><div class="s">Shot Line ${o.shot_line}</div></button>`).join("")}</div>${coachLine(req.hint)}`;
+  } else if(k === "trade"){
+    body = `<div class="kind">Card choice</div><h2>Trade the rebounds for assists?</h2><p class="small">Result: ${req.pts} points, ${req.ast} assists, ${req.reb} rebounds.</p>
+      <div class="opts"><button class="${hintCls(req.hint)}" data-trade="1">Yes, trade</button><button class="${hintCls(!req.hint)}" data-trade="0">No</button></div>${coachLine(req.hint?'trade':'keep the rebounds')}`;
+  } else {
+    body = `<h2>${esc(k)}</h2><pre>${esc(JSON.stringify(req,null,1))}</pre>`;
+  }
+  return `<div class="panel decide">${steps}${body}${foot}</div>`;
+}
+function sgn(n){ return n > 0 ? "+" + n : n < 0 ? "−" + (-n) : "+0"; }
+
+function overHTML(v){
+  const st = v.state, [a, b] = v.scores;
+  const res = a > b ? "You win" : a < b ? "The bot wins" : "Tie";
+  const qs = v.quarter_scores;
+  const nq = qs[0].length;
+  const boxRows = side => Object.entries(side.box).filter(([,r])=>r[3]||r[0]).sort((x,y)=>y[1][0]-x[1][0]).map(([n,r])=>`<tr><td>${esc(n)}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+  return `<div class="panel decide"><div class="kind">Final</div><h2>${res}, ${a}–${b}</h2>
+    <div class="tablewrap"><table class="box"><thead><tr><th></th>${Array.from({length:nq},(_,i)=>`<th>${i<4?'Q'+(i+1):'OT'+(i-3)}</th>`).join("")}<th>Total</th></tr></thead>
+    <tbody><tr><td>You</td>${qs[0].map(x=>`<td>${x}</td>`).join("")}<td><b>${a}</b></td></tr><tr><td>Bot</td>${qs[1].map(x=>`<td>${x}</td>`).join("")}<td><b>${b}</b></td></tr></tbody></table></div>
+    <h3 style="margin:14px 0 4px">Your box score</h3><div class="tablewrap"><table class="box"><thead><tr><th>Player</th><th>Pts</th><th>Ast</th><th>Reb</th><th>Rolls</th></tr></thead><tbody>${boxRows(st.you)}</tbody></table></div>
+    <h3 style="margin:14px 0 4px">Bot box score</h3><div class="tablewrap"><table class="box"><thead><tr><th>Player</th><th>Pts</th><th>Ast</th><th>Reb</th><th>Rolls</th></tr></thead><tbody>${boxRows(st.bot)}</tbody></table></div>
+    <p class="small muted">Cards played: you ${v.cards_played[0].length}, bot ${v.cards_played[1].length}. Quarter totals include rebound points.</p>
+    <div class="opts"><button class="primary" id="again">Replay same seed</button><button id="undo">Undo last choice</button><button id="quit">New game</button></div></div>`;
+}
+
+function bindGame(v){
+  const on = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.onclick = () => fn(el));
+  const u = $("#undo"); if(u) u.onclick = undo;
+  const q = $("#quit"); if(q) q.onclick = () => { state.screen = "setup"; store(); render(); };
+  const c = $("#coach"); if(c) c.onchange = e => { state.coach = e.target.checked; store(); render(); };
+  const ag = $("#again"); if(ag) ag.onclick = () => { state.decisions = []; step(); render(); };
+  if(v.status !== "decision") return;
+  const req = v.request;
+  const lo = $("#lu-ok"); if(lo) lo.onclick = () => {
+    const val = {}; POS.forEach(p => val[p] = $("#lu-"+p).value);
+    if(new Set(Object.values(val)).size < 5){ state.err = "Each player can fill only one position."; render(); return; }
+    answer("lineup", val);
+  };
+  const lh = $("#lu-hint"); if(lh) lh.onclick = () => answer("lineup", req.hint);
+  on("[data-dt]", el => { const i = el.dataset.dt; answer("double_team", i === "none" ? null : [req.options[+i].helped, req.options[+i].helper]); });
+  on("[data-scorer]", el => answer("scorer", el.dataset.scorer));
+  on("[data-stat]", el => answer("stat", el.dataset.stat));
+  on("[data-card]", el => answer("card", el.dataset.card || null));
+  on("[data-spend]", el => answer("assists", +el.dataset.spend));
+  on("[data-bf]", el => answer("brute_force", +el.dataset.bf));
+  on("[data-fs]", el => answer("foul_shooter", el.dataset.fs));
+  on("[data-trade]", el => answer("trade", el.dataset.trade === "1"));
+  const chosen = new Set();
+  on("[data-disc]", el => { const i = +el.dataset.disc; chosen.has(i) ? chosen.delete(i) : chosen.add(i); el.classList.toggle("sel"); $("#disc-ok").disabled = chosen.size !== req.n; });
+  const dk = $("#disc-ok"); if(dk) dk.onclick = () => answer("discards", [...chosen].map(i => req.cards[i].name));
+}
+
+window.claude?.hot?.snapshot?.(() => ({screen:state.screen, setup:state.setup, decisions:state.decisions, coach:state.coach, pick}));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+</script>

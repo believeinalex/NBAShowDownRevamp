@@ -16,7 +16,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional, Sequence, Union
 
-import numpy as np
 
 from .cards import PlayerCard
 from .deckbuild import HOLD_WINDOW, build_deck, expected_max, sample_gains
@@ -50,6 +49,8 @@ def is_player(x: Pick) -> bool:
 def best_five(players: Sequence[PlayerCard], cap: int = TOP5_CAP) -> float:
     """Max sum of sim_value over up to 5 players with total cost <= cap; empty slots
     are filled by replacement scrubs. Positions are ignored (checked at build time)."""
+    import numpy as np  # lazy: the browser build plays games without numpy
+
     n = cap // UNIT
     neg = -1e9
     dp = np.full((6, n + 1), neg)
